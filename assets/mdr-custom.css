@@ -2830,12 +2830,13 @@ body:has(main[data-template='index']) .page-wrapper {
   line-height: 0;
   background: var(--mdr-label-fill);
   /* optical padding: the italic leans right and the TM sits high, so a
-     touch more room left than right, a touch less below than above */
+     touch more room left than right, a touch less below than above; the
+     sides kept short so the block stays close to the wordmark */
   padding:
-    calc(var(--mdr-logo-h) * 0.34)
-    calc(var(--mdr-logo-h) * 0.5)
-    calc(var(--mdr-logo-h) * 0.3)
-    calc(var(--mdr-logo-h) * 0.6);
+    calc(var(--mdr-logo-h) * 0.2)
+    calc(var(--mdr-logo-h) * 0.28)
+    calc(var(--mdr-logo-h) * 0.18)
+    calc(var(--mdr-logo-h) * 0.36);
   /* block minus wordmark */
   -webkit-mask:
     linear-gradient(#000 0 0) border-box,
