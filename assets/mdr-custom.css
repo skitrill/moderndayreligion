@@ -3963,57 +3963,132 @@ html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resour
 }
 
 /* ==========================================================================
-   DARK PALETTE -- black, graphite and charcoal. Hierarchy comes from small
-   steps between the blacks, not from white; off-white is for primary text
-   and the one action that has to be found (ADD TO CART / BUY NOW / CHECK
-   OUT).
-     Absolute Black  #080808  the page                (--mdr-surface, <head>)
-     Soft Black      #101010  the filled header/footer (--mdr-interface-color)
-     Deep Graphite   #181818  cards, controls, overlays
-     Charcoal        #242424  selected / elevated
-     Dark Slate      #303030  edges that need to show
-     Smoke Grey      #858585  tertiary text
-     Soft Silver     #C5C5C5  secondary text          (--mdr-graphite)
-     Off White       #F2F0EC  primary text            (--mdr-light)
+   LIGHT PALETTE -- platinum editorial. Whites, platinum, cool greys, ash
+   and graphite; red and indigo only as rare, purposeful interruptions.
+   The page's own sources (surface white, ink #252525, secondary #777) are
+   set in <head> (snippets/meta-tags.liquid); everything else is named
+   here and read by name below.
    ========================================================================== */
 :root {
-  --mdr-black: #080808;
-  --mdr-soft-black: #101010;
-  --mdr-deep-graphite: #181818;
-  --mdr-charcoal: #242424;
-  --mdr-dark-slate: #303030;
-  --mdr-smoke: #858585;
-  --mdr-silver: #c5c5c5;
-  --mdr-off-white: #f2f0ec;
+  /* surfaces */
+  --mdr-white: #ffffff;
+  --mdr-porcelain: #f8f8f7;
+  --mdr-platinum-2: #eeeeed;
+  --mdr-cool-silver: #e3e3e1;
+  --mdr-light-ash: #d2d2d0;
+  --mdr-mist: #c4c4c2;
+  --mdr-graphite-surface: #303030;
+  --mdr-deep-graphite: #202020;
+  --mdr-near-black: #111111;
+  --mdr-info-surface: #f1f1ef;
+  --mdr-menu-surface: #f5f5f3;
 
-  --mdr-muted: var(--mdr-smoke);
-  --mdr-text-gray-light: var(--mdr-smoke);
-  --mdr-border: #1c1c1c;
-  --mdr-border-faint: #1c1c1c;
-  --mdr-border-strong: var(--mdr-dark-slate);
-  --mdr-selected: var(--mdr-charcoal);
-  --mdr-control: var(--mdr-deep-graphite);
-  --mdr-disabled: var(--mdr-dark-slate);
+  /* type */
+  --mdr-type-primary: #252525;
+  --mdr-type-secondary: #777777;
+  --mdr-type-muted: #999999;
+  --mdr-type-disabled: #b8b8b8;
+  --mdr-type-light: #f5f5f3;
+
+  /* lines */
+  --mdr-line: #dcdcdc;
+  --mdr-line-faint: #e8e8e6;
+  --mdr-line-strong: #bebebc;
+
+  /* accents -- occasional, never together */
+  --mdr-red: #c62828;
+  --mdr-red-dark: #8f1d25;
+  --mdr-red-soft: #f3e7e6;
+  --mdr-indigo: #040061;
+  --mdr-indigo-2: #17146d;
+  --mdr-indigo-soft: #eaeaf2;
+
+  /* the shared names the rest of this file reads */
+  --mdr-muted: var(--mdr-type-muted);
+  --mdr-text-gray-light: var(--mdr-type-muted);
+  --mdr-border: var(--mdr-line);
+  --mdr-border-faint: var(--mdr-line-faint);
+  --mdr-border-strong: var(--mdr-line-strong);
+  --mdr-selected: var(--mdr-cool-silver);
+  --mdr-control: var(--mdr-platinum-2);
+  --mdr-disabled: var(--mdr-type-disabled);
+  --mdr-error: var(--mdr-red);
+
+  /* the logo: a deep graphite block, the letters cut through to the page */
+  --mdr-label-fill: var(--mdr-deep-graphite);
 }
 
-/* the one action colour on the dark page: off-white with black type.
-   (The theme paints .button from its palette -- pure black -- on the
-   button itself, so the colour is set on the buttons directly.) */
+/* the page: white easing to porcelain down its length -- depth, not a
+   visible gradient */
+body:not(:has(main[data-template='index'])) .page-wrapper {
+  background: linear-gradient(180deg, var(--mdr-white) 0%, var(--mdr-white) 40%, var(--mdr-porcelain) 100%) !important;
+}
+
+/* the content area lets that gradient through (it painted its own white,
+   which showed as a step where it ended) */
+html body main#MainContent,
+html body main#MainContent .section-background,
+html body .mdr-frame {
+  background: transparent !important;
+}
+
+/* footer: porcelain, one thin rule above it */
+footer {
+  background: var(--mdr-porcelain) !important;
+  border-top: 1px solid var(--mdr-line-faint) !important;
+}
+
+/* the primary action: near black, light type -- ADD TO CART, BUY NOW,
+   CHECK OUT. (The theme paints .button from its palette on the button
+   itself, so the colour is set on the buttons directly.) */
 .product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
 .mdr-buy-now,
 .cart__checkout-button,
 button[name='checkout'] {
-  background: var(--mdr-off-white) !important;
-  color: var(--mdr-black) !important;
-  border-color: var(--mdr-off-white) !important;
+  background: var(--mdr-near-black) !important;
+  color: var(--mdr-type-light) !important;
+  border-color: var(--mdr-near-black) !important;
 }
 
-/* every other button on the page (CONTINUE SHOPPING, form buttons):
-   charcoal, off-white type -- present, never competing with the action */
+/* every other button (CONTINUE SHOPPING, form buttons): platinum,
+   graphite type -- present, never competing with the action */
 main .button:not(.button-unstyled):not(.add-to-cart-button):not(.mdr-buy-now):not(.cart__checkout-button):not([name='checkout']) {
-  background: var(--mdr-charcoal) !important;
-  color: var(--mdr-off-white) !important;
-  border-color: var(--mdr-charcoal) !important;
+  background: var(--mdr-platinum-2) !important;
+  color: var(--mdr-type-primary) !important;
+  border-color: var(--mdr-platinum-2) !important;
+}
+
+/* size / colour options: a quiet ash ground; the chosen one graphite */
+.variant-option--buttons .variant-option__button-label {
+  background: var(--mdr-porcelain) !important;
+}
+
+.variant-option--buttons .variant-option__button-label:has(:checked) {
+  background: var(--mdr-graphite-surface) !important;
+}
+
+html body .variant-option--buttons .variant-option__button-label:has(:checked),
+html body .variant-option--buttons .variant-option__button-label:has(:checked) * {
+  color: var(--mdr-type-light) !important;
+}
+
+/* quantity: platinum cells, graphite numerals, white seams */
+.quantity-selector {
+  --mdr-qty-bg: var(--mdr-platinum-2);
+  --mdr-qty-ink: var(--mdr-type-primary);
+  --mdr-qty-rule: var(--mdr-white);
+}
+
+/* accents, used sparingly:
+   indigo -- the WEBRACK category you are in (selected navigation)
+   red    -- sold out (an important product notice) and errors */
+html body .mdr-allbar__list a[aria-current='page'] {
+  color: var(--mdr-indigo) !important;
+}
+
+html body main .product-card .price--sold-out,
+html body main .product-card product-price:has(.price--sold-out) .price {
+  color: var(--mdr-red) !important;
 }
 
 /* ==========================================================================
@@ -4064,7 +4139,7 @@ body {
 
 /* the fill: solid Soft Black, edge to edge */
 #header-group::before {
-  background: var(--mdr-soft-black) !important;
+  background: var(--mdr-white) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border: 0 !important;
@@ -4080,7 +4155,7 @@ html.mdr-hdr-compact #header-group::before {
     calc(env(safe-area-inset-top, 0px) + 6px)
     var(--mdr-float-x)
     calc(var(--mdr-rail-h, 36px) + 6px);
-  background: rgb(24 24 24 / 0.74) !important;
+  background: rgb(255 255 255 / 0.86) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
 }
@@ -4158,9 +4233,9 @@ html.mdr-hdr-compact .mdr-compact-menu {
   }
 }
 
-/* ADD TO CART | BUY NOW: one off-white rail, a hairline between them */
+/* ADD TO CART | BUY NOW: one near-black rail, a hairline between them */
 .product-form-buttons .mdr-buy-now {
-  box-shadow: inset 1px 0 0 rgb(8 8 8 / 0.22) !important;
+  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.18) !important;
 }
 
 /* ==========================================================================
@@ -4214,13 +4289,13 @@ main .shopify-section:has(.resource-list--grid) .mdr-scrollfade {
   }
 }
 
-/* ---- CHECK OUT: black type on the off-white (was off-white on off-white:
-   an older rule coloured its text with !important) ---------------------- */
+/* ---- CHECK OUT: its label in the action's light type (an older cart rule
+   colours button text with !important, so this needs the id) -------- */
 html body #checkout.cart__checkout-button,
 html body #checkout.cart__checkout-button *,
 html body .cart__checkout-button.cart__checkout-button.cart__checkout-button,
 html body .cart__checkout-button.cart__checkout-button.cart__checkout-button * {
-  color: var(--mdr-black) !important;
+  color: var(--mdr-type-light) !important;
 }
 
 /* ---- Type: small, uppercase, light, everywhere ---------------------------
