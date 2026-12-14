@@ -1,0 +1,121 @@
+{%- doc -%}
+  Header morph. One header, two shapes:
+    expanded   wordmark + CART, then WEBRACK ---- MENU
+    compact    wordmark + CART in a single slim strip
+  Scrolling down condenses it; scrolling up (anywhere on the page, not only
+  at the top) restores it. This script only measures where things land and
+  flips html.mdr-morph -- every movement is a CSS transition in
+  assets/mdr-custom.css (HEADER MORPH block). Nothing changes layout: the
+  page keeps its padding, only transforms, opacity and the header fill move.
+
+  Where the compact strip is:
+    phones    the top of the screen, --mdr-compact-h tall (the header is
+              fixed there; its fill shrinks to the strip)
+    desktop   where the WEBRACK / MENU row already sits once the masthead
+              has scrolled away (the header is sticky with only that row
+              on screen) -- the wordmark and CART glide down into it
+  The wordmark and CART are moved to the strip's centre line (measured
+  here as --mdr-morph-*), the wordmark scaled to fit it.
+
+  Direction with hysteresis: movement is accumulated per direction and the
+  state only flips after 24px of travel one way, so tiny movements and
+  pauses never toggle it. Always expanded within 30px of the top, while
+  WEBRACK is open, and ignoring the rubber-band at either end of the page.
+{%- enddoc -%}
+<script>
+  (function () {
+    var D = document;
+    var H = D.documentElement;
+    var THRESHOLD = 24;
+    var TOP_ZONE = 30;
+    var COMPACT_H = 44;
+
+    var group, logo, mark, cart, wrap;
+    var compact = false;
+    var last = 0;
+    var acc = 0;
+    var queued = 0;
+    var stale = true;
+
+    function find() {
+      group = D.getElementById('header-group');
+      logo = D.querySelector('#header-component a.header-logo');
+      mark = D.querySelector('#header-component [data-testid="header-logo"]') || logo;
+      cart = D.querySelector('#header-component .header__cart-link');
+      wrap = D.querySelector('#header-group .mdr-allbar-wrap');
+      return group && logo && cart && wrap;
+    }
+
+    function measure() {
+      if (compact || !find()) {
+        stale = true;
+        return;
+      }
+      var g = group.getBoundingClientRect();
+      var l = logo.getBoundingClientRect();
+      var m = mark.getBoundingClientRect();
+      var c = cart.getBoundingClientRect();
+      var w = wrap.getBoundingClientRect();
+      var desktop = window.matchMedia('(min-width: 750px)').matches;
+      var stripTop = desktop ? w.top - g.top : 0;
+      var stripH = desktop ? w.height : COMPACT_H;
+      var centre = stripTop + stripH / 2;
+      var scale = Math.min(1, (stripH - (desktop ? 14 : 12)) / m.height);
+      var s = H.style;
+      s.setProperty('--mdr-compact-h', COMPACT_H + 'px');
+      s.setProperty('--mdr-morph-logo-s', scale.toFixed(3));
+      s.setProperty('--mdr-morph-logo-dy', (centre - (l.top - g.top + l.height / 2)).toFixed(1) + 'px');
+      s.setProperty('--mdr-morph-cart-dy', (centre - (c.top - g.top + c.height / 2)).toFixed(1) + 'px');
+      stale = false;
+    }
+
+    function set(on) {
+      if (on === compact) return;
+      if (on && stale) measure();
+      compact = on;
+      H.classList.toggle('mdr-morph', on);
+      acc = 0;
+      if (!on && stale) requestAnimationFrame(measure);
+    }
+
+    function check() {
+      queued = 0;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var max = Math.max(0, H.scrollHeight - window.innerHeight);
+      var dy = y - last;
+      last = y;
+      if (y <= TOP_ZONE || D.querySelector('.mdr-allbar.is-open')) {
+        set(false);
+        return;
+      }
+      if (y >= max - 2 && dy < 0) return;
+      if (dy > 0) acc = Math.max(0, acc) + dy;
+      else if (dy < 0) acc = Math.min(0, acc) + dy;
+      if (!compact && acc > THRESHOLD) set(true);
+      else if (compact && acc < -THRESHOLD) set(false);
+    }
+
+    function start() {
+      if (!find() || D.querySelector('main[data-template="index"]')) return;
+      measure();
+      last = window.scrollY || 0;
+      if (last > TOP_ZONE) set(true);
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!queued) queued = requestAnimationFrame(check);
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', function () {
+        stale = true;
+        if (!compact) requestAnimationFrame(measure);
+      });
+      if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { stale = true; measure(); });
+      window.addEventListener('load', function () { stale = true; measure(); });
+    }
+
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>
