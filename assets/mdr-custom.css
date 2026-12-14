@@ -3944,3 +3944,71 @@ main#MainContent:not([data-template='index']) {
   --mdr-text-gray-light: var(--mdr-muted);
   --mdr-border-faint: var(--mdr-border);
 }
+
+/* ==========================================================================
+   SMALLER, QUIETER PRODUCT TYPE + COMPACT BUTTONS
+   One size for product titles and button text: --mdr-fs-sm (0.66rem, the
+   variant selectors' size) -- below the masthead's MENU / CART. Grid titles
+   take the unselected selectors' grey (the CHARCOAL / CREAM colour,
+   --mdr-text-gray). The purchase row drops from 41px to 32px (BUY NOW is
+   our own button now, not Shop Pay's fixed-height one).
+   ========================================================================== */
+html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card .text-block p,
+main .product-card [class*='__product_title'],
+main .product-card [class*='__product_title'] * {
+  color: var(--mdr-text-gray) !important;
+  font-size: var(--mdr-fs-sm) !important;
+}
+
+main .product-information__grid.product-information__grid .product-details h1 {
+  font-size: var(--mdr-fs-sm) !important;
+}
+
+.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
+.product-form-buttons .product-form__submit,
+.mdr-buy-now,
+.cart__checkout-button,
+button[name='checkout'] {
+  font-size: var(--mdr-fs-sm) !important;
+}
+
+.product-form-buttons > .quantity-selector-wrapper,
+.product-form-buttons .quantity-selector,
+.product-form-buttons > span:not(.product-form-text__error),
+.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
+.product-form-buttons .product-form__submit,
+.product-form-buttons > .accelerated-checkout-block,
+.product-form-buttons .shopify-payment-button,
+.product-form-buttons .shopify-payment-button__button {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+}
+
+.cart__checkout-button,
+button[name='checkout'] {
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+/* ---- Product grid: a ruled grid, top to bottom. The cards sit edge to
+   edge in cells drawn by hairlines -- one line between columns, one
+   between rows, and a frame round the whole grid -- full width of the
+   page. Lines are --mdr-border (the page's one quiet line). */
+html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid,
+html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid {
+  column-gap: 0 !important;
+  row-gap: 0 !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border-top: 1px solid var(--mdr-border) !important;
+  border-left: 1px solid var(--mdr-border) !important;
+}
+
+html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid > * {
+  border-right: 1px solid var(--mdr-border) !important;
+  border-bottom: 1px solid var(--mdr-border) !important;
+  padding: 16px 12px 14px !important;
+  box-sizing: border-box;
+  min-width: 0;
+}
