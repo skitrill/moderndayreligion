@@ -63,7 +63,7 @@
   --mdr-control: color-mix(in srgb, var(--mdr-landing-bg) 75%, var(--mdr-graphite));
   --mdr-disabled: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 20%);
   --mdr-error: color-mix(in srgb, #c0392b 65%, var(--mdr-ink));
-  --mdr-logo-color: var(--mdr-graphite);
+  --mdr-logo-color: #000000;
   /* older names rules still read: aliases, not new colours */
   --mdr-bg: var(--mdr-surface);
   --mdr-paper: var(--mdr-surface);
@@ -2778,9 +2778,70 @@ body:has(main[data-template='index']) .page-wrapper {
 #header-component .mdr-logo-image,
 .mdr-landing__logo img {
   background-color: var(--mdr-logo-color);
-  -webkit-mask: url('mdr-logo.svg') center / contain no-repeat;
-  mask: url('mdr-logo.svg') center / contain no-repeat;
+  -webkit-mask: url('mdr-logo-modare.png') center / contain no-repeat;
+  mask: url('mdr-logo-modare.png') center / contain no-repeat;
   object-position: -10000px 0;
+}
+
+/* ---- Box logo: MODARE (assets/mdr-logo-modare.png, 1372x275, about 5:1)
+   in black on a solid white block, cut tight to the letters -- the
+   streetwear box-logo treatment, monochrome, for maximum contrast against
+   the dark site. Masthead, home screen and lock screen alike. Lettering
+   colour: --mdr-logo-color; block colour: --mdr-logo-box. */
+:root {
+  --mdr-logo-box: #ffffff;
+}
+
+#header-component [data-testid='header-logo'],
+.mdr-landing__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  line-height: 0;
+  background-color: var(--mdr-logo-box);
+}
+
+#header-component [data-testid='header-logo'] {
+  /* hug the mark -- not stretched to the header row's full height */
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: center;
+  padding: 5px 9px 4px;
+}
+
+#header-component .mdr-logo-image {
+  height: 24px !important;
+  width: auto !important;
+  aspect-ratio: 1372 / 275;
+}
+
+@media screen and (min-width: 750px) {
+  #header-component .mdr-logo-image {
+    height: 22px !important;
+  }
+}
+
+.mdr-landing__logo {
+  padding: 12px 20px 10px;
+}
+
+.mdr-landing__logo img {
+  width: min(60vw, 280px) !important;
+  height: auto !important;
+  aspect-ratio: 1372 / 275;
+}
+
+@media screen and (min-width: 750px) {
+  .mdr-landing__logo {
+    padding: 10px 16px 8px;
+  }
+
+  .mdr-landing__logo img {
+    width: min(18vw, 220px) !important;
+  }
 }
 
 /* The header itself doesn't know about the safe area at all (viewport-fit=
