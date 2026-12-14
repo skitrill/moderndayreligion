@@ -3790,3 +3790,55 @@ body {
   );
   will-change: transform;
 }
+
+/* ==========================================================================
+   Lighter type everywhere below the header: every page's text and the
+   footer in PGF Qualta Regular (400) -- the lightest weight the family
+   ships (400 / 500 / 700). Product names, buttons, cart lines and
+   CHECK OUT were Medium (500). The header (#header-group) keeps its own
+   weights.
+   ========================================================================== */
+html body main:not(#mdr-x) *,
+html body main:not(#mdr-x) *::before,
+html body main:not(#mdr-x) *::after,
+html body footer:not(#mdr-x) *,
+html body footer:not(#mdr-x) *::before,
+html body footer:not(#mdr-x) *::after {
+  font-weight: 400 !important;
+}
+
+/* ==========================================================================
+   Smaller text below the header: the type scale at 85% inside the page
+   and footer. The header (#header-group) is outside both and keeps the
+   full scale; the home screen's menu (it is that page's navigation) too.
+   ========================================================================== */
+main:not([data-template='index']),
+footer {
+  --mdr-text-scale: 0.85;
+  /* never under 7px: the footer's smallest line stays readable */
+  --mdr-fs-2xs: max(7px, calc(0.52rem * var(--mdr-text-scale)));
+  --mdr-fs-xs: calc(0.58rem * var(--mdr-text-scale));
+  --mdr-fs-sm: calc(0.66rem * var(--mdr-text-scale));
+  --mdr-fs-md: calc(0.72rem * var(--mdr-text-scale));
+  --mdr-fs-lg: calc(0.8rem * var(--mdr-text-scale));
+}
+
+/* the few pieces sized by the theme's own scale rather than the tokens:
+   the cart's discount label, taxes note and total, and the size chart's
+   note -- the same 85% */
+html body main:not(#mdr-x) .cart-discount__label,
+html body main:not(#mdr-x) .cart-totals small {
+  font-size: calc(10.3125px * var(--mdr-text-scale)) !important;
+}
+
+html body main:not(#mdr-x) .cart-totals__total-value {
+  font-size: calc(14.34375px * var(--mdr-text-scale)) !important;
+}
+
+html body main:not(#mdr-x) .cart-totals__total-label {
+  font-size: calc(9.375px * var(--mdr-text-scale)) !important;
+}
+
+html body main:not(#mdr-x) .size-chart__content :is(p, small, caption) {
+  font-size: var(--mdr-fs-xs) !important;
+}
