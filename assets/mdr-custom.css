@@ -3868,8 +3868,9 @@ html body main:not(#mdr-x) .size-chart__content :is(p, small, caption) {
 :root {
   --mdr-morph-dur: 300ms;
   --mdr-morph-ease: cubic-bezier(0.45, 0, 0.2, 1);
-  --mdr-header-fill: #303030;
-  --mdr-header-fill-compact: #111111;
+  --mdr-header-fill: #111111;
+  /* the floating strip keeps the header's own colour */
+  --mdr-header-fill-compact: var(--mdr-header-fill);
 }
 
 /* opaque fills */
@@ -3983,4 +3984,17 @@ html body main[data-template*='lookbook']:not(#mdr-x) :is(h1, h2, h3, .page-titl
 
 html body main[data-template*='lookbook']:not(#mdr-x) :is(h1, h2, h3, .page-title, [class*='title']) {
   font-size: var(--mdr-fs-md) !important;
+}
+
+/* ==========================================================================
+   FOOTER -- one fixed colour. It was a 55% see-through glass panel with a
+   blur, so its colour shifted with whatever scrolled or moved behind it.
+   Now it is that same glass, mixed once over the page colour (#171717):
+   the colour it showed at rest (#2b2b2a), but solid -- nothing behind it
+   can change it.
+   ========================================================================== */
+html body footer:not(#mdr-x) {
+  background-color: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), #171717) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
