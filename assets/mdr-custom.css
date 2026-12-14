@@ -2824,23 +2824,20 @@ body:has(main[data-template='index']) .page-wrapper {
   }
 }
 
+/* Home screen / lock screen: the same size box as the masthead logo. */
 .mdr-landing__logo {
-  padding: 12px 20px 10px;
+  padding: 5px 9px 4px;
 }
 
 .mdr-landing__logo img {
-  width: min(60vw, 280px) !important;
-  height: auto !important;
+  height: 24px !important;
+  width: auto !important;
   aspect-ratio: 1372 / 275;
 }
 
 @media screen and (min-width: 750px) {
-  .mdr-landing__logo {
-    padding: 10px 16px 8px;
-  }
-
   .mdr-landing__logo img {
-    width: min(18vw, 220px) !important;
+    height: 22px !important;
   }
 }
 
