@@ -3862,34 +3862,32 @@ body {
   will-change: transform;
 }
 
-/* ---- WEBRACK chevron: a small right-pointing chevron after the word,
-   cap-height tall, in the nav's own stroke weight. When the titles open
-   it pops -- a quick springy swing through 180deg (pointing back at
-   WEBRACK: tap again to close) with a slight overshoot -- and swings back
-   when they close. */
+/* ---- WEBRACK chevron: a right-pointing chevron set like a letter after
+   the word -- exactly the capitals' height (0.747em in this face), standing
+   on the baseline, its stroke the letters' own stem weight, and spaced
+   like the next character rather than a separate icon. When the titles
+   open it simply turns to point back at WEBRACK (tap again to close): a
+   plain flip, no rotation or bounce. */
+.mdr-allbar__toggle:has(.mdr-chevron) {
+  align-items: baseline;
+  gap: 0.2em;
+}
+
 .mdr-chevron {
   flex: 0 0 auto;
-  width: 0.46em;
-  height: 0.74em;
+  width: calc(0.747em * 8.5 / 15);
+  height: 0.747em;
   overflow: visible;
-  transform-origin: 50% 50%;
-  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .mdr-chevron path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: square;
+  stroke-width: 2.5;
+  stroke-linecap: butt;
   stroke-linejoin: miter;
 }
 
 .mdr-allbar.is-open .mdr-chevron {
-  transform: rotate(180deg) scale(1.12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mdr-chevron {
-    transition: none;
-  }
+  transform: scaleX(-1);
 }
