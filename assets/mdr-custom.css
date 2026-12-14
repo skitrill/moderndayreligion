@@ -63,7 +63,7 @@
   --mdr-control: color-mix(in srgb, var(--mdr-landing-bg) 75%, var(--mdr-graphite));
   --mdr-disabled: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 20%);
   --mdr-error: color-mix(in srgb, #c0392b 65%, var(--mdr-ink));
-  --mdr-logo-color: #000000;
+  --mdr-logo-color: #101820;
   /* older names rules still read: aliases, not new colours */
   --mdr-bg: var(--mdr-surface);
   --mdr-paper: var(--mdr-surface);
@@ -2777,19 +2777,46 @@ body:has(main[data-template='index']) .page-wrapper {
    Same box, same alt text, same link -- only the paint changes. */
 #header-component .mdr-logo-image,
 .mdr-landing__logo img {
-  background-color: var(--mdr-logo-color);
+  background: var(--mdr-label-ink);
   -webkit-mask: url('mdr-logo-modare.png') center / contain no-repeat;
   mask: url('mdr-logo-modare.png') center / contain no-repeat;
   object-position: -10000px 0;
 }
 
-/* ---- Box logo: MODARE (assets/mdr-logo-modare.png, 1372x275, about 5:1)
-   in black on a solid white block, cut tight to the letters -- the
-   streetwear box-logo treatment, monochrome, for maximum contrast against
-   the dark site. Masthead, home screen and lock screen alike. Lettering
-   colour: --mdr-logo-color; block colour: --mdr-logo-box. */
+/* ---- Knockout logo: MODARE (assets/mdr-logo-modare.png, 1372x275, about 5:1)
+   a solid platinum block with the wordmark cut clean through it -- the
+   letters are holes, so whatever is behind the logo (the masthead, the home
+   screen, the lock screen) shows through them. Built as one mask on the
+   block: a full rectangle minus the wordmark (mask-composite: exclude), the
+   wordmark layer sized to the block's content box, i.e. exactly where the
+   <img> sits. The <img> itself paints nothing; it only holds the space and
+   the alt text. Every measurement is a fraction of the lettering's height
+   (--mdr-logo-h), so the proportions hold at any size.
+   --mdr-chrome / --mdr-logo-box / --mdr-label-ink are kept for the earlier
+   treatments. */
 :root {
-  --mdr-logo-box: #ffffff;
+  --mdr-logo-box: #f1eee4;
+  --mdr-chrome: linear-gradient(180deg, #fbfbfc 0%, #dfe1e5 18%, #a9adb4 42%, #f4f5f7 50%, #c3c6cc 62%, #8f949b 82%, #e6e8eb 100%);
+  --mdr-platinum: #e5e4e2;
+  --mdr-label-fill: var(--mdr-platinum);
+  --mdr-label-ink: #141414;
+  --mdr-logo-h: 20px;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --mdr-logo-h: 18px;
+  }
+}
+
+#header-component .mdr-logo-image,
+.mdr-landing__logo img {
+  background: transparent !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  height: var(--mdr-logo-h) !important;
+  width: auto !important;
+  aspect-ratio: 1372 / 275;
 }
 
 #header-component [data-testid='header-logo'],
@@ -2801,44 +2828,30 @@ body:has(main[data-template='index']) .page-wrapper {
   max-width: 100%;
   box-sizing: border-box;
   line-height: 0;
-  background-color: var(--mdr-logo-box);
+  background: var(--mdr-label-fill);
+  /* optical padding: the italic leans right and the TM sits high, so a
+     touch more room left than right, a touch less below than above */
+  padding:
+    calc(var(--mdr-logo-h) * 0.34)
+    calc(var(--mdr-logo-h) * 0.5)
+    calc(var(--mdr-logo-h) * 0.3)
+    calc(var(--mdr-logo-h) * 0.6);
+  /* block minus wordmark */
+  -webkit-mask:
+    linear-gradient(#000 0 0) border-box,
+    url('mdr-logo-modare.png') center / contain no-repeat content-box;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) border-box,
+    url('mdr-logo-modare.png') center / contain no-repeat content-box;
+  mask-composite: exclude;
 }
 
 #header-component [data-testid='header-logo'] {
-  /* hug the mark -- not stretched to the header row's full height */
+  /* hug the block -- not stretched to the header row's full height */
   height: auto !important;
   min-height: 0 !important;
   align-self: center;
-  padding: 5px 9px 4px;
-}
-
-#header-component .mdr-logo-image {
-  height: 24px !important;
-  width: auto !important;
-  aspect-ratio: 1372 / 275;
-}
-
-@media screen and (min-width: 750px) {
-  #header-component .mdr-logo-image {
-    height: 22px !important;
-  }
-}
-
-/* Home screen / lock screen: the same size box as the masthead logo. */
-.mdr-landing__logo {
-  padding: 5px 9px 4px;
-}
-
-.mdr-landing__logo img {
-  height: 24px !important;
-  width: auto !important;
-  aspect-ratio: 1372 / 275;
-}
-
-@media screen and (min-width: 750px) {
-  .mdr-landing__logo img {
-    height: 22px !important;
-  }
 }
 
 /* The header itself doesn't know about the safe area at all (viewport-fit=
