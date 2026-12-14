@@ -3893,57 +3893,6 @@ body {
   transform: scaleX(-1);
 }
 
-/* ==========================================================================
-   PLATINUM PAGES. The page itself is platinum (#E5E4E2); the shell --
-   masthead, nav row, footer -- keeps its graphite exactly as before, and
-   the home / lock screen stays graphite end to end. Text on the platinum
-   is a quiet mid grey for body copy (--mdr-text-gray) and a near-black for
-   the primary text (--mdr-ink), both readable on the light ground.
-
-   How: the colour sources are re-pointed inside <main> only (not :root), so
-   the header, footer and overlays (cart drawer, search, quick add), which
-   live outside <main>, keep reading the graphite set. Derived tokens are
-   re-declared here too -- a custom property's var()s resolve where it is
-   declared, so the :root copies would otherwise keep the graphite maths.
-   ========================================================================== */
-:root {
-  --mdr-platinum: #e5e4e2;
-  --mdr-platinum-rgb: 229 228 226;
-  /* the shell keeps its colour now that the page behind it is light: the
-     glass is the solid graphite it used to read as over the dark page */
-  --mdr-interface-glass: var(--mdr-interface-solid);
-}
-
-/* the canvas behind everything but the shell (not the home / lock screen) */
-body:not(:has(main[data-template='index'])) .page-wrapper {
-  background-color: var(--mdr-platinum) !important;
-}
-
-main#MainContent:not([data-template='index']) {
-  background-color: var(--mdr-platinum);
-  color-scheme: light;
-  /* sources */
-  --mdr-surface: var(--mdr-platinum);
-  --mdr-surface-rgb: var(--mdr-platinum-rgb);
-  --mdr-light: #1f1f1f;
-  --mdr-light-rgb: 31 31 31;
-  --mdr-graphite: #6b6b6b;
-  /* derived */
-  --mdr-ink: var(--mdr-light);
-  --mdr-muted: color-mix(in srgb, var(--mdr-graphite), var(--mdr-surface) 35%);
-  --mdr-border: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 14%);
-  --mdr-border-strong: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 36%);
-  --mdr-selected: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 8%);
-  --mdr-disabled: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 25%);
-  --mdr-error: #b3261e;
-  --mdr-bg: var(--mdr-surface);
-  --mdr-paper: var(--mdr-surface);
-  --mdr-canvas: var(--mdr-surface);
-  --mdr-canvas-rgb: var(--mdr-surface-rgb);
-  --mdr-text-gray: var(--mdr-graphite);
-  --mdr-text-gray-light: var(--mdr-muted);
-  --mdr-border-faint: var(--mdr-border);
-}
 
 /* ==========================================================================
    SMALLER, QUIETER PRODUCT TYPE + COMPACT BUTTONS
@@ -4011,4 +3960,208 @@ html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resour
   padding: 16px 12px 14px !important;
   box-sizing: border-box;
   min-width: 0;
+}
+
+/* ==========================================================================
+   DARK PALETTE -- black, graphite and charcoal. Hierarchy comes from small
+   steps between the blacks, not from white; off-white is for primary text
+   and the one action that has to be found (ADD TO CART / BUY NOW / CHECK
+   OUT).
+     Absolute Black  #080808  the page                (--mdr-surface, <head>)
+     Soft Black      #101010  the filled header/footer (--mdr-interface-color)
+     Deep Graphite   #181818  cards, controls, overlays
+     Charcoal        #242424  selected / elevated
+     Dark Slate      #303030  edges that need to show
+     Smoke Grey      #858585  tertiary text
+     Soft Silver     #C5C5C5  secondary text          (--mdr-graphite)
+     Off White       #F2F0EC  primary text            (--mdr-light)
+   ========================================================================== */
+:root {
+  --mdr-black: #080808;
+  --mdr-soft-black: #101010;
+  --mdr-deep-graphite: #181818;
+  --mdr-charcoal: #242424;
+  --mdr-dark-slate: #303030;
+  --mdr-smoke: #858585;
+  --mdr-silver: #c5c5c5;
+  --mdr-off-white: #f2f0ec;
+
+  --mdr-muted: var(--mdr-smoke);
+  --mdr-text-gray-light: var(--mdr-smoke);
+  --mdr-border: #1c1c1c;
+  --mdr-border-faint: #1c1c1c;
+  --mdr-border-strong: var(--mdr-dark-slate);
+  --mdr-selected: var(--mdr-charcoal);
+  --mdr-control: var(--mdr-deep-graphite);
+  --mdr-disabled: var(--mdr-dark-slate);
+}
+
+/* the one action colour on the dark page: off-white with black type.
+   (The theme paints .button from its palette -- pure black -- on the
+   button itself, so the colour is set on the buttons directly.) */
+.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
+.mdr-buy-now,
+.cart__checkout-button,
+button[name='checkout'] {
+  background: var(--mdr-off-white) !important;
+  color: var(--mdr-black) !important;
+  border-color: var(--mdr-off-white) !important;
+}
+
+/* every other button on the page (CONTINUE SHOPPING, form buttons):
+   charcoal, off-white type -- present, never competing with the action */
+main .button:not(.button-unstyled):not(.add-to-cart-button):not(.mdr-buy-now):not(.cart__checkout-button):not([name='checkout']) {
+  background: var(--mdr-charcoal) !important;
+  color: var(--mdr-off-white) !important;
+  border-color: var(--mdr-charcoal) !important;
+}
+
+/* ==========================================================================
+   FLOATING HEADER (snippets/mdr-float-header.liquid flips
+   html.mdr-hdr-compact). Expanded: the full masthead + rail on a solid Soft
+   Black fill, edge to edge. Compact: the same element condenses into a
+   floating bar -- its fill pulls in from the screen edges to a slim
+   translucent graphite bar round the logo row (MODARE, MENU, CART), with a
+   light blur and a hairline edge; the rail fades away. Only the fill's
+   inset, colour and edge, the logo's scale and opacities animate -- no
+   layout moves, the page is padded by the full header either way.
+   The shell is fixed at every width now (was sticky from 750px).
+   ========================================================================== */
+:root {
+  --mdr-float-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --mdr-float-dur: 0.34s;
+  /* the bar's side inset: 8px on phones; on wide screens it closes in to
+     the masthead's own frame (logo .. CART) plus a little air */
+  --mdr-float-x: max(8px, calc((100% - 840px) / 2));
+}
+
+#header-group {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+#header-group :is(a, button, input, select, summary, [role='button'], label),
+#header-group .mdr-allbar-wrap {
+  pointer-events: auto;
+}
+
+body:not(:has(main[data-template='index'])) .page-wrapper {
+  padding-top: var(--mdr-header-h) !important;
+}
+
+html {
+  scroll-padding-top: var(--mdr-header-h);
+}
+
+body {
+  --sticky-header-offset: var(--mdr-header-h) !important;
+}
+
+/* the fill: solid Soft Black, edge to edge */
+#header-group::before {
+  background: var(--mdr-soft-black) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    inset var(--mdr-float-dur) var(--mdr-float-ease),
+    background-color var(--mdr-float-dur) var(--mdr-float-ease),
+    border-color var(--mdr-float-dur) var(--mdr-float-ease),
+    border-radius var(--mdr-float-dur) var(--mdr-float-ease);
+}
+
+/* compact: a floating bar round the logo row */
+html.mdr-hdr-compact #header-group::before {
+  inset:
+    calc(env(safe-area-inset-top, 0px) + 6px)
+    var(--mdr-float-x)
+    calc(var(--mdr-rail-h, 36px) + 6px);
+  background: rgb(24 24 24 / 0.74) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  border-color: rgb(255 255 255 / 0.07);
+  border-radius: 3px;
+}
+
+/* the rail (WEBRACK / MENU / RETURN) steps away */
+.mdr-allbar-wrap {
+  transition:
+    opacity 0.2s ease,
+    transform var(--mdr-float-dur) var(--mdr-float-ease),
+    visibility 0s linear 0s;
+}
+
+html.mdr-hdr-compact .mdr-allbar-wrap {
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  pointer-events: none !important;
+  transition:
+    opacity 0.16s ease,
+    transform var(--mdr-float-dur) var(--mdr-float-ease),
+    visibility 0s linear var(--mdr-float-dur);
+}
+
+/* the logo settles a touch smaller inside the bar */
+#header-component [data-testid='header-logo'] {
+  transform-origin: left center;
+  transition: transform var(--mdr-float-dur) var(--mdr-float-ease);
+}
+
+html.mdr-hdr-compact #header-component [data-testid='header-logo'] {
+  transform: scale(0.88);
+}
+
+/* MENU beside CART -- only in the bar */
+#header-component .header__drawer {
+  position: relative;
+}
+
+.mdr-compact-menu {
+  position: absolute;
+  right: calc(100% + 18px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mdr-text-gray);
+  font-size: var(--mdr-fs-md);
+  font-weight: var(--mdr-fw-strong);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s ease,
+    visibility 0s linear 0.16s;
+}
+
+html.mdr-hdr-compact .mdr-compact-menu {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.24s ease 0.08s,
+    visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #header-group::before,
+  .mdr-allbar-wrap,
+  #header-component [data-testid='header-logo'],
+  .mdr-compact-menu {
+    transition: none !important;
+  }
+}
+
+/* ADD TO CART | BUY NOW: one off-white rail, a hairline between them */
+.product-form-buttons .mdr-buy-now {
+  box-shadow: inset 1px 0 0 rgb(8 8 8 / 0.22) !important;
 }

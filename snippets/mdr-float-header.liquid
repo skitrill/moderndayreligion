@@ -1,0 +1,70 @@
+{%- doc -%}
+  Floating header. Scrolled down, the masthead (#header-group) condenses
+  into a compact floating bar -- MODARE logo, MENU, CART -- and returns to
+  the full filled header near the top of the page. This script only flips
+  one class on <html> (mdr-hdr-compact); every visual change is a CSS
+  transition in assets/mdr-custom.css (FLOATING HEADER block), so nothing
+  moves in layout: the shell is fixed and the page is padded by its full
+  height in both states.
+
+  State comes from scroll position with hysteresis -- condense past 56px
+  going down, expand under 20px -- so it never flickers at a single
+  threshold; one passive listener, at most one check per frame.
+
+  The compact bar needs MENU beside CART: a plain link to the same place as
+  the rail's MENU ('/'), added into the masthead row whenever the bar
+  condenses (the header can be re-rendered after load, so it is checked
+  again each time); it is hidden (visibility) while the header is expanded.
+{%- enddoc -%}
+<script>
+  (function () {
+    var D = document;
+    var H = D.documentElement;
+    if (D.querySelector('main[data-template="index"]')) return;
+
+    var compact = false;
+    var queued = 0;
+
+    function check() {
+      queued = 0;
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (!compact && y > 56) {
+        compact = true;
+        addMenu();
+        H.classList.add('mdr-hdr-compact');
+      } else if (compact && y < 20) {
+        compact = false;
+        H.classList.remove('mdr-hdr-compact');
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!queued) queued = requestAnimationFrame(check);
+      },
+      { passive: true }
+    );
+
+    function addMenu() {
+      var drawer = D.querySelector('#header-component .header__drawer');
+      if (!drawer || drawer.querySelector('.mdr-compact-menu')) return;
+      var a = D.createElement('a');
+      a.className = 'mdr-compact-menu';
+      a.href = '/';
+      a.textContent = 'Menu';
+      drawer.insertBefore(a, drawer.firstChild);
+    }
+
+    function start() {
+      addMenu();
+      check();
+    }
+
+    if (D.readyState === 'loading') {
+      D.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  })();
+</script>
