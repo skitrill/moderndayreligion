@@ -3966,3 +3966,107 @@ html.mdr-morph #header-group .mdr-allbar-wrap {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   TEXT LOGO (snippets/mdr-logo-text.liquid) -- the MODERN DAY RELIGION™
+   wordmark as live text in PGF Qualta, made to read like the drawn logo:
+   the face's Bold (its heaviest), capitals fitted tight (-0.05em) with a
+   hair of extra stroke for the logo's density, and drawn 1.4x taller than
+   the face's own proportions -- the drawn logo's tall, condensed capitals.
+   A small ™ sits raised at the cap line. Same colour the drawn logo was
+   painted in (--mdr-logo-color), same width in every place it appears
+   (masthead, home screen, lock screen): ~11em wide at these settings,
+   so each size below is that place's old logo width / 11.
+   ========================================================================== */
+html body .mdr-logo-text,
+html body main:not(#mdr-x) .mdr-logo-text,
+html body main:not(#mdr-x) .mdr-logo-text * {
+  font-family: 'PGF Qualta', 'Anonymous Pro', sans-serif !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  text-transform: uppercase !important;
+  letter-spacing: -0.05em !important;
+  word-spacing: 0.04em !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+.mdr-logo-text {
+  display: inline-block;
+  color: var(--mdr-logo-color);
+  -webkit-text-stroke: 0.012em currentColor;
+  transform: scaleY(1.4);
+  transform-origin: left center;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html body #header-component .mdr-logo-text .mdr-logo-text__word,
+html body .mdr-logo-text .mdr-logo-text__word {
+  /* the masthead sizes every span in the logo link (16px): the word takes
+     the wordmark's own size */
+  font-size: 1em !important;
+  /* ...and its colour (the masthead also colours every span in the link) */
+  color: inherit !important;
+}
+
+html body #header-component .mdr-logo-text .mdr-logo-text__tm {
+  color: inherit !important;
+}
+
+.mdr-logo-text__tm {
+  font-size: 0.3em;
+  letter-spacing: 0 !important;
+  vertical-align: top;
+  position: relative;
+  top: 0.05em;
+  margin-left: 0.12em;
+  -webkit-text-stroke: 0;
+}
+
+html body #header-component .header-logo .mdr-logo-text {
+  color: var(--mdr-logo-color) !important;
+  font-size: 24px !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .header-logo .mdr-logo-text {
+    font-size: 35px !important;
+  }
+}
+
+/* the masthead's box: the text sets its own size now (it was the image's
+   fixed height) */
+#header-component [data-testid='header-logo'] {
+  display: flex;
+  align-items: center;
+}
+
+html body .mdr-landing__logo .mdr-logo-text {
+  font-size: calc(min(82.8vw, 580px) / 11) !important;
+  transform-origin: center;
+}
+
+@media screen and (min-width: 750px) {
+  html body .mdr-landing__logo .mdr-logo-text {
+    font-size: calc(min(28vw, 320px) / 11) !important;
+  }
+}
+
+/* ==========================================================================
+   Footer links and the lookbook title: lighter. Both were already the
+   Regular weight, but set in the full cream (--mdr-ink) and, the title,
+   at its own larger size -- cream on graphite reads bolder than the
+   softer grey the rest of the page and CART use. Same grey and type step
+   as the page around them, with thin antialiased rendering.
+   ========================================================================== */
+html body footer:not(#mdr-x) :is(a, a *, p, span, small, li),
+html body main[data-template*='lookbook']:not(#mdr-x) :is(h1, h2, h3, .page-title, [class*='title']) {
+  color: var(--mdr-graphite) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body main[data-template*='lookbook']:not(#mdr-x) :is(h1, h2, h3, .page-title, [class*='title']) {
+  font-size: var(--mdr-fs-md) !important;
+}

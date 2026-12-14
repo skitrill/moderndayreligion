@@ -1,0 +1,11 @@
+{%- doc -%}
+  The MODERN DAY RELIGION™ wordmark as live text, in the site's own face
+  (PGF Qualta Bold), set to read like the drawn logo (assets/mdr-logo.svg):
+  heavy, tightly fitted capitals, drawn taller than the face's own
+  proportions, with a small raised ™. The look is all in
+  assets/mdr-custom.css (TEXT LOGO block); this is only the markup, used by
+  the masthead (blocks/_header-logo.liquid), the home screen
+  (sections/mdr-landing.liquid) and the lock screen
+  (blocks/mdr-lock-logo.liquid). Read out as the store name.
+{%- enddoc -%}
+<span class="mdr-logo-text" role="img" aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | escape }}"><span class="mdr-logo-text__word" aria-hidden="true">Modern Day Religion</span><sup class="mdr-logo-text__tm" aria-hidden="true">™</sup></span>
