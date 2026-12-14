@@ -7,7 +7,13 @@
 
 <div class="mdr-landing">
   <div class="mdr-landing__logo">
-    {%- render 'mdr-logo-text' -%}
+    <img
+      src="{{ 'mdr-logo.svg' | asset_url }}"
+      alt="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name }}"
+      width="1244.82"
+      height="121.83"
+      loading="eager"
+    >
   </div>
   {% render 'mdr-footer-nav', variant: 'landing' %}
 </div>

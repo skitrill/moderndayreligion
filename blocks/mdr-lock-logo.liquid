@@ -8,7 +8,13 @@
 {%- enddoc -%}
 
 <div class="mdr-lock-logo mdr-landing__logo">
-  {%- render 'mdr-logo-text' -%}
+  <img
+    src="{{ 'mdr-logo.svg' | asset_url }}"
+    alt="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name }}"
+    width="1244.82"
+    height="121.83"
+    loading="eager"
+  >
 </div>
 
 {% schema %}
