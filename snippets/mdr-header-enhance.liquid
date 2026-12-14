@@ -445,10 +445,7 @@
          own bounds, strokes included, so its outer edge IS the icon's edge
          (it lands exactly on the gutter). Named for screen readers below. */
       toggle.innerHTML = isHome
-        ? '<span class="mdr-allbar__label">Webrack</span>' +
-          '<svg class="mdr-chevron" viewBox="0 0 8.5 15" aria-hidden="true" focusable="false">' +
-            '<path d="M1.25 1.25l6 6.25-6 6.25"/>' +
-          '</svg>'
+        ? '<span class="mdr-allbar__label">Webrack</span>'
         : '<svg class="mdr-return-icon" viewBox="1.8 2.5 30.05 18.6" aria-hidden="true" focusable="false">' +
             '<path class="mdr-return-icon__head" d="M2.5 8 9 3.2v9.6Z"/>' +
             '<path class="mdr-return-icon__body" d="M8.5 8h16.75a5 5 0 0 1 5 5v1.5a5 5 0 0 1-5 5H7.5"/>' +
@@ -561,8 +558,12 @@
       var menu = D.createElement('a');
       menu.className = 'mdr-allbar__menu' + (isHome ? '' : ' mdr-allbar__menu--start');
       menu.href = '/';
-      /* just the word -- no icon */
-      menu.innerHTML = '<span class="mdr-allbar__menu-label">Menu</span>';
+      /* three stacked dashes, then the word: the dashes are exactly the
+         capitals' height and sit on the text's baseline (mdr-custom.css,
+         .mdr-menu-icon) */
+      menu.innerHTML = '<svg class="mdr-menu-icon" viewBox="0 0 125 100" aria-hidden="true" focusable="false">' +
+          '<path d="M0 9H125M0 50H125M0 91H125"/>' +
+        '</svg><span class="mdr-allbar__menu-label">Menu</span>';
       wrap.appendChild(menu);
 
       /* directly below the masthead, inside #header-group: one pinned glass

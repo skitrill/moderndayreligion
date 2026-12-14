@@ -63,7 +63,7 @@
   --mdr-control: color-mix(in srgb, var(--mdr-landing-bg) 75%, var(--mdr-graphite));
   --mdr-disabled: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 20%);
   --mdr-error: color-mix(in srgb, #c0392b 65%, var(--mdr-ink));
-  --mdr-logo-color: #101820;
+  --mdr-logo-color: var(--mdr-graphite);
   /* older names rules still read: aliases, not new colours */
   --mdr-bg: var(--mdr-surface);
   --mdr-paper: var(--mdr-surface);
@@ -503,6 +503,7 @@ footer .footer-utilities__group-copyright,
 footer .footer-utilities__group-copyright * {
   font-size: var(--mdr-fs-2xs) !important;
   line-height: 1.2 !important;
+  letter-spacing: 0.04em !important;
   color: var(--mdr-graphite) !important;
   text-shadow: none !important;
 }
@@ -559,6 +560,7 @@ footer .mdr-fnav .mdr-fnav__toggle {
   font-family: 'PGF Qualta', 'Anonymous Pro', monospace;
   font-size: 0.6rem;
   line-height: 1;
+  letter-spacing: 0.04em;
   opacity: 0;
   transform: translateY(6px);
   pointer-events: none;
@@ -1077,6 +1079,7 @@ product-price *,
    editorial, not a sales shout */
 .group-block-content:has(> product-price) > product-price .price {
   font-size: var(--mdr-fs-sm) !important;
+  letter-spacing: 0.03em !important;
 }
 
 /* image <-> title: the whole details column is wrapped in one shell
@@ -1132,6 +1135,7 @@ product-price *,
   max-width: none !important;
   font-size: var(--mdr-fs-xs) !important;
   line-height: 1.3 !important;
+  letter-spacing: 0.02em !important;
   text-align: left !important;
   --text-align: left !important;
   overflow-wrap: break-word;
@@ -1788,6 +1792,7 @@ main[data-template='cart'] .cart-page--empty > * {
   font-size: var(--mdr-fs-md);
   font-weight: var(--mdr-fw-strong);
   line-height: 1.2;
+  letter-spacing: 0.03em;
 }
 
 .cart-page__items {
@@ -1896,6 +1901,7 @@ main[data-template='cart'] .cart-page--empty > * {
 button[name='checkout'] {
   font-size: var(--mdr-fs-md) !important;
   font-weight: var(--mdr-fw-strong) !important;
+  letter-spacing: 0.03em !important;
 }
 
 .product-form-buttons > .accelerated-checkout-block {
@@ -2080,6 +2086,7 @@ button.link,
      all render in the font's one true weight. Letter-spacing matches
      the rest of the site's small uppercase labels (buttons, nav, footer). */
   font-weight: 400;
+  letter-spacing: 0.04em;
   border: 0 !important;
   border-radius: 0 !important;
   transition: opacity var(--animation-speed-fast, 0.14s) var(--animation-easing, ease);
@@ -2304,6 +2311,7 @@ product-card:active .card-gallery {
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
   line-height: 1;
+  letter-spacing: 0.04em;
   color: var(--color-foreground-muted);
   text-decoration: none;
 }
@@ -2387,6 +2395,7 @@ product-card:active .card-gallery {
   color: var(--color-foreground);
   /* the nav items' and buttons' size (0.625rem) */
   font-size: var(--mdr-fs-sm);
+  letter-spacing: 0.04em;
   padding: 0 6px;
   pointer-events: auto;
 }
@@ -2414,6 +2423,7 @@ product-card:active .card-gallery {
   color: var(--color-primary-button-text);
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
+  letter-spacing: 0.04em;
   padding: 0 7px;
   cursor: pointer;
   pointer-events: auto;
@@ -2437,6 +2447,7 @@ product-card:active .card-gallery {
   border: 1px solid var(--mdr-border-strong);
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-foreground-muted);
   pointer-events: auto;
@@ -2766,82 +2777,10 @@ body:has(main[data-template='index']) .page-wrapper {
    Same box, same alt text, same link -- only the paint changes. */
 #header-component .mdr-logo-image,
 .mdr-landing__logo img {
-  background: var(--mdr-label-ink);
-  -webkit-mask: url('mdr-logo-modare.png') center / contain no-repeat;
-  mask: url('mdr-logo-modare.png') center / contain no-repeat;
+  background-color: var(--mdr-logo-color);
+  -webkit-mask: url('mdr-logo.svg') center / contain no-repeat;
+  mask: url('mdr-logo.svg') center / contain no-repeat;
   object-position: -10000px 0;
-}
-
-/* ---- Knockout logo: MODARE (assets/mdr-logo-modare.png, 1372x275, about 5:1)
-   a solid platinum block with the wordmark cut clean through it -- the
-   letters are holes, so whatever is behind the logo (the masthead, the home
-   screen, the lock screen) shows through them. Built as one mask on the
-   block: a full rectangle minus the wordmark (mask-composite: exclude), the
-   wordmark layer sized to the block's content box, i.e. exactly where the
-   <img> sits. The <img> itself paints nothing; it only holds the space and
-   the alt text. Every measurement is a fraction of the lettering's height
-   (--mdr-logo-h), so the proportions hold at any size.
-   --mdr-chrome / --mdr-logo-box / --mdr-label-ink are kept for the earlier
-   treatments. */
-:root {
-  --mdr-logo-box: #f1eee4;
-  --mdr-chrome: linear-gradient(180deg, #fbfbfc 0%, #dfe1e5 18%, #a9adb4 42%, #f4f5f7 50%, #c3c6cc 62%, #8f949b 82%, #e6e8eb 100%);
-  --mdr-platinum: #e5e4e2;
-  --mdr-label-fill: var(--mdr-platinum);
-  --mdr-label-ink: #141414;
-  --mdr-logo-h: 20px;
-}
-
-@media screen and (min-width: 750px) {
-  :root {
-    --mdr-logo-h: 18px;
-  }
-}
-
-#header-component .mdr-logo-image,
-.mdr-landing__logo img {
-  background: transparent !important;
-  -webkit-mask: none !important;
-  mask: none !important;
-  height: var(--mdr-logo-h) !important;
-  width: auto !important;
-  aspect-ratio: 1372 / 275;
-}
-
-#header-component [data-testid='header-logo'],
-.mdr-landing__logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  line-height: 0;
-  background: var(--mdr-label-fill);
-  /* optical padding: the italic leans right and the TM sits high, so a
-     touch more room left than right, a touch less below than above; the
-     sides kept short so the block stays close to the wordmark */
-  padding:
-    calc(var(--mdr-logo-h) * 0.2)
-    calc(var(--mdr-logo-h) * 0.28)
-    calc(var(--mdr-logo-h) * 0.18)
-    calc(var(--mdr-logo-h) * 0.36);
-  /* block minus wordmark */
-  -webkit-mask:
-    linear-gradient(#000 0 0) border-box,
-    url('mdr-logo-modare.png') center / contain no-repeat content-box;
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) border-box,
-    url('mdr-logo-modare.png') center / contain no-repeat content-box;
-  mask-composite: exclude;
-}
-
-#header-component [data-testid='header-logo'] {
-  /* hug the block -- not stretched to the header row's full height */
-  height: auto !important;
-  min-height: 0 !important;
-  align-self: center;
 }
 
 /* The header itself doesn't know about the safe area at all (viewport-fit=
@@ -3036,6 +2975,7 @@ main .product-information__grid.product-information__grid .product-details h1 {
   font-size: var(--mdr-fs-lg) !important;
   font-weight: var(--mdr-fw-strong) !important;
   line-height: 1.1 !important;
+  letter-spacing: 0.02em !important;
 }
 
 /* ==========================================================================
@@ -3143,6 +3083,7 @@ cart-drawer .button:not(.button-secondary, .button-unstyled) *,
   background-image: none !important;
   border: 0 !important;
   line-height: 1 !important;
+  letter-spacing: 0.04em !important;
   text-shadow: none !important;
 }
 
@@ -3343,6 +3284,7 @@ main[data-template='collection']
   font: inherit;
   font-size: var(--mdr-fs-lg);
   font-weight: var(--mdr-fw-strong);
+  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -3451,6 +3393,7 @@ main[data-template='collection']
   flex: 0 0 auto;
   color: var(--mdr-text-gray);
   font-size: var(--mdr-fs-lg);
+  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   opacity: 0.7;
@@ -3678,6 +3621,7 @@ main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card .te
 main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card product-price .price {
   font-size: var(--mdr-fs-sm) !important;
   line-height: 1.25 !important;
+  letter-spacing: 0.03em !important;
   color: var(--mdr-graphite) !important;
 }
 
@@ -3845,529 +3789,4 @@ body {
     transparent 100%
   );
   will-change: transform;
-}
-
-/* ---- WEBRACK chevron: a right-pointing chevron set like a letter after
-   the word -- exactly the capitals' height (0.747em in this face), standing
-   on the baseline, its stroke the letters' own stem weight, and spaced
-   like the next character rather than a separate icon. When the titles
-   open it simply turns to point back at WEBRACK (tap again to close): a
-   plain flip, no rotation or bounce. */
-.mdr-allbar__toggle:has(.mdr-chevron) {
-  align-items: baseline;
-  gap: 0.2em;
-}
-
-.mdr-chevron {
-  flex: 0 0 auto;
-  width: calc(0.747em * 8.5 / 15);
-  height: 0.747em;
-  overflow: visible;
-}
-
-.mdr-chevron path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-}
-
-.mdr-allbar.is-open .mdr-chevron {
-  transform: scaleX(-1);
-}
-
-
-/* ==========================================================================
-   SMALLER, QUIETER PRODUCT TYPE + COMPACT BUTTONS
-   One size for product titles and button text: --mdr-fs-sm (0.66rem, the
-   variant selectors' size) -- below the masthead's MENU / CART. Grid titles
-   take the unselected selectors' grey (the CHARCOAL / CREAM colour,
-   --mdr-text-gray). The purchase row drops from 41px to 32px (BUY NOW is
-   our own button now, not Shop Pay's fixed-height one).
-   ========================================================================== */
-html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card .text-block p,
-main .product-card [class*='__product_title'],
-main .product-card [class*='__product_title'] * {
-  color: var(--mdr-text-gray) !important;
-  font-size: var(--mdr-fs-sm) !important;
-}
-
-main .product-information__grid.product-information__grid .product-details h1 {
-  font-size: var(--mdr-fs-sm) !important;
-}
-
-.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
-.product-form-buttons .product-form__submit,
-.mdr-buy-now,
-.cart__checkout-button,
-button[name='checkout'] {
-  font-size: var(--mdr-fs-sm) !important;
-}
-
-.product-form-buttons > .quantity-selector-wrapper,
-.product-form-buttons .quantity-selector,
-.product-form-buttons > span:not(.product-form-text__error),
-.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
-.product-form-buttons .product-form__submit,
-.product-form-buttons > .accelerated-checkout-block,
-.product-form-buttons .shopify-payment-button,
-.product-form-buttons .shopify-payment-button__button {
-  height: 32px !important;
-  min-height: 32px !important;
-  max-height: 32px !important;
-}
-
-.cart__checkout-button,
-button[name='checkout'] {
-  min-height: 32px !important;
-  height: 32px !important;
-}
-
-/* ---- Product grid: a ruled grid, top to bottom. The cards sit edge to
-   edge in cells drawn by hairlines -- one line between columns, one
-   between rows, and a frame round the whole grid -- full width of the
-   page. Lines are --mdr-border (the page's one quiet line). */
-html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid,
-html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid {
-  column-gap: 0 !important;
-  row-gap: 0 !important;
-  gap: 0 !important;
-  padding: 0 !important;
-  border-top: 1px solid var(--mdr-border) !important;
-  border-left: 1px solid var(--mdr-border) !important;
-}
-
-html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resource-list--grid > * {
-  border-right: 1px solid var(--mdr-border) !important;
-  border-bottom: 1px solid var(--mdr-border) !important;
-  padding: 16px 12px 14px !important;
-  box-sizing: border-box;
-  min-width: 0;
-}
-
-/* ==========================================================================
-   MINERAL PALETTE -- smoked graphite, mineral grey, ash, platinum. A
-   tonal hierarchy, not one flat grey: each layer a small step from the
-   next. Red is the one accent on these dark surfaces; indigo appears only
-   where it can be read (on the light ash of a chosen option).
-   The page's own sources (surface #242424, ink #D8D8D6, secondary
-   #A5A5A3, header #303030) are set in <head> (snippets/meta-tags.liquid).
-   ========================================================================== */
-:root {
-  /* primary backgrounds */
-  --mdr-smoked: #242424;
-  --mdr-mineral: #303030;
-  --mdr-deep-ash: #383838;
-  --mdr-slate: #444444;
-  --mdr-grid-surface: #292929;
-  --mdr-overlay: #202020;
-  --mdr-float: #111111;
-
-  /* secondary (light) surfaces */
-  --mdr-platinum-grey: #bdbdbb;
-  --mdr-cool-ash: #d0d0ce;
-  --mdr-mist: #dededc;
-  --mdr-soft-silver: #e8e8e6;
-
-  /* type */
-  --mdr-type-primary: #d8d8d6;
-  --mdr-type-secondary: #a5a5a3;
-  --mdr-type-muted: #858585;
-  --mdr-type-dark: #303030;
-
-  /* lines: a step above the surface they cross */
-  --mdr-line: #383838;
-  --mdr-line-faint: #303030;
-  --mdr-line-strong: #4a4a4a;
-
-  /* accents */
-  --mdr-red: #c62828;
-  --mdr-indigo: #040061;
-
-  /* the shared names the rest of this file reads */
-  --mdr-muted: var(--mdr-type-muted);
-  --mdr-text-gray-light: var(--mdr-type-muted);
-  --mdr-border: var(--mdr-line);
-  --mdr-border-faint: var(--mdr-line-faint);
-  --mdr-border-strong: var(--mdr-line-strong);
-  --mdr-selected: var(--mdr-deep-ash);
-  --mdr-control: var(--mdr-mineral);
-  --mdr-disabled: var(--mdr-slate);
-  --mdr-error: var(--mdr-red);
-}
-
-/* the page: smoked graphite, flat */
-body:not(:has(main[data-template='index'])) .page-wrapper {
-  background: var(--mdr-smoked) !important;
-}
-
-html body main#MainContent,
-html body main#MainContent .section-background,
-html body .mdr-frame {
-  background: transparent !important;
-}
-
-/* the product grid: one step lighter than the page around it */
-html body main .shopify-section:has(.resource-list--grid) {
-  background: var(--mdr-grid-surface) !important;
-}
-
-/* footer: the header's mineral grey -- the shell, top and bottom */
-footer {
-  background: var(--mdr-mineral) !important;
-  border-top: 0 !important;
-}
-
-/* the primary action: soft silver, dark type -- ADD TO CART, BUY NOW,
-   CHECK OUT. (The theme paints .button from its palette on the button
-   itself, so the colour is set on the buttons directly.) */
-.product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
-.mdr-buy-now,
-.cart__checkout-button,
-button[name='checkout'] {
-  background: var(--mdr-soft-silver) !important;
-  color: var(--mdr-type-dark) !important;
-  border-color: var(--mdr-soft-silver) !important;
-}
-
-/* every other button (CONTINUE SHOPPING, form buttons): deep ash */
-main .button:not(.button-unstyled):not(.add-to-cart-button):not(.mdr-buy-now):not(.cart__checkout-button):not([name='checkout']) {
-  background: var(--mdr-deep-ash) !important;
-  color: var(--mdr-type-primary) !important;
-  border-color: var(--mdr-deep-ash) !important;
-}
-
-/* product information: the options sit on mineral grey; the chosen one
-   is cool ash with indigo type -- the one place indigo can be read */
-.variant-option--buttons .variant-option__button-label {
-  background: var(--mdr-mineral) !important;
-}
-
-.variant-option--buttons .variant-option__button-label:has(:checked) {
-  background: var(--mdr-cool-ash) !important;
-}
-
-html body .variant-option--buttons .variant-option__button-label:has(:checked),
-html body .variant-option--buttons .variant-option__button-label:has(:checked) * {
-  color: var(--mdr-indigo) !important;
-}
-
-/* quantity: mineral cells, primary numerals, page-coloured seams */
-.quantity-selector {
-  --mdr-qty-bg: var(--mdr-mineral);
-  --mdr-qty-ink: var(--mdr-type-primary);
-  --mdr-qty-rule: var(--mdr-smoked);
-}
-
-/* the WEBRACK category you are in: full-strength type (the others sit at
-   the rail's quieter tone) */
-html body .mdr-allbar__list a[aria-current='page'] {
-  color: var(--mdr-type-primary) !important;
-}
-
-/* red: sold out (an important product notice) and errors */
-html body main .product-card .price--sold-out,
-html body main .product-card product-price:has(.price--sold-out) .price {
-  color: var(--mdr-red) !important;
-}
-
-/* ==========================================================================
-   FLOATING HEADER (snippets/mdr-float-header.liquid flips
-   html.mdr-hdr-compact). Expanded: the full masthead + rail on a solid Soft
-   Black fill, edge to edge. Compact: the same element condenses into a
-   floating bar -- its fill pulls in from the screen edges to a slim
-   translucent graphite bar round the logo row (MODARE, MENU, CART), with a
-   light blur -- square, no border, no stroke: a strip of the interface,
-   not a card; the rail fades away. Only the fill's
-   inset, colour and edge, the logo's scale and opacities animate -- no
-   layout moves, the page is padded by the full header either way.
-   The shell is fixed at every width now (was sticky from 750px).
-   ========================================================================== */
-:root {
-  --mdr-float-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
-  --mdr-float-dur: 0.34s;
-  /* the bar's side inset: 8px on phones; on wide screens it closes in to
-     the masthead's own frame (logo .. CART) plus a little air */
-  --mdr-float-x: max(8px, calc((100% - 840px) / 2));
-}
-
-#header-group {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0;
-  right: 0;
-  z-index: 16;
-  pointer-events: none;
-}
-
-#header-group :is(a, button, input, select, summary, [role='button'], label),
-#header-group .mdr-allbar-wrap {
-  pointer-events: auto;
-}
-
-body:not(:has(main[data-template='index'])) .page-wrapper {
-  padding-top: var(--mdr-header-h) !important;
-}
-
-html {
-  scroll-padding-top: var(--mdr-header-h);
-}
-
-body {
-  --sticky-header-offset: var(--mdr-header-h) !important;
-}
-
-/* the fill: solid Soft Black, edge to edge */
-#header-group::before {
-  background: var(--mdr-mineral) !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border: 0 !important;
-  border-radius: 0 !important;
-  transition:
-    inset var(--mdr-float-dur) var(--mdr-float-ease),
-    background-color var(--mdr-float-dur) var(--mdr-float-ease);
-}
-
-/* compact: a floating bar round the logo row */
-html.mdr-hdr-compact #header-group::before {
-  inset:
-    calc(env(safe-area-inset-top, 0px) + 6px)
-    var(--mdr-float-x)
-    calc(var(--mdr-rail-h, 36px) + 6px);
-  background: rgb(17 17 17 / 0.94) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  backdrop-filter: blur(14px) saturate(1.15);
-}
-
-/* the rail (WEBRACK / MENU / RETURN) steps away */
-.mdr-allbar-wrap {
-  transition:
-    opacity 0.2s ease,
-    transform var(--mdr-float-dur) var(--mdr-float-ease),
-    visibility 0s linear 0s;
-}
-
-html.mdr-hdr-compact .mdr-allbar-wrap {
-  opacity: 0;
-  transform: translateY(-10px);
-  visibility: hidden;
-  pointer-events: none !important;
-  transition:
-    opacity 0.16s ease,
-    transform var(--mdr-float-dur) var(--mdr-float-ease),
-    visibility 0s linear var(--mdr-float-dur);
-}
-
-/* the logo settles a touch smaller inside the bar */
-#header-component [data-testid='header-logo'] {
-  transform-origin: left center;
-  transition: transform var(--mdr-float-dur) var(--mdr-float-ease);
-}
-
-html.mdr-hdr-compact #header-component [data-testid='header-logo'] {
-  transform: scale(0.88);
-}
-
-/* MENU beside CART -- only in the bar */
-#header-component .header__drawer {
-  position: relative;
-}
-
-.mdr-compact-menu {
-  position: absolute;
-  right: calc(100% + 18px);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--mdr-text-gray);
-  font-size: var(--mdr-fs-md);
-  font-weight: var(--mdr-fw-strong);
-  line-height: 1;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.16s ease,
-    visibility 0s linear 0.16s;
-}
-
-html.mdr-hdr-compact .mdr-compact-menu {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.24s ease 0.08s,
-    visibility 0s linear 0s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #header-group::before,
-  .mdr-allbar-wrap,
-  #header-component [data-testid='header-logo'],
-  .mdr-compact-menu {
-    transition: none !important;
-  }
-}
-
-/* ADD TO CART | BUY NOW: one soft-silver rail, a hairline between them */
-.product-form-buttons .mdr-buy-now {
-  box-shadow: inset 1px 0 0 rgb(48 48 48 / 0.25) !important;
-}
-
-/* ==========================================================================
-   EDITORIAL REFINEMENT -- grid flush to the header, edge-to-edge cart
-   rules, thin lowercase type.
-   ========================================================================== */
-
-/* ---- Product grid starts at the header's bottom edge --------------------
-   The page is padded by the full header height (--mdr-header-h, the same
-   in both header states -- the floating bar is drawn inside that box), so
-   the grid's top rule sits exactly on the header's edge at rest and the
-   page never shifts when the header condenses. Only the section's own top
-   padding (24px) came between them. */
-main .shopify-section:has(.resource-list--grid) {
-  padding-top: 0 !important;
-}
-
-main .shopify-section:has(.resource-list--grid) .mdr-scrollfade {
-  margin-top: 0 !important;
-}
-
-/* ---- Cart: rules from screen edge to screen edge (phones) ---------------
-   The rows keep their padding (content stays 18px in); only the rule is
-   widened, to the viewport's width -- the cart column is centred, so
-   50% - 50vw from the row's middle is the screen edge. main clips any
-   sideways overflow so nothing scrolls horizontally. */
-@media screen and (max-width: 749px) {
-  main[data-template='cart'] {
-    overflow-x: clip;
-  }
-
-  main[data-template='cart'] tbody > .cart-items__table-row::after {
-    left: calc(50% - 50vw) !important;
-    right: calc(50% - 50vw) !important;
-  }
-
-  /* the same rule closes the discount row, before the totals */
-  main[data-template='cart'] .cart-discount {
-    position: relative;
-    display: block;
-  }
-
-  main[data-template='cart'] .cart-discount::after {
-    content: '';
-    position: absolute;
-    left: calc(50% - 50vw);
-    right: calc(50% - 50vw);
-    bottom: 0;
-    border-bottom: 1px solid var(--mdr-border);
-    pointer-events: none;
-  }
-}
-
-/* ---- CHECK OUT: its label in the action's light type (an older cart rule
-   colours button text with !important, so this needs the id) -------- */
-html body #checkout.cart__checkout-button,
-html body #checkout.cart__checkout-button *,
-html body .cart__checkout-button.cart__checkout-button.cart__checkout-button,
-html body .cart__checkout-button.cart__checkout-button.cart__checkout-button * {
-  color: var(--mdr-type-dark) !important;
-}
-
-/* ---- Type: small, uppercase, light, tight -------------------------------
-   Small capitals set close together -- a compact, almost compressed
-   rhythm, never stretched.
-   PGF Qualta ships 400 / 500 / 700 -- 400 (Regular) is the lightest file
-   it has, so it is the one weight (no 200/300 exists to load, and a
-   browser cannot make a typeface thinner than its lightest file -- it only
-   fakes bolder ones). Antialiased rendering keeps light-on-dark type from
-   blooming heavier than it is.
-   Size -- one scale:
-     --mdr-type-nav   10px  header: logo row, rail, floating bar
-     --mdr-type        9px  page: titles, prices, options, buttons, copy,
-                            cart
-     --mdr-type-foot   8px  footer
-   Tracking -- tight, by role (the general value everywhere, the roles
-   below it where they differ):
-     --mdr-track        -0.03em   general interface
-     --mdr-track-nav    -0.04em   navigation
-     --mdr-track-title  -0.035em  product names
-     --mdr-track-price  -0.025em  prices
-     --mdr-track-cart   -0.035em  cart labels
-     --mdr-track-copy   -0.025em  descriptions
-   Fields keep their own size (iOS zooms into any field under 16px).
-   The MODARE logo and all product artwork are images: untouched. */
-:root {
-  --mdr-fw-strong: 400;
-  --mdr-type-nav: 10px;
-  --mdr-type: 9px;
-  --mdr-type-foot: 8px;
-  --mdr-track: -0.03em;
-  --mdr-track-nav: -0.04em;
-  --mdr-track-title: -0.035em;
-  --mdr-track-price: -0.025em;
-  --mdr-track-cart: -0.035em;
-  --mdr-track-copy: -0.025em;
-}
-
-html body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html body,
-html body *,
-html body *::before,
-html body *::after {
-  font-weight: 400 !important;
-  text-transform: uppercase !important;
-  letter-spacing: var(--mdr-track) !important;
-  /* negative tracking narrows the space between words too: give it back,
-     so words stay words (MODERNA TEE, not MODERNATEE) */
-  word-spacing: 0.14em !important;
-}
-
-html body #header-group:not(#mdr-x) *:not(img):not(svg):not(path) {
-  font-size: var(--mdr-type-nav) !important;
-  font-weight: 400 !important;
-  letter-spacing: var(--mdr-track-nav) !important;
-}
-
-html body main:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
-  font-size: var(--mdr-type) !important;
-  font-weight: 400 !important;
-}
-
-html body footer:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
-  font-size: var(--mdr-type-foot) !important;
-  font-weight: 400 !important;
-  letter-spacing: var(--mdr-track-nav) !important;
-}
-
-/* roles */
-html body main:not(#mdr-x) :is(.product-card [class*='title'], .product-card .text-block p, .product-details h1, .product-details h1 *, .cart-items__title, .cart-items__title *) {
-  letter-spacing: var(--mdr-track-title) !important;
-}
-
-html body main:not(#mdr-x) :is(.price, .price *, product-price, product-price *, [class*='__price'], [class*='__price'] *, [class*='total-value'], [class*='total-value'] *) {
-  letter-spacing: var(--mdr-track-price) !important;
-}
-
-html body main[data-template='cart']:not(#mdr-x) :is(.cart-items__details, .cart-items__details *, .cart-totals, .cart-totals *, .cart-discount, .cart-discount *) {
-  letter-spacing: var(--mdr-track-cart) !important;
-}
-
-html body main:not(#mdr-x) :is(.product-details .rte, .product-details .rte *, .product-details [class*='description'], .product-details [class*='description'] *, .text-block--align-left p) {
-  letter-spacing: var(--mdr-track-copy) !important;
-}
-
-/* what a person types is shown as typed */
-html body :is(input, textarea, select),
-html body :is(input, textarea)::placeholder {
-  text-transform: none !important;
-  letter-spacing: normal !important;
 }
