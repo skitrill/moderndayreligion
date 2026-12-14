@@ -4022,7 +4022,8 @@ main .button:not(.button-unstyled):not(.add-to-cart-button):not(.mdr-buy-now):no
    Black fill, edge to edge. Compact: the same element condenses into a
    floating bar -- its fill pulls in from the screen edges to a slim
    translucent graphite bar round the logo row (MODARE, MENU, CART), with a
-   light blur and a hairline edge; the rail fades away. Only the fill's
+   light blur -- square, no border, no stroke: a strip of the interface,
+   not a card; the rail fades away. Only the fill's
    inset, colour and edge, the logo's scale and opacities animate -- no
    layout moves, the page is padded by the full header either way.
    The shell is fixed at every width now (was sticky from 750px).
@@ -4066,13 +4067,11 @@ body {
   background: var(--mdr-soft-black) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border: 1px solid transparent;
-  border-radius: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
   transition:
     inset var(--mdr-float-dur) var(--mdr-float-ease),
-    background-color var(--mdr-float-dur) var(--mdr-float-ease),
-    border-color var(--mdr-float-dur) var(--mdr-float-ease),
-    border-radius var(--mdr-float-dur) var(--mdr-float-ease);
+    background-color var(--mdr-float-dur) var(--mdr-float-ease);
 }
 
 /* compact: a floating bar round the logo row */
@@ -4084,8 +4083,6 @@ html.mdr-hdr-compact #header-group::before {
   background: rgb(24 24 24 / 0.74) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
-  border-color: rgb(255 255 255 / 0.07);
-  border-radius: 3px;
 }
 
 /* the rail (WEBRACK / MENU / RETURN) steps away */
@@ -4164,4 +4161,122 @@ html.mdr-hdr-compact .mdr-compact-menu {
 /* ADD TO CART | BUY NOW: one off-white rail, a hairline between them */
 .product-form-buttons .mdr-buy-now {
   box-shadow: inset 1px 0 0 rgb(8 8 8 / 0.22) !important;
+}
+
+/* ==========================================================================
+   EDITORIAL REFINEMENT -- grid flush to the header, edge-to-edge cart
+   rules, thin lowercase type.
+   ========================================================================== */
+
+/* ---- Product grid starts at the header's bottom edge --------------------
+   The page is padded by the full header height (--mdr-header-h, the same
+   in both header states -- the floating bar is drawn inside that box), so
+   the grid's top rule sits exactly on the header's edge at rest and the
+   page never shifts when the header condenses. Only the section's own top
+   padding (24px) came between them. */
+main .shopify-section:has(.resource-list--grid) {
+  padding-top: 0 !important;
+}
+
+main .shopify-section:has(.resource-list--grid) .mdr-scrollfade {
+  margin-top: 0 !important;
+}
+
+/* ---- Cart: rules from screen edge to screen edge (phones) ---------------
+   The rows keep their padding (content stays 18px in); only the rule is
+   widened, to the viewport's width -- the cart column is centred, so
+   50% - 50vw from the row's middle is the screen edge. main clips any
+   sideways overflow so nothing scrolls horizontally. */
+@media screen and (max-width: 749px) {
+  main[data-template='cart'] {
+    overflow-x: clip;
+  }
+
+  main[data-template='cart'] tbody > .cart-items__table-row::after {
+    left: calc(50% - 50vw) !important;
+    right: calc(50% - 50vw) !important;
+  }
+
+  /* the same rule closes the discount row, before the totals */
+  main[data-template='cart'] .cart-discount {
+    position: relative;
+    display: block;
+  }
+
+  main[data-template='cart'] .cart-discount::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    bottom: 0;
+    border-bottom: 1px solid var(--mdr-border);
+    pointer-events: none;
+  }
+}
+
+/* ---- CHECK OUT: black type on the off-white (was off-white on off-white:
+   an older rule coloured its text with !important) ---------------------- */
+html body #checkout.cart__checkout-button,
+html body #checkout.cart__checkout-button *,
+html body .cart__checkout-button.cart__checkout-button.cart__checkout-button,
+html body .cart__checkout-button.cart__checkout-button.cart__checkout-button * {
+  color: var(--mdr-black) !important;
+}
+
+/* ---- Type: small, uppercase, light, everywhere ---------------------------
+   Capitals at a small size with air between them, instead of large
+   capitals: the quiet comes from size, weight and tracking.
+   PGF Qualta ships 400 / 500 / 700 -- 400 (Regular) is the lightest file
+   it has, so it is the one weight (no 200/300 exists to load; a browser
+   cannot make a typeface thinner than its lightest file). Antialiased
+   rendering keeps light-on-dark type from blooming heavier than it is.
+   One scale for everything:
+     --mdr-type-nav   10px  header: logo row, rail, floating bar
+     --mdr-type        9px  page: titles, prices, options, buttons, copy,
+                            cart
+     --mdr-type-foot   8px  footer
+   Fields keep their own size (iOS zooms into any field under 16px).
+   The MODARE logo and all product artwork are images: untouched. */
+:root {
+  --mdr-fw-strong: 400;
+  --mdr-type-nav: 10px;
+  --mdr-type: 9px;
+  --mdr-type-foot: 8px;
+  --mdr-track: 0.08em;
+}
+
+html body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body,
+html body *,
+html body *::before,
+html body *::after {
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: var(--mdr-track) !important;
+}
+
+html body #header-group:not(#mdr-x) *:not(img):not(svg):not(path) {
+  font-size: var(--mdr-type-nav) !important;
+  font-weight: 400 !important;
+}
+
+html body main:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
+  font-size: var(--mdr-type) !important;
+  font-weight: 400 !important;
+}
+
+html body footer:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
+  font-size: var(--mdr-type-foot) !important;
+  font-weight: 400 !important;
+}
+
+/* what a person types is shown as typed */
+html body :is(input, textarea, select),
+html body :is(input, textarea)::placeholder {
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
