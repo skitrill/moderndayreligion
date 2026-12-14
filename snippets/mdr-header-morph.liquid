@@ -3,54 +3,64 @@
     expanded   wordmark + CART, then WEBRACK ---- MENU
     compact    wordmark + CART in a single slim strip
   Scrolling down condenses it; scrolling up (anywhere on the page, not only
-  at the top) restores it. This script only measures where things land and
-  flips html.mdr-morph -- every movement is a CSS transition in
-  assets/mdr-custom.css (HEADER MORPH block). Nothing changes layout: the
-  page keeps its padding, only transforms, opacity and the header fill move.
+  at the top) restores it. This script only decides the state and flips
+  html.mdr-morph -- every movement is one CSS transition (HEADER MORPH
+  block, assets/mdr-custom.css): transform and opacity, same duration and
+  curve for every part, so they move together and a reversal mid-way just
+  runs back from where it is.
 
   Where the compact strip is:
-    phones    the top of the screen, --mdr-compact-h tall (the header is
-              fixed there; its fill shrinks to the strip)
+    phones    the top of the screen, COMPACT_H tall (the header is fixed
+              there; its fills scale down to the strip)
     desktop   where the WEBRACK / MENU row already sits once the masthead
-              has scrolled away (the header is sticky with only that row
-              on screen) -- the wordmark and CART glide down into it
-  The wordmark and CART are moved to the strip's centre line (measured
-  here as --mdr-morph-*), the wordmark scaled to fit it.
+              has scrolled away -- the wordmark and CART glide down into it
 
-  Direction with hysteresis: movement is accumulated per direction and the
-  state only flips after 24px of travel one way, so tiny movements and
-  pauses never toggle it. Always expanded within 30px of the top, while
-  WEBRACK is open, and ignoring the rubber-band at either end of the page.
+  Cost per scroll frame: one read of scrollY and arithmetic; a class
+  toggle only when the state actually changes. No layout is read while
+  scrolling -- positions (and the page height) are measured once per
+  layout: on load, when fonts arrive, on resize, and when the page's
+  height changes (ResizeObserver).
+
+  Direction with hysteresis: movement is summed per direction (a turn
+  resets it) and the state flips after 10px of travel one way -- immediate
+  to a deliberate scroll, deaf to a pause or a finger's tremor. Always
+  expanded within 24px of the top and while WEBRACK is open; the rubber-band
+  past either end of the page is ignored.
 {%- enddoc -%}
 <script>
   (function () {
     var D = document;
     var H = D.documentElement;
-    var THRESHOLD = 24;
-    var TOP_ZONE = 30;
+    var THRESHOLD = 10;
+    var TOP_ZONE = 24;
     var COMPACT_H = 44;
 
-    var group, logo, mark, cart, wrap;
     var compact = false;
     var last = 0;
     var acc = 0;
     var queued = 0;
-    var stale = true;
+    var maxY = Infinity;
+    var dirty = true;
 
-    function find() {
-      group = D.getElementById('header-group');
-      logo = D.querySelector('#header-component a.header-logo');
-      mark = D.querySelector('#header-component [data-testid="header-logo"]') || logo;
-      cart = D.querySelector('#header-component .header__cart-link');
-      wrap = D.querySelector('#header-group .mdr-allbar-wrap');
-      return group && logo && cart && wrap;
+    function el(sel) {
+      return D.querySelector(sel);
     }
 
+    /* positions are read only here, and only in the expanded shape (the
+       compact one is transformed); a measure asked for while compact runs
+       as soon as the header is expanded again */
     function measure() {
-      if (compact || !find()) {
-        stale = true;
+      maxY = Math.max(0, H.scrollHeight - window.innerHeight);
+      if (compact) {
+        dirty = true;
         return;
       }
+      var group = el('#header-group');
+      var logo = el('#header-component a.header-logo');
+      var mark = el('#header-component [data-testid="header-logo"]') || logo;
+      var cart = el('#header-component .header__cart-link');
+      var wrap = el('#header-group .mdr-allbar-wrap');
+      if (!group || !logo || !cart || !wrap) return;
       var g = group.getBoundingClientRect();
       var l = logo.getBoundingClientRect();
       var m = mark.getBoundingClientRect();
@@ -60,59 +70,59 @@
       var stripTop = desktop ? w.top - g.top : 0;
       var stripH = desktop ? w.height : COMPACT_H;
       var centre = stripTop + stripH / 2;
-      var scale = Math.min(1, (stripH - (desktop ? 14 : 12)) / m.height);
       var s = H.style;
       s.setProperty('--mdr-compact-h', COMPACT_H + 'px');
-      s.setProperty('--mdr-morph-logo-s', scale.toFixed(3));
+      s.setProperty('--mdr-morph-fill-s', (COMPACT_H / g.height).toFixed(4));
+      s.setProperty('--mdr-morph-logo-s', Math.min(1, (stripH - (desktop ? 14 : 12)) / m.height).toFixed(3));
       s.setProperty('--mdr-morph-logo-dy', (centre - (l.top - g.top + l.height / 2)).toFixed(1) + 'px');
       s.setProperty('--mdr-morph-cart-dy', (centre - (c.top - g.top + c.height / 2)).toFixed(1) + 'px');
-      stale = false;
+      dirty = false;
     }
 
     function set(on) {
+      acc = 0;
       if (on === compact) return;
-      if (on && stale) measure();
       compact = on;
       H.classList.toggle('mdr-morph', on);
-      acc = 0;
-      if (!on && stale) requestAnimationFrame(measure);
+      if (!on && dirty) requestAnimationFrame(measure);
     }
 
-    function check() {
+    function frame() {
       queued = 0;
       var y = window.scrollY || window.pageYOffset || 0;
-      var max = Math.max(0, H.scrollHeight - window.innerHeight);
       var dy = y - last;
       last = y;
-      if (y <= TOP_ZONE || D.querySelector('.mdr-allbar.is-open')) {
+      if (y <= TOP_ZONE || el('#header-group .mdr-allbar.is-open')) {
         set(false);
         return;
       }
-      if (y >= max - 2 && dy < 0) return;
-      if (dy > 0) acc = Math.max(0, acc) + dy;
-      else if (dy < 0) acc = Math.min(0, acc) + dy;
+      /* rubber-band at the bottom: the bounce back reads as an upward
+         scroll -- not one the person made */
+      if (y > maxY) return;
+      if (dy > 0) acc = acc > 0 ? acc + dy : dy;
+      else if (dy < 0) acc = acc < 0 ? acc + dy : dy;
       if (!compact && acc > THRESHOLD) set(true);
       else if (compact && acc < -THRESHOLD) set(false);
     }
 
+    function onScroll() {
+      if (!queued) queued = requestAnimationFrame(frame);
+    }
+
+    function remeasure() {
+      requestAnimationFrame(measure);
+    }
+
     function start() {
-      if (!find() || D.querySelector('main[data-template="index"]')) return;
+      if (!el('#header-group') || el('main[data-template="index"]')) return;
       measure();
       last = window.scrollY || 0;
       if (last > TOP_ZONE) set(true);
-      window.addEventListener(
-        'scroll',
-        function () {
-          if (!queued) queued = requestAnimationFrame(check);
-        },
-        { passive: true }
-      );
-      window.addEventListener('resize', function () {
-        stale = true;
-        if (!compact) requestAnimationFrame(measure);
-      });
-      if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { stale = true; measure(); });
-      window.addEventListener('load', function () { stale = true; measure(); });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', remeasure, { passive: true });
+      window.addEventListener('load', remeasure);
+      if (D.fonts && D.fonts.ready) D.fonts.ready.then(remeasure);
+      if (window.ResizeObserver) new ResizeObserver(remeasure).observe(D.body);
     }
 
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);

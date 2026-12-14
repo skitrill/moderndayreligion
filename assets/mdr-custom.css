@@ -3847,65 +3847,113 @@ html body main:not(#mdr-x) .size-chart__content :is(p, small, caption) {
    HEADER MORPH (snippets/mdr-header-morph.liquid flips html.mdr-morph).
    One header, two shapes -- expanded: wordmark + CART over WEBRACK ---- MENU;
    compact: wordmark + CART in one slim strip. Going compact, the WEBRACK /
-   MENU row rises and folds up into the wordmark's row as it fades, while
-   the wordmark scales down onto the strip's centre line and CART comes
-   level with it; on phones the header's fill closes up to the strip at
-   the same time. Reversed going back. Transforms, opacity and the fill's
-   edge only -- no layout moves, so the page never shifts.
-   The strip's position and the distances are measured by the script
-   (--mdr-compact-h, --mdr-morph-logo-dy / -s, --mdr-morph-cart-dy).
+   MENU row rises and folds up into the wordmark's row as it fades, the
+   wordmark scales down onto the strip's centre line and CART comes level
+   with it; on phones the header's fill closes up to the strip. Reversed
+   going back.
+
+   Opaque: two solid layers, no translucency, no blur --
+     ::before  expanded fill, #303030
+     ::after   compact fill,  #111111 (cross-fades in over ::before)
+   On phones both shrink to the strip with transform: scaleY from the top
+   (compositor-only -- no layout property animates).
+
+   One motion: every part uses the same duration and curve, no staggered
+   delays, transform and opacity only, so they always move as one and a
+   reversal mid-way simply runs back from where it is. Distances are
+   measured by the script once per layout, not per scroll frame
+   (--mdr-compact-h, --mdr-morph-logo-dy / -s, --mdr-morph-cart-dy,
+   --mdr-morph-fill-s).
    ========================================================================== */
 :root {
-  --mdr-morph-dur: 0.42s;
-  --mdr-morph-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --mdr-morph-dur: 300ms;
+  --mdr-morph-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --mdr-header-fill: #303030;
+  --mdr-header-fill-compact: #111111;
+}
+
+/* opaque fills */
+#header-group::before,
+#header-group::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform-origin: center top;
+  transition:
+    transform var(--mdr-morph-dur) var(--mdr-morph-ease),
+    opacity var(--mdr-morph-dur) var(--mdr-morph-ease);
+}
+
+#header-group::before {
+  background: var(--mdr-header-fill) !important;
+}
+
+#header-group::after {
+  background: var(--mdr-header-fill-compact);
+  opacity: 0;
+}
+
+html.mdr-morph #header-group::after {
+  opacity: 1;
+}
+
+/* the status bar above the header takes the header's colour */
+.mdr-edge {
+  background-color: var(--mdr-header-fill) !important;
+}
+
+html.mdr-morph .mdr-edge {
+  background-color: var(--mdr-header-fill-compact) !important;
+}
+
+/* the moving parts: one duration, one curve */
+#header-component a.header-logo,
+#header-component .header__cart-link,
+#header-group .mdr-allbar-wrap {
+  transition:
+    transform var(--mdr-morph-dur) var(--mdr-morph-ease),
+    opacity var(--mdr-morph-dur) var(--mdr-morph-ease),
+    visibility 0s linear 0s;
+  will-change: transform;
 }
 
 #header-component a.header-logo {
   transform-origin: left center;
-  transition: transform var(--mdr-morph-dur) var(--mdr-morph-ease);
-}
-
-#header-component .header__cart-link {
-  transition: transform var(--mdr-morph-dur) var(--mdr-morph-ease);
 }
 
 html.mdr-morph #header-component a.header-logo {
-  transform: translateY(var(--mdr-morph-logo-dy, 0px)) scale(var(--mdr-morph-logo-s, 1));
+  transform: translate3d(0, var(--mdr-morph-logo-dy, 0px), 0) scale(var(--mdr-morph-logo-s, 1));
 }
 
 html.mdr-morph #header-component .header__cart-link {
-  transform: translateY(var(--mdr-morph-cart-dy, 0px));
+  transform: translate3d(0, var(--mdr-morph-cart-dy, 0px), 0);
 }
 
 /* WEBRACK ---- MENU folds up into the wordmark's row */
 #header-group .mdr-allbar-wrap {
   transform-origin: center top;
-  transition:
-    opacity 0.26s ease 0.06s,
-    transform var(--mdr-morph-dur) var(--mdr-morph-ease),
-    visibility 0s linear 0s;
 }
 
 html.mdr-morph #header-group .mdr-allbar-wrap {
   opacity: 0;
-  transform: translateY(-16px) scaleY(0.6);
+  transform: translate3d(0, -16px, 0) scaleY(0.6);
   visibility: hidden;
   pointer-events: none !important;
   transition:
-    opacity 0.18s ease,
     transform var(--mdr-morph-dur) var(--mdr-morph-ease),
+    opacity var(--mdr-morph-dur) var(--mdr-morph-ease),
     visibility 0s linear var(--mdr-morph-dur);
 }
 
-/* phones: the header's fill closes up to the strip at the top of the
-   screen (the header is fixed there; the page beneath keeps its padding) */
+/* phones: both fills close up to the strip at the top of the screen */
 @media screen and (max-width: 749px) {
-  #header-group::before {
-    transition: bottom var(--mdr-morph-dur) var(--mdr-morph-ease);
-  }
-
-  html.mdr-morph #header-group::before {
-    bottom: calc(var(--mdr-header-h, 96px) - var(--mdr-compact-h, 44px));
+  html.mdr-morph #header-group::before,
+  html.mdr-morph #header-group::after {
+    transform: scaleY(var(--mdr-morph-fill-s, 1));
   }
 }
 
@@ -3913,7 +3961,8 @@ html.mdr-morph #header-group .mdr-allbar-wrap {
   #header-component a.header-logo,
   #header-component .header__cart-link,
   #header-group .mdr-allbar-wrap,
-  #header-group::before {
+  #header-group::before,
+  #header-group::after {
     transition: none !important;
   }
 }
