@@ -3861,3 +3861,35 @@ body {
   );
   will-change: transform;
 }
+
+/* ---- WEBRACK chevron: a small right-pointing chevron after the word,
+   cap-height tall, in the nav's own stroke weight. When the titles open
+   it pops -- a quick springy swing through 180deg (pointing back at
+   WEBRACK: tap again to close) with a slight overshoot -- and swings back
+   when they close. */
+.mdr-chevron {
+  flex: 0 0 auto;
+  width: 0.46em;
+  height: 0.74em;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mdr-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.mdr-allbar.is-open .mdr-chevron {
+  transform: rotate(180deg) scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mdr-chevron {
+    transition: none;
+  }
+}
