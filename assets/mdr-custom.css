@@ -3892,3 +3892,55 @@ body {
 .mdr-allbar.is-open .mdr-chevron {
   transform: scaleX(-1);
 }
+
+/* ==========================================================================
+   PLATINUM PAGES. The page itself is platinum (#E5E4E2); the shell --
+   masthead, nav row, footer -- keeps its graphite exactly as before, and
+   the home / lock screen stays graphite end to end. Text on the platinum
+   is a quiet mid grey for body copy (--mdr-text-gray) and a near-black for
+   the primary text (--mdr-ink), both readable on the light ground.
+
+   How: the colour sources are re-pointed inside <main> only (not :root), so
+   the header, footer and overlays (cart drawer, search, quick add), which
+   live outside <main>, keep reading the graphite set. Derived tokens are
+   re-declared here too -- a custom property's var()s resolve where it is
+   declared, so the :root copies would otherwise keep the graphite maths.
+   ========================================================================== */
+:root {
+  --mdr-platinum: #e5e4e2;
+  --mdr-platinum-rgb: 229 228 226;
+  /* the shell keeps its colour now that the page behind it is light: the
+     glass is the solid graphite it used to read as over the dark page */
+  --mdr-interface-glass: var(--mdr-interface-solid);
+}
+
+/* the canvas behind everything but the shell (not the home / lock screen) */
+body:not(:has(main[data-template='index'])) .page-wrapper {
+  background-color: var(--mdr-platinum) !important;
+}
+
+main#MainContent:not([data-template='index']) {
+  background-color: var(--mdr-platinum);
+  color-scheme: light;
+  /* sources */
+  --mdr-surface: var(--mdr-platinum);
+  --mdr-surface-rgb: var(--mdr-platinum-rgb);
+  --mdr-light: #1f1f1f;
+  --mdr-light-rgb: 31 31 31;
+  --mdr-graphite: #6b6b6b;
+  /* derived */
+  --mdr-ink: var(--mdr-light);
+  --mdr-muted: color-mix(in srgb, var(--mdr-graphite), var(--mdr-surface) 35%);
+  --mdr-border: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 14%);
+  --mdr-border-strong: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 36%);
+  --mdr-selected: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 8%);
+  --mdr-disabled: color-mix(in srgb, var(--mdr-surface), var(--mdr-ink) 25%);
+  --mdr-error: #b3261e;
+  --mdr-bg: var(--mdr-surface);
+  --mdr-paper: var(--mdr-surface);
+  --mdr-canvas: var(--mdr-surface);
+  --mdr-canvas-rgb: var(--mdr-surface-rgb);
+  --mdr-text-gray: var(--mdr-graphite);
+  --mdr-text-gray-light: var(--mdr-muted);
+  --mdr-border-faint: var(--mdr-border);
+}
