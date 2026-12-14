@@ -2,8 +2,10 @@
   Header morph. One header, two shapes:
     expanded   wordmark + CART, then WEBRACK ---- MENU
     compact    wordmark + CART in a single slim strip
-  Scrolling down condenses it; scrolling up (anywhere on the page, not only
-  at the top) restores it. This script only decides the state and flips
+  Scrolling down condenses it at once. Scrolling back up keeps it compact
+  while the gesture (and any iOS momentum) is still moving, and expands it
+  once scrolling has settled for SETTLE_MS -- compact is the stable state
+  in motion, expanded a resting state (the state machine is in frame()). This script only decides the state and flips
   html.mdr-morph -- every movement is one CSS transition (HEADER MORPH
   block, assets/mdr-custom.css): transform and opacity, same duration and
   curve for every part, so they move together and a reversal mid-way just
@@ -22,10 +24,10 @@
   height changes (ResizeObserver).
 
   Direction with hysteresis: movement is summed per direction (a turn
-  resets it) and the state flips after 10px of travel one way -- immediate
-  to a deliberate scroll, deaf to a pause or a finger's tremor. Always
-  expanded within 24px of the top and while WEBRACK is open; the rubber-band
-  past either end of the page is ignored.
+  resets it) and only 10px of travel one way counts as a direction, so a
+  finger's tremor never changes anything. Arriving within 24px of the top
+  also expands once settled; WEBRACK open keeps it expanded; the
+  rubber-band past the bottom of the page is ignored.
 {%- enddoc -%}
 <script>
   (function () {
@@ -36,6 +38,10 @@
     var COMPACT_H = 44;
 
     var compact = false;
+    var state = 'expanded';
+    var SETTLE_MS = 200;
+    var settleTimer = 0;
+    var lastScrollAt = 0;
     var last = 0;
     var acc = 0;
     var queued = 0;
@@ -79,12 +85,43 @@
       dirty = false;
     }
 
-    function set(on) {
+    /* the state machine:
+         EXPANDED --(scroll down past THRESHOLD)--> COMPACT        (at once)
+         COMPACT  --(scroll up past THRESHOLD)----> UP             (still compact)
+         UP       --(no scroll for SETTLE_MS)-----> EXPANDED       (the morph)
+         UP       --(scroll down past THRESHOLD)--> COMPACT        (expansion cancelled)
+       Compact is the stable state while a gesture is moving; expanded is a
+       resting state, reached only once scrolling has stopped. iOS momentum
+       keeps firing scroll events, so a flick counts as scrolling until it
+       has fully coasted to a stop. */
+    function setState(next) {
       acc = 0;
-      if (on === compact) return;
-      compact = on;
-      H.classList.toggle('mdr-morph', on);
-      if (!on && dirty) requestAnimationFrame(measure);
+      if (next === state) return;
+      var wasCompact = state !== 'expanded';
+      state = next;
+      H.setAttribute('data-mdr-header', next);
+      var isCompact = next !== 'expanded';
+      if (isCompact !== wasCompact) {
+        H.classList.toggle('mdr-morph', isCompact);
+        compact = isCompact;
+        if (!isCompact && dirty) requestAnimationFrame(measure);
+      }
+    }
+
+    /* settling: one timer, re-armed for the remaining time rather than
+       cleared and re-created on every scroll event */
+    function armSettle() {
+      if (!settleTimer) settleTimer = setTimeout(settleCheck, SETTLE_MS);
+    }
+
+    function settleCheck() {
+      settleTimer = 0;
+      var idle = performance.now() - lastScrollAt;
+      if (idle < SETTLE_MS) {
+        settleTimer = setTimeout(settleCheck, SETTLE_MS - idle);
+        return;
+      }
+      if (state === 'up') setState('expanded');
     }
 
     function frame() {
@@ -92,20 +129,32 @@
       var y = window.scrollY || window.pageYOffset || 0;
       var dy = y - last;
       last = y;
-      if (y <= TOP_ZONE || el('#header-group .mdr-allbar.is-open')) {
-        set(false);
+      if (el('#header-group .mdr-allbar.is-open')) {
+        setState('expanded');
         return;
       }
-      /* rubber-band at the bottom: the bounce back reads as an upward
-         scroll -- not one the person made */
+      /* rubber-band past the bottom: the bounce back reads as an upward
+         scroll the person didn't make */
       if (y > maxY) return;
       if (dy > 0) acc = acc > 0 ? acc + dy : dy;
       else if (dy < 0) acc = acc < 0 ? acc + dy : dy;
-      if (!compact && acc > THRESHOLD) set(true);
-      else if (compact && acc < -THRESHOLD) set(false);
+
+      if (state === 'expanded') {
+        if (acc > THRESHOLD && y > TOP_ZONE) setState('compact');
+      } else if (state === 'compact') {
+        /* heading back up, or arriving at the top: expand once it settles */
+        if (acc < -THRESHOLD || y <= TOP_ZONE) {
+          setState('up');
+          armSettle();
+        }
+      } else if (state === 'up') {
+        if (acc > THRESHOLD && y > TOP_ZONE) setState('compact');
+        else armSettle();
+      }
     }
 
     function onScroll() {
+      lastScrollAt = performance.now();
       if (!queued) queued = requestAnimationFrame(frame);
     }
 
@@ -117,7 +166,8 @@
       if (!el('#header-group') || el('main[data-template="index"]')) return;
       measure();
       last = window.scrollY || 0;
-      if (last > TOP_ZONE) set(true);
+      H.setAttribute('data-mdr-header', state);
+      if (last > TOP_ZONE) setState('compact');
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', remeasure, { passive: true });
       window.addEventListener('load', remeasure);
