@@ -47,8 +47,16 @@
       return window.scrollY || window.pageYOffset || D.documentElement.scrollTop || 0;
     }
 
+    /* the page height, cached: read in a ResizeObserver callback (layout is
+       already fresh there), not on every scroll frame, where reading
+       scrollHeight forces a layout whenever images or fonts have just
+       changed it */
+    var docH = D.documentElement.scrollHeight;
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { docH = D.documentElement.scrollHeight; }).observe(D.body);
+    }
     function maxScroll() {
-      return Math.max(0, D.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, (window.ResizeObserver ? docH : D.documentElement.scrollHeight) - window.innerHeight);
     }
 
     /* Smooth + wavy: an ease-in-out S-curve with a gentle spring settle at the
@@ -144,6 +152,7 @@
     function ensureTopButton() {
       if (topBtn && topBtn.isConnected && topBtn.parentNode === D.body) return;
       topBtn = D.querySelector('.mdr-scrolltop');
+      topVisible = null;
       if (!topBtn) {
         topBtn = D.createElement('button');
         topBtn.type = 'button';
@@ -162,11 +171,16 @@
       if (topBtn.parentNode !== D.body) D.body.appendChild(topBtn);
     }
 
+    var topVisible = null;
     function updateVisibility() {
       var y = scrollTop();
       var maxY = maxScroll();
       var atBottom = maxY > 40 && y >= maxY - 4;
-      if (topBtn) topBtn.classList.toggle('mdr-visible', y > 80 || atBottom);
+      var show = y > 80 || atBottom;
+      if (topBtn && show !== topVisible) {
+        topVisible = show;
+        topBtn.classList.toggle('mdr-visible', show);
+      }
     }
 
     function init() {
@@ -194,7 +208,13 @@
     /* Re-wire / re-pin after Horizon section hydration swaps header DOM */
     var hc = D.querySelector('#header-component');
     if (hc && window.MutationObserver) {
-      new MutationObserver(init).observe(hc, { childList: true, subtree: true });
+      /* once per frame at most: a cart-count update or a section swap
+         arrives as a burst of mutations */
+      var initRAF = null;
+      new MutationObserver(function () {
+        if (initRAF) return;
+        initRAF = requestAnimationFrame(function () { initRAF = null; init(); });
+      }).observe(hc, { childList: true, subtree: true });
     }
   })();
 

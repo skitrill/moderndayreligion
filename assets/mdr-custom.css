@@ -3998,3 +3998,18 @@ html body footer:not(#mdr-x) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* ==========================================================================
+   VIEWPORT HEIGHT -- Safari's toolbar. .page-wrapper (base.css) is
+   min-height: 100dvh, and dvh changes continuously while Safari's toolbar
+   collapses and comes back during a scroll: every change re-laid out the
+   whole page, and on a short page the footer (pushed down by
+   margin-top: auto) moved with it. The large viewport (lvh -- the screen
+   with the toolbar collapsed) is fixed for the page's life: the page is
+   sized once and nothing moves while scrolling. 100vh first for browsers
+   without lvh (Safari treats vh as the large viewport too).
+   ========================================================================== */
+.page-wrapper {
+  min-height: 100vh;
+  min-height: 100lvh;
+}
