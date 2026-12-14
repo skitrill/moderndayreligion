@@ -42,13 +42,12 @@
 
   The whole site is the home screen's environment: its graphite and its
   warm off-white.
-  --mdr-landing-bg      the page: Pure White (#FFFFFF)
+  --mdr-landing-bg      the page: Smoked Graphite (#242424)
   --mdr-surface         the canvas everywhere = that graphite
-  --mdr-light           primary text: graphite #252525 (the name is
-                        historic) -- primary text (--mdr-ink, assets/mdr-custom.css);
+  --mdr-light           primary text: #D8D8D6 (--mdr-ink, assets/mdr-custom.css);
                         -rgb: the same as a triplet, for the theme's
                         translucent lines and placeholders (keep in step)
-  --mdr-graphite        secondary text: #777777
+  --mdr-graphite        secondary text: #A5A5A3
   --mdr-interface-*     the shell's material -- masthead, WEBRACK rail,
                         footer: a graphite-tinted glass (colour, alpha, blur)
   --mdr-interface-glass that material as the translucent fill the shell uses
@@ -76,19 +75,19 @@
 {%- endcomment -%}
 <style>
   :root {
-    --mdr-landing-bg: #ffffff;
+    --mdr-landing-bg: #242424;
     --mdr-surface: var(--mdr-landing-bg);
-    --mdr-surface-rgb: 255 255 255;
-    --mdr-light: #252525;
-    --mdr-light-rgb: 37 37 37;
-    --mdr-graphite: #777777;
-    --mdr-interface-color: #ffffff;
+    --mdr-surface-rgb: 36 36 36;
+    --mdr-light: #d8d8d6;
+    --mdr-light-rgb: 216 216 214;
+    --mdr-graphite: #a5a5a3;
+    --mdr-interface-color: #303030;
     --mdr-interface-alpha: 100%;
     --mdr-interface-blur: blur(10px) saturate(1.2);
     --mdr-interface-glass: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), transparent);
     --mdr-interface-solid: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), var(--mdr-surface));
   }
-  html { background-color: var(--mdr-interface-solid); color-scheme: light; }
+  html { background-color: var(--mdr-interface-solid); color-scheme: dark; }
   body { background-color: transparent; }
   .page-wrapper { background-color: var(--mdr-surface); }
   .mdr-edge {
@@ -108,7 +107,7 @@
   html, body, .page-wrapper { background-color: var(--mdr-landing-bg); }
   {%- endif %}
 </style>
-<meta name="theme-color" content="{% if mdr_landing %}#ffffff{% endif %}">
+<meta name="theme-color" content="{% if mdr_landing %}#242424{% endif %}">
 <script>
   /* theme-color takes a plain colour: give it the resolved shell colour
      (html's background above), so it is never a second value.

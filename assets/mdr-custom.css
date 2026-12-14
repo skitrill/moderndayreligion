@@ -503,7 +503,6 @@ footer .footer-utilities__group-copyright,
 footer .footer-utilities__group-copyright * {
   font-size: var(--mdr-fs-2xs) !important;
   line-height: 1.2 !important;
-  letter-spacing: 0.04em !important;
   color: var(--mdr-graphite) !important;
   text-shadow: none !important;
 }
@@ -560,7 +559,6 @@ footer .mdr-fnav .mdr-fnav__toggle {
   font-family: 'PGF Qualta', 'Anonymous Pro', monospace;
   font-size: 0.6rem;
   line-height: 1;
-  letter-spacing: 0.04em;
   opacity: 0;
   transform: translateY(6px);
   pointer-events: none;
@@ -1079,7 +1077,6 @@ product-price *,
    editorial, not a sales shout */
 .group-block-content:has(> product-price) > product-price .price {
   font-size: var(--mdr-fs-sm) !important;
-  letter-spacing: 0.03em !important;
 }
 
 /* image <-> title: the whole details column is wrapped in one shell
@@ -1135,7 +1132,6 @@ product-price *,
   max-width: none !important;
   font-size: var(--mdr-fs-xs) !important;
   line-height: 1.3 !important;
-  letter-spacing: 0.02em !important;
   text-align: left !important;
   --text-align: left !important;
   overflow-wrap: break-word;
@@ -1792,7 +1788,6 @@ main[data-template='cart'] .cart-page--empty > * {
   font-size: var(--mdr-fs-md);
   font-weight: var(--mdr-fw-strong);
   line-height: 1.2;
-  letter-spacing: 0.03em;
 }
 
 .cart-page__items {
@@ -1901,7 +1896,6 @@ main[data-template='cart'] .cart-page--empty > * {
 button[name='checkout'] {
   font-size: var(--mdr-fs-md) !important;
   font-weight: var(--mdr-fw-strong) !important;
-  letter-spacing: 0.03em !important;
 }
 
 .product-form-buttons > .accelerated-checkout-block {
@@ -2086,7 +2080,6 @@ button.link,
      all render in the font's one true weight. Letter-spacing matches
      the rest of the site's small uppercase labels (buttons, nav, footer). */
   font-weight: 400;
-  letter-spacing: 0.04em;
   border: 0 !important;
   border-radius: 0 !important;
   transition: opacity var(--animation-speed-fast, 0.14s) var(--animation-easing, ease);
@@ -2311,7 +2304,6 @@ product-card:active .card-gallery {
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
   line-height: 1;
-  letter-spacing: 0.04em;
   color: var(--color-foreground-muted);
   text-decoration: none;
 }
@@ -2395,7 +2387,6 @@ product-card:active .card-gallery {
   color: var(--color-foreground);
   /* the nav items' and buttons' size (0.625rem) */
   font-size: var(--mdr-fs-sm);
-  letter-spacing: 0.04em;
   padding: 0 6px;
   pointer-events: auto;
 }
@@ -2423,7 +2414,6 @@ product-card:active .card-gallery {
   color: var(--color-primary-button-text);
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
-  letter-spacing: 0.04em;
   padding: 0 7px;
   cursor: pointer;
   pointer-events: auto;
@@ -2447,7 +2437,6 @@ product-card:active .card-gallery {
   border: 1px solid var(--mdr-border-strong);
   font-family: var(--font-accent--family, inherit);
   font-size: var(--mdr-fs-sm);
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-foreground-muted);
   pointer-events: auto;
@@ -3047,7 +3036,6 @@ main .product-information__grid.product-information__grid .product-details h1 {
   font-size: var(--mdr-fs-lg) !important;
   font-weight: var(--mdr-fw-strong) !important;
   line-height: 1.1 !important;
-  letter-spacing: 0.02em !important;
 }
 
 /* ==========================================================================
@@ -3155,7 +3143,6 @@ cart-drawer .button:not(.button-secondary, .button-unstyled) *,
   background-image: none !important;
   border: 0 !important;
   line-height: 1 !important;
-  letter-spacing: 0.04em !important;
   text-shadow: none !important;
 }
 
@@ -3356,7 +3343,6 @@ main[data-template='collection']
   font: inherit;
   font-size: var(--mdr-fs-lg);
   font-weight: var(--mdr-fw-strong);
-  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -3465,7 +3451,6 @@ main[data-template='collection']
   flex: 0 0 auto;
   color: var(--mdr-text-gray);
   font-size: var(--mdr-fs-lg);
-  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   opacity: 0.7;
@@ -3693,7 +3678,6 @@ main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card .te
 main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card product-price .price {
   font-size: var(--mdr-fs-sm) !important;
   line-height: 1.25 !important;
-  letter-spacing: 0.03em !important;
   color: var(--mdr-graphite) !important;
 }
 
@@ -3963,45 +3947,43 @@ html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resour
 }
 
 /* ==========================================================================
-   LIGHT PALETTE -- platinum editorial. Whites, platinum, cool greys, ash
-   and graphite; red and indigo only as rare, purposeful interruptions.
-   The page's own sources (surface white, ink #252525, secondary #777) are
-   set in <head> (snippets/meta-tags.liquid); everything else is named
-   here and read by name below.
+   MINERAL PALETTE -- smoked graphite, mineral grey, ash, platinum. A
+   tonal hierarchy, not one flat grey: each layer a small step from the
+   next. Red is the one accent on these dark surfaces; indigo appears only
+   where it can be read (on the light ash of a chosen option).
+   The page's own sources (surface #242424, ink #D8D8D6, secondary
+   #A5A5A3, header #303030) are set in <head> (snippets/meta-tags.liquid).
    ========================================================================== */
 :root {
-  /* surfaces */
-  --mdr-white: #ffffff;
-  --mdr-porcelain: #f8f8f7;
-  --mdr-platinum-2: #eeeeed;
-  --mdr-cool-silver: #e3e3e1;
-  --mdr-light-ash: #d2d2d0;
-  --mdr-mist: #c4c4c2;
-  --mdr-graphite-surface: #303030;
-  --mdr-deep-graphite: #202020;
-  --mdr-near-black: #111111;
-  --mdr-info-surface: #f1f1ef;
-  --mdr-menu-surface: #f5f5f3;
+  /* primary backgrounds */
+  --mdr-smoked: #242424;
+  --mdr-mineral: #303030;
+  --mdr-deep-ash: #383838;
+  --mdr-slate: #444444;
+  --mdr-grid-surface: #292929;
+  --mdr-overlay: #202020;
+  --mdr-float: #111111;
+
+  /* secondary (light) surfaces */
+  --mdr-platinum-grey: #bdbdbb;
+  --mdr-cool-ash: #d0d0ce;
+  --mdr-mist: #dededc;
+  --mdr-soft-silver: #e8e8e6;
 
   /* type */
-  --mdr-type-primary: #252525;
-  --mdr-type-secondary: #777777;
-  --mdr-type-muted: #999999;
-  --mdr-type-disabled: #b8b8b8;
-  --mdr-type-light: #f5f5f3;
+  --mdr-type-primary: #d8d8d6;
+  --mdr-type-secondary: #a5a5a3;
+  --mdr-type-muted: #858585;
+  --mdr-type-dark: #303030;
 
-  /* lines */
-  --mdr-line: #dcdcdc;
-  --mdr-line-faint: #e8e8e6;
-  --mdr-line-strong: #bebebc;
+  /* lines: a step above the surface they cross */
+  --mdr-line: #383838;
+  --mdr-line-faint: #303030;
+  --mdr-line-strong: #4a4a4a;
 
-  /* accents -- occasional, never together */
+  /* accents */
   --mdr-red: #c62828;
-  --mdr-red-dark: #8f1d25;
-  --mdr-red-soft: #f3e7e6;
   --mdr-indigo: #040061;
-  --mdr-indigo-2: #17146d;
-  --mdr-indigo-soft: #eaeaf2;
 
   /* the shared names the rest of this file reads */
   --mdr-muted: var(--mdr-type-muted);
@@ -4009,83 +3991,82 @@ html body main[data-template='collection'] [id$='__product_list_fa6P9H'] .resour
   --mdr-border: var(--mdr-line);
   --mdr-border-faint: var(--mdr-line-faint);
   --mdr-border-strong: var(--mdr-line-strong);
-  --mdr-selected: var(--mdr-cool-silver);
-  --mdr-control: var(--mdr-platinum-2);
-  --mdr-disabled: var(--mdr-type-disabled);
+  --mdr-selected: var(--mdr-deep-ash);
+  --mdr-control: var(--mdr-mineral);
+  --mdr-disabled: var(--mdr-slate);
   --mdr-error: var(--mdr-red);
-
-  /* the logo: a deep graphite block, the letters cut through to the page */
-  --mdr-label-fill: var(--mdr-deep-graphite);
 }
 
-/* the page: white easing to porcelain down its length -- depth, not a
-   visible gradient */
+/* the page: smoked graphite, flat */
 body:not(:has(main[data-template='index'])) .page-wrapper {
-  background: linear-gradient(180deg, var(--mdr-white) 0%, var(--mdr-white) 40%, var(--mdr-porcelain) 100%) !important;
+  background: var(--mdr-smoked) !important;
 }
 
-/* the content area lets that gradient through (it painted its own white,
-   which showed as a step where it ended) */
 html body main#MainContent,
 html body main#MainContent .section-background,
 html body .mdr-frame {
   background: transparent !important;
 }
 
-/* footer: porcelain, one thin rule above it */
-footer {
-  background: var(--mdr-porcelain) !important;
-  border-top: 1px solid var(--mdr-line-faint) !important;
+/* the product grid: one step lighter than the page around it */
+html body main .shopify-section:has(.resource-list--grid) {
+  background: var(--mdr-grid-surface) !important;
 }
 
-/* the primary action: near black, light type -- ADD TO CART, BUY NOW,
+/* footer: the header's mineral grey -- the shell, top and bottom */
+footer {
+  background: var(--mdr-mineral) !important;
+  border-top: 0 !important;
+}
+
+/* the primary action: soft silver, dark type -- ADD TO CART, BUY NOW,
    CHECK OUT. (The theme paints .button from its palette on the button
    itself, so the colour is set on the buttons directly.) */
 .product-form-buttons .add-to-cart-button:not(.sticky-add-to-cart__button),
 .mdr-buy-now,
 .cart__checkout-button,
 button[name='checkout'] {
-  background: var(--mdr-near-black) !important;
-  color: var(--mdr-type-light) !important;
-  border-color: var(--mdr-near-black) !important;
+  background: var(--mdr-soft-silver) !important;
+  color: var(--mdr-type-dark) !important;
+  border-color: var(--mdr-soft-silver) !important;
 }
 
-/* every other button (CONTINUE SHOPPING, form buttons): platinum,
-   graphite type -- present, never competing with the action */
+/* every other button (CONTINUE SHOPPING, form buttons): deep ash */
 main .button:not(.button-unstyled):not(.add-to-cart-button):not(.mdr-buy-now):not(.cart__checkout-button):not([name='checkout']) {
-  background: var(--mdr-platinum-2) !important;
+  background: var(--mdr-deep-ash) !important;
   color: var(--mdr-type-primary) !important;
-  border-color: var(--mdr-platinum-2) !important;
+  border-color: var(--mdr-deep-ash) !important;
 }
 
-/* size / colour options: a quiet ash ground; the chosen one graphite */
+/* product information: the options sit on mineral grey; the chosen one
+   is cool ash with indigo type -- the one place indigo can be read */
 .variant-option--buttons .variant-option__button-label {
-  background: var(--mdr-porcelain) !important;
+  background: var(--mdr-mineral) !important;
 }
 
 .variant-option--buttons .variant-option__button-label:has(:checked) {
-  background: var(--mdr-graphite-surface) !important;
+  background: var(--mdr-cool-ash) !important;
 }
 
 html body .variant-option--buttons .variant-option__button-label:has(:checked),
 html body .variant-option--buttons .variant-option__button-label:has(:checked) * {
-  color: var(--mdr-type-light) !important;
-}
-
-/* quantity: platinum cells, graphite numerals, white seams */
-.quantity-selector {
-  --mdr-qty-bg: var(--mdr-platinum-2);
-  --mdr-qty-ink: var(--mdr-type-primary);
-  --mdr-qty-rule: var(--mdr-white);
-}
-
-/* accents, used sparingly:
-   indigo -- the WEBRACK category you are in (selected navigation)
-   red    -- sold out (an important product notice) and errors */
-html body .mdr-allbar__list a[aria-current='page'] {
   color: var(--mdr-indigo) !important;
 }
 
+/* quantity: mineral cells, primary numerals, page-coloured seams */
+.quantity-selector {
+  --mdr-qty-bg: var(--mdr-mineral);
+  --mdr-qty-ink: var(--mdr-type-primary);
+  --mdr-qty-rule: var(--mdr-smoked);
+}
+
+/* the WEBRACK category you are in: full-strength type (the others sit at
+   the rail's quieter tone) */
+html body .mdr-allbar__list a[aria-current='page'] {
+  color: var(--mdr-type-primary) !important;
+}
+
+/* red: sold out (an important product notice) and errors */
 html body main .product-card .price--sold-out,
 html body main .product-card product-price:has(.price--sold-out) .price {
   color: var(--mdr-red) !important;
@@ -4139,7 +4120,7 @@ body {
 
 /* the fill: solid Soft Black, edge to edge */
 #header-group::before {
-  background: var(--mdr-white) !important;
+  background: var(--mdr-mineral) !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border: 0 !important;
@@ -4155,7 +4136,7 @@ html.mdr-hdr-compact #header-group::before {
     calc(env(safe-area-inset-top, 0px) + 6px)
     var(--mdr-float-x)
     calc(var(--mdr-rail-h, 36px) + 6px);
-  background: rgb(255 255 255 / 0.86) !important;
+  background: rgb(17 17 17 / 0.94) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
 }
@@ -4202,7 +4183,6 @@ html.mdr-hdr-compact #header-component [data-testid='header-logo'] {
   color: var(--mdr-text-gray);
   font-size: var(--mdr-fs-md);
   font-weight: var(--mdr-fw-strong);
-  letter-spacing: 0.03em;
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
@@ -4233,9 +4213,9 @@ html.mdr-hdr-compact .mdr-compact-menu {
   }
 }
 
-/* ADD TO CART | BUY NOW: one near-black rail, a hairline between them */
+/* ADD TO CART | BUY NOW: one soft-silver rail, a hairline between them */
 .product-form-buttons .mdr-buy-now {
-  box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.18) !important;
+  box-shadow: inset 1px 0 0 rgb(48 48 48 / 0.25) !important;
 }
 
 /* ==========================================================================
@@ -4295,21 +4275,30 @@ html body #checkout.cart__checkout-button,
 html body #checkout.cart__checkout-button *,
 html body .cart__checkout-button.cart__checkout-button.cart__checkout-button,
 html body .cart__checkout-button.cart__checkout-button.cart__checkout-button * {
-  color: var(--mdr-type-light) !important;
+  color: var(--mdr-type-dark) !important;
 }
 
-/* ---- Type: small, uppercase, light, everywhere ---------------------------
-   Capitals at a small size with air between them, instead of large
-   capitals: the quiet comes from size, weight and tracking.
+/* ---- Type: small, uppercase, light, tight -------------------------------
+   Small capitals set close together -- a compact, almost compressed
+   rhythm, never stretched.
    PGF Qualta ships 400 / 500 / 700 -- 400 (Regular) is the lightest file
-   it has, so it is the one weight (no 200/300 exists to load; a browser
-   cannot make a typeface thinner than its lightest file). Antialiased
-   rendering keeps light-on-dark type from blooming heavier than it is.
-   One scale for everything:
+   it has, so it is the one weight (no 200/300 exists to load, and a
+   browser cannot make a typeface thinner than its lightest file -- it only
+   fakes bolder ones). Antialiased rendering keeps light-on-dark type from
+   blooming heavier than it is.
+   Size -- one scale:
      --mdr-type-nav   10px  header: logo row, rail, floating bar
      --mdr-type        9px  page: titles, prices, options, buttons, copy,
                             cart
      --mdr-type-foot   8px  footer
+   Tracking -- tight, by role (the general value everywhere, the roles
+   below it where they differ):
+     --mdr-track        -0.03em   general interface
+     --mdr-track-nav    -0.04em   navigation
+     --mdr-track-title  -0.035em  product names
+     --mdr-track-price  -0.025em  prices
+     --mdr-track-cart   -0.035em  cart labels
+     --mdr-track-copy   -0.025em  descriptions
    Fields keep their own size (iOS zooms into any field under 16px).
    The MODARE logo and all product artwork are images: untouched. */
 :root {
@@ -4317,7 +4306,12 @@ html body .cart__checkout-button.cart__checkout-button.cart__checkout-button * {
   --mdr-type-nav: 10px;
   --mdr-type: 9px;
   --mdr-type-foot: 8px;
-  --mdr-track: 0.08em;
+  --mdr-track: -0.03em;
+  --mdr-track-nav: -0.04em;
+  --mdr-track-title: -0.035em;
+  --mdr-track-price: -0.025em;
+  --mdr-track-cart: -0.035em;
+  --mdr-track-copy: -0.025em;
 }
 
 html body {
@@ -4332,11 +4326,15 @@ html body *::after {
   font-weight: 400 !important;
   text-transform: uppercase !important;
   letter-spacing: var(--mdr-track) !important;
+  /* negative tracking narrows the space between words too: give it back,
+     so words stay words (MODERNA TEE, not MODERNATEE) */
+  word-spacing: 0.14em !important;
 }
 
 html body #header-group:not(#mdr-x) *:not(img):not(svg):not(path) {
   font-size: var(--mdr-type-nav) !important;
   font-weight: 400 !important;
+  letter-spacing: var(--mdr-track-nav) !important;
 }
 
 html body main:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
@@ -4347,6 +4345,24 @@ html body main:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(s
 html body footer:not(#mdr-x) *:not(input):not(textarea):not(select):not(img):not(svg):not(path) {
   font-size: var(--mdr-type-foot) !important;
   font-weight: 400 !important;
+  letter-spacing: var(--mdr-track-nav) !important;
+}
+
+/* roles */
+html body main:not(#mdr-x) :is(.product-card [class*='title'], .product-card .text-block p, .product-details h1, .product-details h1 *, .cart-items__title, .cart-items__title *) {
+  letter-spacing: var(--mdr-track-title) !important;
+}
+
+html body main:not(#mdr-x) :is(.price, .price *, product-price, product-price *, [class*='__price'], [class*='__price'] *, [class*='total-value'], [class*='total-value'] *) {
+  letter-spacing: var(--mdr-track-price) !important;
+}
+
+html body main[data-template='cart']:not(#mdr-x) :is(.cart-items__details, .cart-items__details *, .cart-totals, .cart-totals *, .cart-discount, .cart-discount *) {
+  letter-spacing: var(--mdr-track-cart) !important;
+}
+
+html body main:not(#mdr-x) :is(.product-details .rte, .product-details .rte *, .product-details [class*='description'], .product-details [class*='description'] *, .text-block--align-left p) {
+  letter-spacing: var(--mdr-track-copy) !important;
 }
 
 /* what a person types is shown as typed */
