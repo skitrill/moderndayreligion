@@ -3315,7 +3315,8 @@ main[data-template='collection']
 
 .mdr-menu-icon {
   flex: 0 0 auto;
-  width: 0.934em;
+  /* as long as the back arrow (.mdr-return-icon, ~1.58em) */
+  width: 1.584em;
   height: 0.747em;
   overflow: visible;
 }
@@ -3324,6 +3325,20 @@ main[data-template='collection']
   fill: none;
   stroke: currentColor;
   stroke-width: 18;
+}
+
+/* MENU's tap area, the back button's way: it reaches past the dashes --
+   into the row on the inner side, out into the gutter on the outer --
+   without moving them. Grid: MENU ends the row (outer = right). Other
+   pages: MENU starts it (outer = left). */
+.mdr-allbar-wrap .mdr-allbar__menu:not(.mdr-allbar__menu--start) {
+  padding-inline: var(--mdr-space-5) var(--mdr-space-3);
+  margin-inline-end: calc(-1 * var(--mdr-space-3));
+}
+
+.mdr-allbar-wrap .mdr-allbar__menu--start {
+  padding-inline: var(--mdr-space-3) var(--mdr-space-5);
+  margin-inline-start: calc(-1 * var(--mdr-space-3));
 }
 
 /* The back control is the U-turn alone: a bold head with the stroke
