@@ -2422,9 +2422,11 @@ product-card:active .card-gallery {
 }
 
 /* whatever is typed shows in capitals, like the rest of the type (what's
-   sent is exactly what was typed -- only the display changes) */
-.mdr-fnav__email {
-  text-transform: uppercase;
+   sent is exactly what was typed -- only the display changes). The site
+   keeps other fields as typed (input { text-transform: none !important }
+   under "Whole site in caps"), so this one needs the higher specificity. */
+html body input.mdr-fnav__email {
+  text-transform: uppercase !important;
 }
 
 /* the field keeps the form's own background when the browser autofills
