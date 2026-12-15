@@ -4083,3 +4083,8 @@ html body footer:not(#mdr-x) {
     transition: none;
   }
 }
+
+/* the chevron sits as close to WEBRACK as the next letter would */
+.mdr-allbar__toggle:has(.mdr-chevron) {
+  gap: 0.1em;
+}
