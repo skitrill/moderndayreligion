@@ -578,12 +578,15 @@
       var menu = D.createElement('a');
       menu.className = 'mdr-allbar__menu' + (isHome ? '' : ' mdr-allbar__menu--start');
       menu.href = '/';
+      /* icon only, site-wide: the word is gone from the screen but kept as
+         the link's accessible name */
+      menu.setAttribute('aria-label', 'Menu');
       /* three stacked dashes, then the word: the dashes are exactly the
          capitals' height and sit on the text's baseline (mdr-custom.css,
          .mdr-menu-icon) */
       menu.innerHTML = '<svg class="mdr-menu-icon" viewBox="0 0 125 100" aria-hidden="true" focusable="false">' +
           '<path d="M0 9H125M0 50H125M0 91H125"/>' +
-        '</svg><span class="mdr-allbar__menu-label">Menu</span>';
+        '</svg>';
       wrap.appendChild(menu);
 
       /* directly below the masthead, inside #header-group: one pinned glass

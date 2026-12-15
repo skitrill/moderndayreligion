@@ -3256,7 +3256,8 @@ main[data-template='collection']
    after it, nor the U's side bearing -- sits on the gutter, mirroring
    WEBRACK's first letter on the left (measured: 0.083em in this face) */
 .mdr-allbar-wrap .mdr-allbar__menu:not(.mdr-allbar__menu--start) {
-  margin-inline-end: -0.083em;
+  /* icon only now: the dashes' own edge sits on the gutter */
+  margin-inline-end: 0;
 }
 
 .mdr-allbar__menu--start {
@@ -4012,4 +4013,20 @@ html body footer:not(#mdr-x) {
 .page-wrapper {
   min-height: 100vh;
   min-height: 100lvh;
+}
+
+/* ---- Policy pages (Terms of Service, Privacy, Refund, Shipping): the body
+   copy runs on the product description's step -- same size, line height
+   and tracking -- so legal text reads as the same compact technical block.
+   Headings inside the policy text inherit it too; the page title is left
+   alone. */
+.shopify-policy__body,
+.shopify-policy__body .rte {
+  font-size: var(--mdr-fs-xs) !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.shopify-policy__body .rte * {
+  font-size: inherit !important;
 }
