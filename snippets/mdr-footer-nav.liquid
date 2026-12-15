@@ -29,6 +29,8 @@
     and MAILING (the lock screen's policy links).
   @param {boolean} [mailing_open] - MAILING is just its sign-up form, always showing:
     no "Mailing" label, nothing to open (the lock screen).
+  @param {boolean} [mailing_only] - leave out every link: the list is just MAILING
+    (the lock screen, for now).
 {%- enddoc -%}
 
 {% assign mailing_drop_id = 'mdr-mailing-drop-' | append: section.id %}
@@ -55,6 +57,7 @@
 
 <nav class="mdr-fnav{% if variant %} mdr-fnav--{{ variant }}{% endif %}" aria-label="Footer">
   <ul>
+    {%- unless mailing_only -%}
     {%- if account_first -%}
       {{ account_item }}
     {%- endif -%}
@@ -69,6 +72,7 @@
     {%- if extra_items != blank -%}
       <li class="mdr-fnav__extra">{{ extra_items }}</li>
     {%- endif -%}
+    {%- endunless -%}
     <li class="mdr-fnav__mailing">
       {%- unless mailing_open -%}
         <button
