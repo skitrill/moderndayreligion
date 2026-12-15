@@ -4045,3 +4045,41 @@ html body footer:not(#mdr-x) {
 .shopify-policy__body .rte * {
   font-size: inherit !important;
 }
+
+/* ---- WEBRACK chevron: a right-pointing chevron in front of the word,
+   as tall as the back arrow (.mdr-return-icon), in the nav's colour. When
+   the titles open it swings round through 180deg with a slight springy
+   overshoot (pointing back: tap again to close) and swings back when they
+   close. Its tap area reaches out into the gutter, the back button's way,
+   without moving it. */
+.mdr-allbar:not(.mdr-allbar--back) .mdr-allbar__toggle {
+  padding-inline-start: var(--mdr-space-3);
+  margin-inline-start: calc(-1 * var(--mdr-space-3));
+}
+
+.mdr-chevron {
+  flex: 0 0 auto;
+  width: calc(0.98em * 10 / 16);
+  height: 0.98em;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mdr-chevron path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.mdr-allbar.is-open .mdr-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mdr-chevron {
+    transition: none;
+  }
+}
