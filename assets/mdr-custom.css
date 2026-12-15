@@ -3693,8 +3693,8 @@ main[data-template='collection'] [id$='__product_list_fa6P9H'] .product-card .pr
    recordings); a fixed one belongs to the screen -- it never moves and
    never repaints with the scroll. Every template gets the same shell at
    the same coordinates, because nothing in the page decides them.
-   From 750px: the same group, sticky, with only its nav row on screen --
-   the masthead row scrolls away, the nav row stays, full width.
+   From 750px: the same group, sticky, whole -- masthead row and nav row
+   both stay on screen, full width.
 
    The page travels behind the shell to the very top of the screen: the
    glass is transparent enough to show it (no opaque layer under it, no
@@ -3754,14 +3754,17 @@ body {
 }
 
 @media screen and (min-width: 750px) {
+  /* desktop: the whole header stays pinned -- wordmark, CART and the
+     WEBRACK / MENU row always on screen and usable while scrolling (the
+     header morph doesn't run here; snippets/mdr-header-morph.liquid) */
   #header-group {
     position: sticky !important;
-    top: calc(-1 * var(--mdr-rail-top, 0px));
+    top: 0;
     z-index: 16;
   }
 
   body {
-    --sticky-header-offset: calc(var(--mdr-header-h) - var(--mdr-rail-top, 0px));
+    --sticky-header-offset: var(--mdr-header-h);
   }
 }
 

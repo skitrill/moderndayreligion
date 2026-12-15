@@ -2,20 +2,18 @@
   Header morph. One header, two shapes:
     expanded   wordmark + CART, then WEBRACK ---- MENU
     compact    wordmark + CART in a single slim strip
-  Scrolling down condenses it at once. Scrolling back up keeps it compact
-  while the gesture (and any iOS momentum) is still moving, and expands it
-  once scrolling has settled for SETTLE_MS -- compact is the stable state
-  in motion, expanded a resting state (the state machine is in frame()). This script only decides the state and flips
+  Phones only. Scrolling down condenses it at once; scrolling back up
+  expands it at once -- no waiting for the scroll to settle (the state
+  machine is in frame()). On desktop it never condenses: the whole header
+  stays pinned, so WEBRACK / MENU are always on screen and usable. This
+  script only decides the state and flips
   html.mdr-morph -- every movement is one CSS transition (HEADER MORPH
   block, assets/mdr-custom.css): transform and opacity, same duration and
   curve for every part, so they move together and a reversal mid-way just
   runs back from where it is.
 
-  Where the compact strip is:
-    phones    the top of the screen, COMPACT_H tall (the header is fixed
-              there; its fills scale down to the strip)
-    desktop   where the WEBRACK / MENU row already sits once the masthead
-              has scrolled away -- the wordmark and CART glide down into it
+  The compact strip is the top of the phone screen, COMPACT_H tall (the
+  header is fixed there; its fills scale down to the strip).
 
   Cost per scroll frame: one read of scrollY / innerHeight and arithmetic;
   a class toggle only when the state actually changes. No layout is read
@@ -38,7 +36,7 @@
   Direction with hysteresis: movement is summed per direction (a turn
   resets it) and only 10px of travel one way counts as a direction, so a
   finger's tremor never changes anything. Arriving within 24px of the top
-  also expands once settled; WEBRACK open keeps it expanded; the
+  also expands; WEBRACK open keeps it expanded; the
   rubber-band past the bottom of the page is ignored.
 {%- enddoc -%}
 <script>
@@ -48,10 +46,8 @@
     var THRESHOLD = 10;
     var TOP_ZONE = 24;
     var COMPACT_H = 44;
-    var SETTLE_MS = 200;
     var state = 'expanded';
-    var settleTimer = 0;
-    var lastScrollAt = 0;
+    var desktopMQ = window.matchMedia('(min-width: 750px)');
     var last = 0;
     var acc = 0;
     var queued = 0;
@@ -92,49 +88,31 @@
       s.setProperty('--mdr-morph-cart-dy', (centre - (cT + cart.offsetHeight / 2)).toFixed(1) + 'px');
     }
 
-    /* the state machine:
-         EXPANDED --(scroll down past THRESHOLD)--> COMPACT        (at once)
-         COMPACT  --(scroll up past THRESHOLD)----> UP             (still compact)
-         UP       --(no scroll for SETTLE_MS)-----> EXPANDED       (the morph)
-         UP       --(scroll down past THRESHOLD)--> COMPACT        (expansion cancelled)
-       Compact is the stable state while a gesture is moving; expanded is a
-       resting state, reached only once scrolling has stopped. iOS momentum
-       keeps firing scroll events, so a flick counts as scrolling until it
-       has fully coasted to a stop. */
+    /* the state machine (phones):
+         EXPANDED --(scroll down past THRESHOLD)--> COMPACT   (at once)
+         COMPACT  --(scroll up past THRESHOLD)----> EXPANDED  (at once)
+       THRESHOLD is summed travel in one direction (a turn resets it), so a
+       finger's tremor never flips it back and forth. Desktop: always
+       EXPANDED. */
     function setState(next) {
       acc = 0;
       if (next === state) return;
-      var wasCompact = state !== 'expanded';
       state = next;
       H.setAttribute('data-mdr-header', next);
-      var isCompact = next !== 'expanded';
-      if (isCompact !== wasCompact) H.classList.toggle('mdr-morph', isCompact);
-    }
-
-    function armSettle() {
-      if (!settleTimer) settleTimer = setTimeout(settleCheck, SETTLE_MS);
-    }
-    function settleCheck() {
-      settleTimer = 0;
-      var idle = performance.now() - lastScrollAt;
-      if (idle < SETTLE_MS) {
-        settleTimer = setTimeout(settleCheck, SETTLE_MS - idle);
-        return;
-      }
-      if (state === 'up') setState('expanded');
+      H.classList.toggle('mdr-morph', next === 'compact');
     }
 
     /* a position, not a gesture: decide from where the page is */
     function settleAt(y) {
       last = y;
-      setState(y > TOP_ZONE ? 'compact' : 'expanded');
+      setState(y > TOP_ZONE && !desktopMQ.matches ? 'compact' : 'expanded');
     }
 
     function frame() {
       queued = 0;
       var y = window.scrollY || 0;
       var dy = y - last;
-      if (allbar && allbar.classList.contains('is-open')) {
+      if (desktopMQ.matches || (allbar && allbar.classList.contains('is-open'))) {
         last = y;
         setState('expanded');
         return;
@@ -159,18 +137,11 @@
       else if (dy < 0) acc = acc < 0 ? acc + dy : dy;
       if (state === 'expanded') {
         if (acc > THRESHOLD && y > TOP_ZONE) setState('compact');
-      } else if (state === 'compact') {
-        if (acc < -THRESHOLD || y <= TOP_ZONE) {
-          setState('up');
-          armSettle();
-        }
-      } else if (state === 'up') {
-        if (acc > THRESHOLD && y > TOP_ZONE) setState('compact');
-        else armSettle();
+      } else if (acc < -THRESHOLD || y <= TOP_ZONE) {
+        setState('expanded');
       }
     }
     function onScroll() {
-      lastScrollAt = performance.now();
       if (!queued) queued = requestAnimationFrame(frame);
     }
 
@@ -193,7 +164,10 @@
       window.addEventListener('resize', function () {
         if (window.innerWidth === lastW) return;
         lastW = window.innerWidth;
-        requestAnimationFrame(measure);
+        requestAnimationFrame(function () {
+          measure();
+          settleAt(window.scrollY || 0);
+        });
       }, { passive: true });
       window.addEventListener('pageshow', function (e) {
         if (e.persisted) settleAt(window.scrollY || 0);
