@@ -4046,7 +4046,7 @@ html body footer:not(#mdr-x) {
   font-size: inherit !important;
 }
 
-/* ---- WEBRACK chevron: a right-pointing chevron in front of the word,
+/* ---- WEBRACK chevron: a right-pointing chevron right after the word,
    as tall as the back arrow (.mdr-return-icon), in the nav's colour. When
    the titles open it swings round through 180deg with a slight springy
    overshoot (pointing back: tap again to close) and swings back when they
