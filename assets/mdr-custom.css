@@ -2421,6 +2421,33 @@ product-card:active .card-gallery {
   outline: 0;
 }
 
+/* whatever is typed shows in capitals, like the rest of the type (what's
+   sent is exactly what was typed -- only the display changes) */
+.mdr-fnav__email {
+  text-transform: uppercase;
+}
+
+/* the field keeps the form's own background when the browser autofills
+   it: Safari and Chrome paint an autofilled field off-white/pale yellow,
+   which a background rule can't override -- an inset shadow in the
+   form's colour covers it, and the text stays the menu's off-white */
+.mdr-fnav__email:is(:-webkit-autofill, :autofill),
+.mdr-fnav__email:is(:-webkit-autofill, :autofill):is(:hover, :focus, :active) {
+  -webkit-box-shadow: 0 0 0 1000px var(--mdr-paper) inset !important;
+  box-shadow: 0 0 0 1000px var(--mdr-paper) inset !important;
+  -webkit-text-fill-color: var(--color-foreground) !important;
+  caret-color: var(--color-foreground);
+  transition: background-color 9999s ease-out 0s;
+}
+
+.mdr-fnav--landing .mdr-fnav__email:is(:-webkit-autofill, :autofill),
+.mdr-fnav--landing .mdr-fnav__email:is(:-webkit-autofill, :autofill):is(:hover, :focus, :active) {
+  -webkit-box-shadow: 0 0 0 1000px var(--mdr-landing-bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--mdr-landing-bg) inset !important;
+  -webkit-text-fill-color: var(--mdr-ink) !important;
+  caret-color: var(--mdr-ink);
+}
+
 /* JOIN is one of the site's buttons: the same flat primary fill and text
    as ADD TO CART / BUY NOW / CHECK OUT (the theme's primary-button
    colours), the same hover, square, no border or shadow. (.mdr-fnav in
