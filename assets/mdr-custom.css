@@ -996,7 +996,7 @@ product-price *,
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
-  width: 32px !important;
+  width: auto !important;
   height: 26px !important;
   min-height: 0 !important;
   margin-inline-start: auto !important;
@@ -1034,6 +1034,19 @@ product-price *,
    colour, so colour on the button or <svg> never reached the stroke */
 .cart-items__remove path {
   color: var(--mdr-text-gray, #858581) !important;
+}
+
+/* delete is the word DELETE, small -- the cart details' own step
+   (--mdr-fs-xs), in the same grey the icon used */
+.cart-items__remove .mdr-cart-delete {
+  font-family: var(--font-accent--family, inherit);
+  font-size: var(--mdr-fs-xs) !important;
+  font-weight: inherit;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mdr-text-gray, #858581) !important;
+  white-space: nowrap;
 }
 
 /* ---- Product-page header: title centered on top, price centered below it.
