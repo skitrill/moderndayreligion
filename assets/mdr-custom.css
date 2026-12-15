@@ -2618,6 +2618,13 @@ body:has(main[data-template='index']) .page-wrapper {
   flex: 1 1 auto;
 }
 
+/* once joined, the box hugs "You're on the list." -- no empty field
+   width left after the text; same border, height and side padding */
+.mdr-fnav--landing .mdr-fnav__drop:has(.mdr-fnav__msg),
+.mdr-fnav--landing .mdr-fnav__form:has(.mdr-fnav__msg) {
+  width: max-content;
+}
+
 .mdr-fnav--landing .mdr-fnav__msg {
   position: static;
   display: flex;
