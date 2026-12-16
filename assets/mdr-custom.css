@@ -1777,6 +1777,17 @@ tbody > .cart-items__table-row::after {
   pointer-events: none;
 }
 
+/* Phone: the rule between items runs on past the page margins to the
+   screen's own edges. The row sits exactly --mdr-gutter in from each
+   side here, so the line reaches out by that much (px, not vw, so the
+   page-zoom control can't push it past the screen). */
+@media screen and (max-width: 749px) {
+  tbody > .cart-items__table-row::after {
+    left: calc(-1 * var(--mdr-gutter, 18px));
+    right: calc(-1 * var(--mdr-gutter, 18px));
+  }
+}
+
 /* Cart heading removed outright -- "CART [12]" duplicated what's already
    in the global masthead (CART/DERRICK), so this second heading was
    redundant. display:none (not visibility/opacity) so it leaves no
