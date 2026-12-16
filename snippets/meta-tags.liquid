@@ -78,7 +78,7 @@
 <style>
   :root {
     --mdr-landing-bg: #171717;
-    --mdr-surface: var(--mdr-landing-bg);
+    --mdr-surface: #171717;
     --mdr-surface-rgb: 23 23 23;
     --mdr-light: #f7f0e4;
     --mdr-light-rgb: 247 240 228;
@@ -105,11 +105,16 @@
     background-clip: content-box;
     pointer-events: none;
   }
+  {%- if request.page_type == 'password' %}
+  /* the lock screen: the menu bar's colour (--mdr-header-fill, #111111),
+     end to end -- page, status bar and the mailing form */
+  :root { --mdr-landing-bg: #111111; }
+  {%- endif %}
   {%- if mdr_landing %}
   html, body, .page-wrapper { background-color: var(--mdr-landing-bg); }
   {%- endif %}
 </style>
-<meta name="theme-color" content="{% if mdr_landing %}#171717{% endif %}">
+<meta name="theme-color" content="{% if request.page_type == 'password' %}#111111{% elsif mdr_landing %}#171717{% endif %}">
 <script>
   /* theme-color takes a plain colour: give it the resolved shell colour
      (html's background above), so it is never a second value.
