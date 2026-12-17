@@ -4250,3 +4250,16 @@ html body:has(main[data-template='product']) footer:not(#mdr-x) {
     margin-block: auto !important;
   }
 }
+
+/* ==========================================================================
+   FOOTER -- its colour carries on to the bottom of the screen. Where the
+   footer follows the content (product pages on phones, short pages on
+   desktop) the space under it is the footer's own colour, not a strip of
+   page colour. A shadow, not a box: it is only painted, so it adds
+   nothing to the page's scroll height; clip-path keeps it from reaching
+   past the footer's sides or above its top edge.
+   ========================================================================== */
+html body footer:not(#mdr-x) {
+  box-shadow: 0 100lvh 0 100lvh color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), #171717);
+  clip-path: inset(0 0 -200lvh 0);
+}
