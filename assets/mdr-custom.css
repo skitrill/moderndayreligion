@@ -4263,3 +4263,14 @@ html body:has(main[data-template='product']) footer:not(#mdr-x) {
     flex-grow: 1 !important;
   }
 }
+
+/* ==========================================================================
+   ONE DARK -- the header's #111111 is the only near-black: the black
+   buttons (ADD TO CART, BUY NOW, CHECK OUT, SUBMIT, JOIN, CONTINUE
+   SHOPPING -- the primary button colour, config/settings_data.json, was
+   #000000) and the selected option's fill take it, so nothing sits a
+   shade off from the header.
+   ========================================================================== */
+:root {
+  --mdr-selected: var(--mdr-header-fill, #111111);
+}
