@@ -4108,3 +4108,145 @@ html body footer:not(#mdr-x) {
 .shopify-policy__body .rte * {
   font-size: inherit !important;
 }
+
+/* ==========================================================================
+   PRODUCT PAGE -- STAYSOLID PROPORTIONS. One compact composition, sized
+   and spaced to the Stay Solid product page; MDR's colours, header, type
+   family, weights and behaviour are untouched.
+     type   title 9.375px; price, options, buttons, description 8.4px;
+            size chart 7.8px -- the same steps as Stay Solid
+     rail   quantity, ADD TO CART and BUY NOW all 34px (was 41px); the
+            quantity is one seamless graphite box -- no dividers, no
+            per-button shading
+     space  one 12px step between every part (title to price 4px); the
+            image sits 12px above the title; the footer follows the
+            description instead of being pushed to the screen's bottom
+   ========================================================================== */
+html body main[data-template='product']:not(#mdr-x) {
+  --mdr-pdp-step: 12px;
+  --mdr-pdp-rail-h: 34px;
+  --mdr-pdp-option-h: 26px;
+  --mdr-pdp-t-title: 9.375px;
+  --mdr-pdp-t-body: 8.4px;
+  --mdr-pdp-t-meta: 7.8px;
+}
+
+/* -- spacing: image -> title ------------------------------------------- */
+html body main[data-template='product']:not(#mdr-x) .product-information__media {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* the media box keeps its square below the picture (8px) -- with 4px here
+   the picture's bottom edge sits one 12px step above the title */
+html body main[data-template='product']:not(#mdr-x) .product-details > .group-block {
+  padding-top: 4px !important;
+  padding-bottom: var(--mdr-pdp-step) !important;
+}
+
+/* -- spacing: one step between the parts -------------------------------- */
+html body main[data-template='product']:not(#mdr-x) .product-details > .group-block > .group-block-content > * + * {
+  margin-top: var(--mdr-pdp-step) !important;
+}
+
+/* a hidden title holder comes first: the visible title gets no step */
+html body main[data-template='product']:not(#mdr-x) .product-details > .group-block > .group-block-content > .view-product-title + * {
+  margin-top: 0 !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-details > .group-block > .group-block-content > .group-block:first-child .group-block-content {
+  gap: 4px !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .variant-picker fieldset + fieldset {
+  margin-top: 8px !important;
+}
+
+/* -- type ------------------------------------------------------------- */
+html body main[data-template='product']:not(#mdr-x) .product-details h1,
+html body main[data-template='product']:not(#mdr-x) .product-details h1 * {
+  font-size: var(--mdr-pdp-t-title) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-details product-price,
+html body main[data-template='product']:not(#mdr-x) .product-details product-price *,
+html body main[data-template='product']:not(#mdr-x) .variant-option__button-label,
+html body main[data-template='product']:not(#mdr-x) .variant-option__button-label *,
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter,
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter *,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .add-to-cart-button,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .add-to-cart-button *,
+html body main[data-template='product']:not(#mdr-x) .mdr-buy-now {
+  font-size: var(--mdr-pdp-t-body) !important;
+  letter-spacing: 0.02em !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter,
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter * {
+  line-height: 1.4 !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .add-to-cart-button,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .add-to-cart-button *,
+html body main[data-template='product']:not(#mdr-x) .mdr-buy-now {
+  letter-spacing: 0.03em !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-details .size-chart__trigger,
+html body main[data-template='product']:not(#mdr-x) .product-details .size-chart__trigger * {
+  font-size: var(--mdr-pdp-t-meta) !important;
+}
+
+/* -- options: one height ------------------------------------------------ */
+html body main[data-template='product']:not(#mdr-x) .variant-option__button-label {
+  min-height: var(--mdr-pdp-option-h) !important;
+  height: var(--mdr-pdp-option-h) !important;
+  padding-block: 0 !important;
+}
+
+/* -- the rail: 34px, every part ---------------------------------------- */
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons > .quantity-selector-wrapper,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .quantity-selector,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons > span:not(.product-form-text__error),
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons add-to-cart-component,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .add-to-cart-button,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons > .accelerated-checkout-block,
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .mdr-buy-now {
+  height: var(--mdr-pdp-rail-h) !important;
+  min-height: var(--mdr-pdp-rail-h) !important;
+  max-height: var(--mdr-pdp-rail-h) !important;
+  padding-block: 0 !important;
+}
+
+/* -- quantity: one seamless box ---------------------------------------- */
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .quantity-selector :is(.quantity-minus, .quantity-plus),
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .quantity-selector input[type='number'] {
+  border: 0 !important;
+  outline-color: transparent;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body main[data-template='product']:not(#mdr-x) .product-form-buttons .quantity-selector input[type='number'] {
+  font-size: var(--mdr-pdp-t-title) !important;
+}
+
+/* -- the footer follows the description -------------------------------- */
+html body:has(main[data-template='product']) footer:not(#mdr-x) {
+  margin-top: 0 !important;
+}
+
+/* -- desktop: the frame keeps main the window's height (footer at the
+   bottom); the product composition sits centred in it, not at its top
+   with the leftover space all underneath */
+@media screen and (min-width: 750px) {
+  html body .mdr-frame > main[data-template='product']:not(#mdr-x) {
+    padding-block: 32px !important;
+  }
+
+  html body .mdr-frame > main[data-template='product']:not(#mdr-x) > .shopify-section:first-child:last-child {
+    margin-block: auto !important;
+  }
+}
