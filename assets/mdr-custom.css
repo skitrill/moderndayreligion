@@ -4251,21 +4251,9 @@ html body:has(main[data-template='product']) footer:not(#mdr-x) {
   }
 }
 
-/* ==========================================================================
-   FOOTER -- its colour carries on to the bottom of the screen. Where the
-   footer follows the content (product pages on phones, short pages on
-   desktop) the space under it is the footer's own colour, not a strip of
-   page colour. A shadow, not a box: it is only painted, so it adds
-   nothing to the page's scroll height; clip-path keeps it from reaching
-   past the footer's sides or above its top edge.
-   ========================================================================== */
-html body footer:not(#mdr-x) {
-  box-shadow: 0 100lvh 0 100lvh color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), #171717);
-  clip-path: inset(0 0 -200lvh 0);
-}
-
-/* Phones: the shadow above isn't painted by iPhone Safari, so the space
-   under the footer is coloured from behind instead. The page's root
+/* Phones: the footer's colour carries on to the bottom of the screen,
+   coloured from behind (a shadow under the footer was tried: iPhone
+   Safari didn't paint it, and it let the page drag on past the footer). The page's root
    (html) is already the footer's colour; .page-wrapper painted #171717
    over it. Clear that, and the root shows through under the footer --
    the header and main keep their own fills, so nothing else changes.
