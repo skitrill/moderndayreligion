@@ -4332,3 +4332,53 @@ html body .mdr-scrolltop:not(#mdr-x),
 html body .mdr-scrolltop:not(#mdr-x) * {
   font-size: calc(0.7rem * var(--mdr-type-match)) !important;
 }
+
+/* ==========================================================================
+   BRIGHTER TEXT -- the neutral text a fifth brighter, site-wide. MDR's text
+   runs on two tones: the cream ink (#f7f0e4, already at the top of the
+   scale -- 20% more would only clip it to plain white, so it stays) and
+   the graphite under it: #bfbab1 -> #e5dfd4 (x 1.2, the same warm hue);
+   the faint grey after it, #77746f -> #8e8a85. Graphite also paints a few
+   non-text things -- the footer and menu glass, the quantity box, the
+   wordmark, the loading line -- and those stay on the old graphite
+   (--mdr-graphite-base), so no background or the logo changes.
+   ========================================================================== */
+:root {
+  --mdr-graphite-base: color-mix(in srgb, var(--mdr-light) 75%, var(--mdr-surface));
+  --mdr-graphite: color-mix(in srgb, var(--mdr-light) 92%, var(--mdr-surface));
+  --mdr-muted: color-mix(in srgb, var(--mdr-graphite), var(--mdr-surface) 42%);
+  --mdr-interface-color: color-mix(in srgb, var(--mdr-surface), var(--mdr-graphite-base) 22%);
+  --mdr-control: color-mix(in srgb, var(--mdr-landing-bg) 75%, var(--mdr-graphite-base));
+  --mdr-logo-color: var(--mdr-graphite-base);
+}
+
+.mdr-load__bar {
+  background: linear-gradient(
+    90deg,
+    var(--mdr-graphite-base) 0,
+    var(--mdr-graphite-base) calc(100% - 36px),
+    color-mix(in srgb, var(--mdr-graphite-base) 35%, transparent) calc(100% - 8px),
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   SIZE CHART -- the label and its + / - in a muted dark orange (#b8713f:
+   burnt, not neon; 4.7:1 on the page). The chart itself stays graphite.
+   ========================================================================== */
+main .product-information__grid .size-chart:not(._):not(._):not(._) .size-chart__trigger:not(#mdr-x),
+main .product-information__grid .size-chart:not(._):not(._):not(._) .size-chart__trigger:not(#mdr-x) *,
+main .product-information__grid .size-chart .icon-plus:not(._):not(._):not(._):not(#mdr-x) {
+  color: #b8713f !important;
+}
+
+/* ==========================================================================
+   PRODUCT DESCRIPTION -- end to end. Its box already spans the selectors'
+   and buttons' width; text-wrap: pretty was ending lines early to even
+   them out. Plain wrapping, as on Stay Solid: each line runs to the edge.
+   ========================================================================== */
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter,
+html body main[data-template='product']:not(#mdr-x) .product-details rte-formatter * {
+  text-wrap: wrap !important;
+  max-width: none !important;
+}
