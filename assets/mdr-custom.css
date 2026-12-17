@@ -4251,15 +4251,15 @@ html body:has(main[data-template='product']) footer:not(#mdr-x) {
   }
 }
 
-/* Phones: the footer's colour carries on to the bottom of the screen,
-   coloured from behind (a shadow under the footer was tried: iPhone
-   Safari didn't paint it, and it let the page drag on past the footer). The page's root
-   (html) is already the footer's colour; .page-wrapper painted #171717
-   over it. Clear that, and the root shows through under the footer --
-   the header and main keep their own fills, so nothing else changes.
-   Not on the landing page (no footer; its own colours). */
+/* Phones: the footer's colour carries on to the bottom of the screen --
+   the footer itself grows to fill whatever the page leaves below it
+   (its links stay at its top). Tried before and dropped: a shadow under
+   the footer (iPhone Safari didn't paint it, and it let the page drag on
+   past the footer) and a see-through .page-wrapper (the footer colour
+   then showed through every gap on the page, e.g. under the header).
+   Not on the landing page (no footer there). */
 @media screen and (max-width: 749px) {
-  html body:not(:has(main[data-template='index'])) .page-wrapper:not(#mdr-x) {
-    background-color: transparent !important;
+  html body:not(:has(main[data-template='index'])) .page-wrapper > footer:not(#mdr-x) {
+    flex-grow: 1 !important;
   }
 }
