@@ -4274,3 +4274,61 @@ html body:has(main[data-template='product']) footer:not(#mdr-x) {
 :root {
   --mdr-selected: var(--mdr-header-fill, #111111);
 }
+
+/* ==========================================================================
+   TYPE MATCHED TO STAY SOLID (stww.ws). PGF Qualta's capitals stand 7.6%
+   taller than Stay Solid's Outfit at the same size (cap height 0.747em vs
+   0.694em), so each size here is Stay Solid's size x 0.929 -- the letters
+   come out the same height on screen. One weight: Regular (400), the
+   lightest PGF Qualta cut there is.
+     Stay Solid      ->  MDR
+     nav     12px    ->  11.15px  (header words: every header size x 0.929)
+     title   9.375px ->  8.71px   product names, product page title
+     body    8.4px   ->  7.8px    prices, options, buttons, description
+     meta    7.8px   ->  7.25px   size chart, notes
+   ========================================================================== */
+:root {
+  --mdr-type-match: 0.929;
+  --mdr-fs-2xs: calc(0.52rem * var(--mdr-type-match));
+  --mdr-fs-xs: calc(0.58rem * var(--mdr-type-match));
+  --mdr-fs-sm: calc(0.66rem * var(--mdr-type-match));
+  --mdr-fs-md: calc(0.72rem * var(--mdr-type-match));
+  --mdr-fs-lg: calc(0.8rem * var(--mdr-type-match));
+  --mdr-fw-strong: 400;
+}
+
+main:not([data-template='index']),
+footer {
+  --mdr-fs-lg: 8.71px;
+  --mdr-fs-md: 8.71px;
+  --mdr-fs-sm: 7.8px;
+  --mdr-fs-xs: 7.25px;
+}
+
+html body main[data-template='product']:not(#mdr-x) {
+  --mdr-pdp-t-title: 8.71px;
+  --mdr-pdp-t-body: 7.8px;
+  --mdr-pdp-t-meta: 7.25px;
+}
+
+/* buttons sit on the body step, as on Stay Solid */
+html body main:not(#mdr-x) :is(.button:not(.button-unstyled):not(.quantity-minus):not(.quantity-plus), .cart__checkout-button, button[name='checkout'], .mdr-buy-now, .submit-button) {
+  font-size: 7.8px !important;
+}
+
+/* one weight everywhere, header included */
+html body :is(#header-group, main, footer):not(#mdr-x) :is(*, *::before, *::after) {
+  font-weight: 400 !important;
+}
+
+/* the cart's "Already a user? Log in" line: body step */
+html body main:not(#mdr-x) .cart-items__wrapper > p,
+html body main:not(#mdr-x) .cart-items__wrapper > p * {
+  font-size: 7.8px !important;
+}
+
+/* [ ^ ] back-to-top: the same x 0.929 */
+html body .mdr-scrolltop:not(#mdr-x),
+html body .mdr-scrolltop:not(#mdr-x) * {
+  font-size: calc(0.7rem * var(--mdr-type-match)) !important;
+}
