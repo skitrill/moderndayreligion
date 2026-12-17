@@ -4263,3 +4263,15 @@ html body footer:not(#mdr-x) {
   box-shadow: 0 100lvh 0 100lvh color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), #171717);
   clip-path: inset(0 0 -200lvh 0);
 }
+
+/* Phones: the shadow above isn't painted by iPhone Safari, so the space
+   under the footer is coloured from behind instead. The page's root
+   (html) is already the footer's colour; .page-wrapper painted #171717
+   over it. Clear that, and the root shows through under the footer --
+   the header and main keep their own fills, so nothing else changes.
+   Not on the landing page (no footer; its own colours). */
+@media screen and (max-width: 749px) {
+  html body:not(:has(main[data-template='index'])) .page-wrapper:not(#mdr-x) {
+    background-color: transparent !important;
+  }
+}
