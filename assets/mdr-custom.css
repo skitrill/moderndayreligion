@@ -4382,3 +4382,40 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
   text-wrap: wrap !important;
   max-width: none !important;
 }
+
+/* ==========================================================================
+   WEBRACK GLINT -- the old "slide to unlock" light, on the WEBRACK button
+   only (the same beam Stay Solid's nav has, made glassier and brighter).
+   The word keeps its own full colour (currentColor, so open / hover states
+   still apply); an angled beam sweeps across it every 4.2s (1.9s
+   across, then a rest): a white core with soft shoulders and a thin
+   second streak behind it, like light running over glass. Only the
+   letters light -- the beam is the word's own paint (background-clip:
+   text). No glow: any shadow or drop-shadow here draws a faint box
+   around the word. Reduced motion: no beam.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html body .mdr-allbar__toggle .mdr-allbar__label {
+    --mdr-glint-band: 84px;
+    -webkit-text-fill-color: transparent;
+    background-image:
+      linear-gradient(100deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.45) 22%, #ffffff 36%, #ffffff 42%, rgba(255, 255, 255, 0.45) 56%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(currentColor, currentColor);
+    background-size: var(--mdr-glint-band) 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: calc(-1 * var(--mdr-glint-band)) 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: mdr-glint 4.2s linear infinite;
+  }
+
+  @keyframes mdr-glint {
+    0% {
+      background-position: calc(-1 * var(--mdr-glint-band)) 0, 0 0;
+    }
+    45%,
+    100% {
+      background-position: calc(100% + var(--mdr-glint-band)) 0, 0 0;
+    }
+  }
+}
