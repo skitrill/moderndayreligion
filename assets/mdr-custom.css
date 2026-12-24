@@ -4455,3 +4455,41 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
   html body .mdr-allbar__list > a:nth-child(13) { animation-delay: 4.2s; }
   html body .mdr-allbar__list > a:nth-child(14) { animation-delay: 4.5s; }
 }
+
+/* ==========================================================================
+   MODARE -- the wordmark is now MODARE (assets/mdr-logo-modare.png,
+   transparent; was mdr-logo.svg, MODERN DAY RELIGION). Painted the same
+   way as before: the box filled with --mdr-logo-color and masked to the
+   letters (the PNG's own alpha). MODARE is squarer (4.6 : 1 against the
+   old 10 : 1), so it is sized by height:
+     header   40px phones, 44px desktop
+     landing / lock screen   min(56vw, 300px) wide phones, min(18vw, 240px)
+                             desktop
+   ========================================================================== */
+#header-component .mdr-logo-image,
+.mdr-landing__logo img {
+  -webkit-mask-image: url('mdr-logo-modare.png');
+  mask-image: url('mdr-logo-modare.png');
+}
+
+html body #header-component .mdr-logo-image {
+  height: 40px !important;
+  width: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image {
+    height: 44px !important;
+  }
+}
+
+html body .mdr-landing__logo img {
+  width: min(56vw, 300px) !important;
+  height: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body .mdr-landing__logo img {
+    width: min(18vw, 240px) !important;
+  }
+}
