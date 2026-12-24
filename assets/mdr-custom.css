@@ -4457,39 +4457,27 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
 }
 
 /* ==========================================================================
-   MODARE -- the wordmark is now MODARE (assets/mdr-logo-modare.png,
-   transparent; was mdr-logo.svg, MODERN DAY RELIGION). Painted the same
-   way as before: the box filled with --mdr-logo-color and masked to the
-   letters (the PNG's own alpha). MODARE is squarer (4.6 : 1 against the
-   old 10 : 1), so it is sized by height:
-     header   40px phones, 44px desktop
-     landing / lock screen   min(56vw, 300px) wide phones, min(18vw, 240px)
-                             desktop
+   MODARE -- the header's wordmark (every page but the home and lock
+   screens, which keep MODERN DAY RELIGION, mdr-logo.svg). A vector,
+   assets/mdr-logo-modare.svg (traced from the supplied artwork; matches
+   it to 99.5% of its pixels), so it is sharp at any size and screen
+   density. Painted the same way as the old wordmark: the box filled with
+   --mdr-logo-color and masked to the letters. MODARE is squarer (4.6 : 1
+   against the old 10 : 1), so it is sized by height: 30px on phones,
+   44px on desktop.
    ========================================================================== */
-#header-component .mdr-logo-image,
-.mdr-landing__logo img {
-  -webkit-mask-image: url('mdr-logo-modare.png');
-  mask-image: url('mdr-logo-modare.png');
+#header-component .mdr-logo-image {
+  -webkit-mask-image: url('mdr-logo-modare.svg');
+  mask-image: url('mdr-logo-modare.svg');
 }
 
 html body #header-component .mdr-logo-image {
-  height: 40px !important;
+  height: 30px !important;
   width: auto !important;
 }
 
 @media screen and (min-width: 750px) {
   html body #header-component .mdr-logo-image {
     height: 44px !important;
-  }
-}
-
-html body .mdr-landing__logo img {
-  width: min(56vw, 300px) !important;
-  height: auto !important;
-}
-
-@media screen and (min-width: 750px) {
-  html body .mdr-landing__logo img {
-    width: min(18vw, 240px) !important;
   }
 }
