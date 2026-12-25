@@ -4399,7 +4399,7 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
     --mdr-glint-band: 84px;
     -webkit-text-fill-color: transparent;
     background-image:
-      linear-gradient(100deg, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 0, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 22%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 36%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 42%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 56%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 64%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 72%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.85) 78%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 84%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 100%),
+      linear-gradient(100deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.45) 22%, #ffffff 36%, #ffffff 42%, rgba(255, 255, 255, 0.45) 56%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0) 100%),
       linear-gradient(currentColor, currentColor);
     background-size: var(--mdr-glint-band) 100%, 100% 100%;
     background-repeat: no-repeat;
@@ -4430,7 +4430,7 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
     --mdr-glint-band: 84px;
     -webkit-text-fill-color: transparent;
     background-image:
-      linear-gradient(100deg, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 0, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 22%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 36%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 42%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 56%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 64%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 72%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.85) 78%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 84%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 100%),
+      linear-gradient(100deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.45) 22%, #ffffff 36%, #ffffff 42%, rgba(255, 255, 255, 0.45) 56%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0) 100%),
       linear-gradient(currentColor, currentColor);
     background-size: var(--mdr-glint-band) 100%, 100% 100%;
     background-repeat: no-repeat;
@@ -4502,124 +4502,15 @@ html body #header-component .mdr-logo-image {
 }
 
 /* ==========================================================================
-   LIGHT PALETTE (neutral off-white, after the SICKÖ reference)
-   Colour only: type, sizes, spacing, layout and behaviour are untouched.
-     page #FAFAFA · header + footer #F5F5F5 · lines #E2E2E2
-     primary text #111111 · secondary text and prices #666666
-     unselected controls #F0F0F0 · selected controls #E5E5E5
-   The base colours live in snippets/meta-tags.liquid (surface, light/ink,
-   the shell material, html's colour for the screen edges and overscroll);
-   this block pins every derived token to the flat values above, so no
-   mix lands between them.
+   PRODUCT GRID LINES
+   Product grids lose their gaps: every product sits in an equal cell,
+   ruled by thin lines in the palette's own quiet line (--mdr-border),
+   running from under the header to the footer. Cells are padded so the
+   images keep their size (phone 169px, desktop 182px). Row lines are each
+   cell's bottom edge; column lines are drawn by the grid itself, so they
+   carry on through any empty space below the last row (desktop: main
+   fills the screen) and never double up.
    ========================================================================== */
-:root:not(#mdr-x) {
-  --mdr-surface: #FAFAFA;
-  --mdr-light: #111111;
-  --mdr-light-rgb: 17 17 17;
-  --mdr-ink: #111111;
-  --mdr-graphite: #111111;
-  --mdr-graphite-base: #111111;
-  --mdr-muted: #666666;
-  --mdr-text-gray: #111111;
-  --mdr-text-gray-light: #666666;
-  --mdr-border: #E2E2E2;
-  --mdr-border-faint: #E2E2E2;
-  --mdr-border-strong: #D4D4D4;
-  --mdr-selected: #E5E5E5;
-  --mdr-control: #F0F0F0;
-  --mdr-disabled: #C8C8C8;
-  --mdr-error: #B03A2E;
-  --mdr-logo-color: #111111;
-  --mdr-header-fill: #F5F5F5;
-  --mdr-header-fill-compact: #F5F5F5;
-  --mdr-interface-color: #F5F5F5;
-  --mdr-interface-alpha: 100%;
-  --mdr-interface-glass: #F5F5F5;
-  --mdr-interface-solid: #F5F5F5;
-  --mdr-glass-tint: #F5F5F5;
-  --mdr-highlight: #F5F5F5;
-  --mdr-qty-bg: #F0F0F0;
-  --mdr-qty-ink: #111111;
-  --mdr-qty-rule: #E2E2E2;
-  --mdr-action: #111111;
-  --mdr-action-ink: #FAFAFA;
-}
-
-/* footer: the header's #F5F5F5, flat */
-html body footer:not(#mdr-x) {
-  background-color: #F5F5F5 !important;
-}
-
-/* prices and secondary figures: #707070 */
-html body :is(product-price, product-price *, .price, .price *, .compare-at-price, .cart-items__unit-price-wrapper, .cart-items__unit-price-wrapper *, .cart-items__price, .cart-items__price *):not(#mdr-x) {
-  color: #707070 !important;
-}
-
-/* the WEBRACK shine on dark letters: a pale grey beam (white was lost
-   against the light bar) */
-:root:not(#mdr-x) {
-  --mdr-glint-rgb: 178, 178, 178;
-}
-
-/* ==========================================================================
-   GRID, RED MODARE, MEDIUM WEIGHT, CHARCOAL (SICKÖ reference, pass 2)
-   - text: charcoal #333333; prices and secondary text #707070
-   - MODARE: deep red #D6001C (shape, size, place unchanged)
-   - weight: medium (500) everywhere, not bold
-   - header: a 1px #E2E2E2 bottom divider, kept 1px in the compact strip
-   - product grids: no gaps; every product in an equal cell, ruled by 1px
-     #E2E2E2 lines that run from the header's divider to the footer.
-     Cells are padded so images keep their size (phone 169px, desktop
-     182px); titles stay centred.
-   ========================================================================== */
-:root:not(#mdr-x) {
-  --mdr-light: #333333;
-  --mdr-light-rgb: 51 51 51;
-  --mdr-ink: #333333;
-  --mdr-graphite: #333333;
-  --mdr-graphite-base: #333333;
-  --mdr-text-gray: #333333;
-  --mdr-muted: #707070;
-  --mdr-text-gray-light: #707070;
-  --mdr-qty-ink: #333333;
-  --mdr-action: #333333;
-  --mdr-action-ink: #FAFAFA;
-  --mdr-fw-strong: 500;
-  --mdr-rule: #E2E2E2;
-}
-
-html body:not(#mdr-x) {
-  color: #333333;
-}
-
-/* primary buttons: charcoal, not black */
-html body:not(#mdr-x) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-button, button[name='checkout'], .button:not(.button-secondary):not(.button-unstyled):not(.quantity-minus):not(.quantity-plus)):not([disabled]) {
-  background-color: #333333 !important;
-  border-color: #333333 !important;
-}
-
-/* MODARE in deep red */
-html body #header-component:not(#mdr-x) {
-  --mdr-logo-color: #D6001C;
-}
-
-/* medium weight everywhere */
-html body :is(#header-group, main, footer):not(#mdr-x) :is(*, *::before, *::after) {
-  font-weight: 500 !important;
-}
-
-/* header: bottom divider, 1px at rest and in the compact strip */
-#header-group::before,
-#header-group::after {
-  box-shadow: inset 0 calc(-1px / var(--mdr-morph-fill-s, 1)) 0 var(--mdr-rule) !important;
-}
-
-html:not(.mdr-morph) #header-group::before,
-html:not(.mdr-morph) #header-group::after {
-  box-shadow: inset 0 -1px 0 var(--mdr-rule) !important;
-}
-
-/* product grids */
 html body main:not(#mdr-x) .shopify-section:has(.resource-list--grid) {
   padding-block: 0 !important;
 }
@@ -4627,54 +4518,28 @@ html body main:not(#mdr-x) .shopify-section:has(.resource-list--grid) {
 html body main:not(#mdr-x) .resource-list--grid {
   gap: 0 !important;
   padding-inline: 0 !important;
+  align-content: start !important;
+  background-repeat: no-repeat !important;
+  background-image: linear-gradient(to right, transparent calc(50% - 1px), var(--mdr-border) calc(50% - 1px) 50%, transparent 50%) !important;
 }
 
 html body main:not(#mdr-x) .resource-list--grid > .resource-list__item {
   box-sizing: border-box;
   min-width: 0;
   padding: 16px 13px !important;
-  border-right: 1px solid var(--mdr-rule) !important;
-  border-bottom: 1px solid var(--mdr-rule) !important;
-}
-
-@media screen and (max-width: 749px) {
-  html body main:not(#mdr-x) .resource-list--grid > .resource-list__item:nth-child(2n) {
-    border-right: 0 !important;
-  }
+  border-bottom: 1px solid var(--mdr-border) !important;
 }
 
 @media screen and (min-width: 750px) {
   html body main:not(#mdr-x) .resource-list--grid {
-    border-left: 1px solid var(--mdr-rule) !important;
-    border-right: 1px solid var(--mdr-rule) !important;
+    border-left: 1px solid var(--mdr-border) !important;
+    border-right: 1px solid var(--mdr-border) !important;
+    background-image: linear-gradient(to right, transparent calc(25% - 1px), var(--mdr-border) calc(25% - 1px) 25%, transparent 25% calc(50% - 1px), var(--mdr-border) calc(50% - 1px) 50%, transparent 50% calc(75% - 1px), var(--mdr-border) calc(75% - 1px) 75%, transparent 75%) !important;
+    flex-grow: 1;
   }
 
   html body main:not(#mdr-x) .resource-list--grid > .resource-list__item {
     padding: 24px 8px !important;
-  }
-
-  html body main:not(#mdr-x) .resource-list--grid > .resource-list__item:nth-child(4n) {
-    border-right: 0 !important;
-  }
-}
-
-/* the grid's column lines run on to the footer when the page is taller
-   than the products (desktop: main fills the screen). Column lines are
-   drawn by the grid itself, so they carry through the empty space below
-   the last row; rows keep their own height. */
-html body main:not(#mdr-x) .resource-list--grid {
-  align-content: start !important;
-  background-repeat: no-repeat !important;
-  background-image: linear-gradient(to right, transparent calc(50% - 1px), var(--mdr-rule) calc(50% - 1px) 50%, transparent 50%) !important;
-}
-
-html body main:not(#mdr-x) .resource-list--grid > .resource-list__item {
-  border-right: 0 !important;
-}
-
-@media screen and (min-width: 750px) {
-  html body main:not(#mdr-x) .resource-list--grid {
-    background-image: linear-gradient(to right, transparent calc(25% - 1px), var(--mdr-rule) calc(25% - 1px) 25%, transparent 25% calc(50% - 1px), var(--mdr-rule) calc(50% - 1px) 50%, transparent 50% calc(75% - 1px), var(--mdr-rule) calc(75% - 1px) 75%, transparent 75%) !important;
   }
 
   html body main:not(#mdr-x) .shopify-section:has(.resource-list--grid) {
@@ -4692,9 +4557,4 @@ html body main:not(#mdr-x) .resource-list--grid > .resource-list__item {
     flex-direction: column;
     height: 100%;
   }
-
-  html body main:not(#mdr-x) .resource-list--grid {
-    flex-grow: 1;
-  }
 }
-
