@@ -77,19 +77,19 @@
 {%- endcomment -%}
 <style>
   :root {
-    --mdr-landing-bg: #171717;
-    --mdr-surface: #171717;
-    --mdr-surface-rgb: 23 23 23;
-    --mdr-light: #f7f0e4;
-    --mdr-light-rgb: 247 240 228;
-    --mdr-graphite: color-mix(in srgb, var(--mdr-light) 75%, var(--mdr-surface));
-    --mdr-interface-color: color-mix(in srgb, var(--mdr-surface), var(--mdr-graphite) 22%);
-    --mdr-interface-alpha: 55%;
+    --mdr-landing-bg: #FAFAFA;
+    --mdr-surface: #FAFAFA;
+    --mdr-surface-rgb: 250 250 250;
+    --mdr-light: #111111;
+    --mdr-light-rgb: 17 17 17;
+    --mdr-graphite: #111111;
+    --mdr-interface-color: #F5F5F5;
+    --mdr-interface-alpha: 100%;
     --mdr-interface-blur: blur(10px) saturate(1.2);
     --mdr-interface-glass: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), transparent);
     --mdr-interface-solid: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), var(--mdr-surface));
   }
-  html { background-color: var(--mdr-interface-solid); color-scheme: dark; }
+  html { background-color: var(--mdr-interface-solid); color-scheme: light; }
   body { background-color: transparent; }
   .page-wrapper { background-color: var(--mdr-surface); }
   .mdr-edge {
@@ -108,13 +108,13 @@
   {%- if request.page_type == 'password' %}
   /* the lock screen: the menu bar's colour (--mdr-header-fill, #111111),
      end to end -- page, status bar and the mailing form */
-  :root { --mdr-landing-bg: #111111; }
+  :root { --mdr-landing-bg: #F5F5F5; }
   {%- endif %}
   {%- if mdr_landing %}
   html, body, .page-wrapper { background-color: var(--mdr-landing-bg); }
   {%- endif %}
 </style>
-<meta name="theme-color" content="{% if request.page_type == 'password' %}#111111{% elsif mdr_landing %}#171717{% endif %}">
+<meta name="theme-color" content="{% if request.page_type == 'password' %}#F5F5F5{% elsif mdr_landing %}#FAFAFA{% endif %}">
 <script>
   /* theme-color takes a plain colour: give it the resolved shell colour
      (html's background above), so it is never a second value.

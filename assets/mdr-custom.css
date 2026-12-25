@@ -4399,7 +4399,7 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
     --mdr-glint-band: 84px;
     -webkit-text-fill-color: transparent;
     background-image:
-      linear-gradient(100deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.45) 22%, #ffffff 36%, #ffffff 42%, rgba(255, 255, 255, 0.45) 56%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(100deg, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 0, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 22%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 36%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 42%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 56%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 64%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 72%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.85) 78%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 84%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 100%),
       linear-gradient(currentColor, currentColor);
     background-size: var(--mdr-glint-band) 100%, 100% 100%;
     background-repeat: no-repeat;
@@ -4430,7 +4430,7 @@ html body main[data-template='product']:not(#mdr-x) .product-details rte-formatt
     --mdr-glint-band: 84px;
     -webkit-text-fill-color: transparent;
     background-image:
-      linear-gradient(100deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.45) 22%, #ffffff 36%, #ffffff 42%, rgba(255, 255, 255, 0.45) 56%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(100deg, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 0, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 22%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 36%, rgb(var(--mdr-glint-rgb, 255, 255, 255)) 42%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.45) 56%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 64%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 72%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0.85) 78%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 84%, rgba(var(--mdr-glint-rgb, 255, 255, 255), 0) 100%),
       linear-gradient(currentColor, currentColor);
     background-size: var(--mdr-glint-band) 100%, 100% 100%;
     background-repeat: no-repeat;
@@ -4499,4 +4499,64 @@ html body #header-component .mdr-logo-image {
       opacity var(--mdr-morph-dur) var(--mdr-morph-ease),
       visibility 0s linear 0s;
   }
+}
+
+/* ==========================================================================
+   LIGHT PALETTE (neutral off-white, after the SICKÖ reference)
+   Colour only: type, sizes, spacing, layout and behaviour are untouched.
+     page #FAFAFA · header + footer #F5F5F5 · lines #E2E2E2
+     primary text #111111 · secondary text and prices #666666
+     unselected controls #F0F0F0 · selected controls #E5E5E5
+   The base colours live in snippets/meta-tags.liquid (surface, light/ink,
+   the shell material, html's colour for the screen edges and overscroll);
+   this block pins every derived token to the flat values above, so no
+   mix lands between them.
+   ========================================================================== */
+:root:not(#mdr-x) {
+  --mdr-surface: #FAFAFA;
+  --mdr-light: #111111;
+  --mdr-light-rgb: 17 17 17;
+  --mdr-ink: #111111;
+  --mdr-graphite: #111111;
+  --mdr-graphite-base: #111111;
+  --mdr-muted: #666666;
+  --mdr-text-gray: #111111;
+  --mdr-text-gray-light: #666666;
+  --mdr-border: #E2E2E2;
+  --mdr-border-faint: #E2E2E2;
+  --mdr-border-strong: #D4D4D4;
+  --mdr-selected: #E5E5E5;
+  --mdr-control: #F0F0F0;
+  --mdr-disabled: #C8C8C8;
+  --mdr-error: #B03A2E;
+  --mdr-logo-color: #111111;
+  --mdr-header-fill: #F5F5F5;
+  --mdr-header-fill-compact: #F5F5F5;
+  --mdr-interface-color: #F5F5F5;
+  --mdr-interface-alpha: 100%;
+  --mdr-interface-glass: #F5F5F5;
+  --mdr-interface-solid: #F5F5F5;
+  --mdr-glass-tint: #F5F5F5;
+  --mdr-highlight: #F5F5F5;
+  --mdr-qty-bg: #F0F0F0;
+  --mdr-qty-ink: #111111;
+  --mdr-qty-rule: #E2E2E2;
+  --mdr-action: #111111;
+  --mdr-action-ink: #FAFAFA;
+}
+
+/* footer: the header's #F5F5F5, flat */
+html body footer:not(#mdr-x) {
+  background-color: #F5F5F5 !important;
+}
+
+/* prices and secondary figures: #666666 */
+html body :is(product-price, product-price *, .price, .price *, .compare-at-price, .cart-items__unit-price-wrapper, .cart-items__unit-price-wrapper *, .cart-items__price, .cart-items__price *):not(#mdr-x) {
+  color: #666666 !important;
+}
+
+/* the WEBRACK shine on dark letters: a pale grey beam (white was lost
+   against the light bar) */
+:root:not(#mdr-x) {
+  --mdr-glint-rgb: 178, 178, 178;
 }
