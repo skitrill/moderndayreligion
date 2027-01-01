@@ -4558,3 +4558,87 @@ html body main:not(#mdr-x) .resource-list--grid > .resource-list__item {
     height: 100%;
   }
 }
+
+/* ==========================================================================
+   RELIGIONE MODERNA -- the home and lock screen mark
+   The stacked two-line logo (assets/mdr-logo-religione.svg: the supplied
+   artwork outlined in PGF Qualta Bold, so it renders the same everywhere)
+   replaces the one-line MODERN DAY RELIGION wordmark on the landing and
+   lock screens, painted the same way (--mdr-logo-color, masked). Its
+   letters are the old wordmark's height (about 31px), so the mark keeps
+   the screen's scale; the header keeps MODARE.
+   ========================================================================== */
+.mdr-landing__logo img {
+  -webkit-mask-image: url('mdr-logo-religione.svg');
+  mask-image: url('mdr-logo-religione.svg');
+}
+
+html body .mdr-landing__logo img:not(#mdr-x) {
+  width: 193px;
+  height: auto;
+}
+
+/* ==========================================================================
+   HEADER AND NAVIGATION: MEDIUM
+   Header text (the wordmark row, CART, WEBRACK and its titles, MENU /
+   RETURN rail) and the home screen's navigation go one step up the
+   family, Regular 400 to Medium 500. Sizes, colours and spacing as they
+   were; the page body stays Regular.
+   ========================================================================== */
+html body #header-group:not(#mdr-x) :is(*, *::before, *::after),
+html body main:not(#mdr-x):not(#mdr-y) .mdr-fnav--landing :is(a, a *) {
+  font-weight: 500 !important;
+}
+
+/* ==========================================================================
+   OVERSCROLL: THE PAGE AND THE GRID CONTINUE UNDER THE HEADER
+   On phones the header is fixed and the document scrolls, so iOS Safari's
+   rubber-band at the top slides the page down while the header stays:
+   the strip that opens between them showed the canvas colour (html's,
+   kept for the screen edges) and the grid's column lines started below
+   it, cut off from the header. The bounce stays native; what it reveals
+   is now simply more page: the page colour and the column lines run on
+   above the grid's top edge (out of sight under the header at rest), so
+   during any overscroll the lines stay joined to the header. Same on
+   desktop, where the header is sticky. Nothing here moves or resizes
+   the layout.
+   ========================================================================== */
+body:not(:has(main[data-template='index'])) .page-wrapper {
+  position: relative;
+}
+
+body:not(:has(main[data-template='index'])) .page-wrapper::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 200vh;
+  background-color: var(--mdr-surface);
+  pointer-events: none;
+}
+
+html body main:not(#mdr-x) .resource-list--grid {
+  position: relative;
+}
+
+html body main:not(#mdr-x) .resource-list--grid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 200vh;
+  background-image: inherit;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 750px) {
+  html body main:not(#mdr-x) .resource-list--grid::before {
+    left: -1px;
+    right: -1px;
+    border-left: 1px solid var(--mdr-border);
+    border-right: 1px solid var(--mdr-border);
+  }
+}
