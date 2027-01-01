@@ -4669,3 +4669,45 @@ html body .mdr-landing__logo img:not(#mdr-x) {
     height: 44px !important;
   }
 }
+
+/* ==========================================================================
+   RELIGIONE MODERNA ON ONE LINE
+   The one-line mark (assets/mdr-logo-religione-line.svg, outlined in PGF
+   Qualta Bold) replaces the stacked one everywhere. Same Supreme-footprint
+   rule: about 154 x 13 on phones and 278 x 23 on desktop. In the header it
+   is drawn centred in the old 30px / 44px slot, so the header keeps its
+   height and nothing below it moves.
+   ========================================================================== */
+#header-component .mdr-logo-image,
+.mdr-landing__logo img {
+  -webkit-mask-image: url('mdr-logo-religione-line.svg');
+  mask-image: url('mdr-logo-religione-line.svg');
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+html body #header-component .mdr-logo-image {
+  width: 154px !important;
+  height: 30px !important;
+}
+
+html body .mdr-landing__logo img:not(#mdr-x) {
+  width: 154px !important;
+  height: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image {
+    width: 278px !important;
+    height: 44px !important;
+  }
+
+  html body .mdr-landing__logo img:not(#mdr-x) {
+    width: 278px !important;
+    height: auto !important;
+  }
+}
