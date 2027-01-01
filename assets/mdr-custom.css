@@ -4586,7 +4586,7 @@ html body .mdr-landing__logo img:not(#mdr-x) {
    were; the page body stays Regular.
    ========================================================================== */
 html body #header-group:not(#mdr-x) :is(*, *::before, *::after),
-html body main:not(#mdr-x):not(#mdr-y) .mdr-fnav--landing :is(a, a *) {
+html body main:not(#mdr-x):not(#mdr-y) .mdr-fnav--landing :is(a, a *, .mdr-fnav__toggle, .mdr-fnav__toggle *) {
   font-weight: 500 !important;
 }
 
