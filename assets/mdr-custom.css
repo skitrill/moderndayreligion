@@ -4711,3 +4711,44 @@ html body .mdr-landing__logo img:not(#mdr-x) {
     height: auto !important;
   }
 }
+
+/* ==========================================================================
+   THE BOX LOGO
+   RELIGIONE MODERNA in white Futura Heavy on a red box (assets/
+   mdr-logo-box.svg, outlined from the supplied artwork) replaces the
+   one-line mark everywhere: header, home screen, lock screen. It is two
+   colours, so it shows as itself -- not masked and tinted like the
+   one-colour marks before it. Same Supreme-footprint rule: about
+   111 x 17.5 on phones and 200 x 31.5 on desktop; in the header it sits
+   centred in the old 30px / 44px slot, so the header keeps its height.
+   ========================================================================== */
+html body #header-component .mdr-logo-image:not(#mdr-x),
+html body .mdr-landing__logo img:not(#mdr-x) {
+  background: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+
+html body #header-component .mdr-logo-image:not(#mdr-x) {
+  width: 111px !important;
+  height: 30px !important;
+}
+
+html body .mdr-landing__logo img:not(#mdr-x) {
+  width: 111px !important;
+  height: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x) {
+    width: 200px !important;
+    height: 44px !important;
+  }
+
+  html body .mdr-landing__logo img:not(#mdr-x) {
+    width: 200px !important;
+    height: auto !important;
+  }
+}
