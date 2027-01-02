@@ -5400,3 +5400,36 @@ html body:not(#mdr-x):not(#mdr-y) .resource-list--grid .product-card__content .t
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+/* ==========================================================================
+   SHINE MOVES FROM WEBRACK TO THE LOGO
+   - WEBRACK and its titles: plain letters, no sweeping light
+   - the logo gets a slight version of it: a soft, pale beam (white at
+     most 45%) running across the graphite lettering every 5s (about 2s
+     across, then a rest). Only the letters light: the beam is painted
+     inside the logo's own mask. Reduced motion: no beam.
+   ========================================================================== */
+html body:not(#mdr-x):not(#mdr-y) :is(.mdr-allbar__toggle .mdr-allbar__label, .mdr-allbar__list > a) {
+  animation: none !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+@property --mdr-shine-x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: -60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u),
+  html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u) {
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) calc(var(--mdr-shine-x) - 35px), rgba(255, 255, 255, 0.2) calc(var(--mdr-shine-x) - 14px), rgba(255, 255, 255, 0.45) var(--mdr-shine-x), rgba(255, 255, 255, 0.2) calc(var(--mdr-shine-x) + 14px), rgba(255, 255, 255, 0) calc(var(--mdr-shine-x) + 35px)), #777777 !important;
+    animation: mdr-logo-shine 5s linear infinite !important;
+  }
+
+  @keyframes mdr-logo-shine {
+    0% { --mdr-shine-x: -60px; }
+    40%, 100% { --mdr-shine-x: calc(100% + 60px); }
+  }
+}
