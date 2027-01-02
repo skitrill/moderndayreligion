@@ -5056,3 +5056,51 @@ html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w)
     transform: translate3d(0, var(--mdr-morph-logo-dy, 0px), 0) scale(0.6643);
   }
 }
+
+/* ==========================================================================
+   WEBRACK AT CART'S SIZE, THINNER ICONS, LOGO AS FADED GRAPHITE LETTERING
+   - WEBRACK and its titles: 11px, the same as CART
+   - MENU's dashes and the back arrow drawn finer (about 1px on screen,
+     from about 1.5-2px); the back arrow keeps its size (pinned in px, so
+     the smaller WEBRACK type doesn't shrink it)
+   - the logo loses its blue box: RELIGIONE MODERNA in a faded graphite
+     (#777777), as wide as the box was -- 191.2px on phones (letters
+     13.9px tall), 181.7px on desktop -- left-aligned in the same space.
+     The slim phone header still takes it down to 127px wide.
+   ========================================================================== */
+html body #header-group:not(#mdr-x):not(#mdr-y) :is(.mdr-allbar__toggle, .mdr-allbar__toggle *, .mdr-allbar__list a, .mdr-allbar__list a *) {
+  font-size: 11px !important;
+}
+
+html body:not(#mdr-x) .mdr-menu-icon path {
+  stroke-width: 12 !important;
+}
+
+html body:not(#mdr-x) .mdr-return-icon {
+  width: 19.4px !important;
+  height: 12px !important;
+  transform: translateY(-0.5px) !important;
+}
+
+html body:not(#mdr-x) .mdr-return-icon__body {
+  stroke-width: 1.9 !important;
+}
+
+html body:not(#mdr-x) .mdr-return-icon__head {
+  stroke-width: 0.8 !important;
+}
+
+html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v),
+html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v) {
+  padding: 0 !important;
+  background: #777777 !important;
+  -webkit-mask: url('mdr-logo-rm-text.svg') left center / contain no-repeat !important;
+  mask: url('mdr-logo-rm-text.svg') left center / contain no-repeat !important;
+  object-position: -10000px 0 !important;
+}
+
+/* the home screen centres its logo: the lettering centred in its box */
+html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v) {
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
