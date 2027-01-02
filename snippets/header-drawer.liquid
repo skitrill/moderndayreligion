@@ -611,7 +611,7 @@
             >
               <span class="menu-drawer__menu-item-text wrap-text">
                 {%- if customer -%}
-                  {{- customer.first_name -}}
+                  {{- customer.first_name | default: 'Profile' -}}
                 {%- else -%}
                   {{- 'content.account_title' | t -}}
                 {%- endif -%}

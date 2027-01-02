@@ -79,7 +79,7 @@
                   class="menu-list__item"
                 >
                   {%- if customer -%}
-                    {{- customer.first_name -}}
+                    {{- customer.first_name | default: 'Profile' -}}
                   {%- else -%}
                     {{- 'content.account_title' | t -}}
                   {%- endif -%}

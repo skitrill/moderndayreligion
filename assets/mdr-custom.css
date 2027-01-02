@@ -5104,3 +5104,36 @@ html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w)
   -webkit-mask-position: center !important;
   mask-position: center !important;
 }
+
+/* ==========================================================================
+   TIGHTER HEADER, CART SHRINKS TOO, CENTRED HOME STACK
+   - WEBRACK's row moves up into the empty space under the logo row (the
+     logo stays where it is): 12px closer on phones, 24px on desktop. The
+     header is that much shorter, and the page under it follows
+     (--mdr-header-h is measured from the header).
+   - the slim phone header shrinks CART with the logo (to 80%, from its
+     right edge), so it no longer reads bigger than the logo there
+   - home and lock screens: the links centred under the logo, each line
+     centred, the MAILING form too
+   ========================================================================== */
+html body #header-group:not(#mdr-x) .mdr-allbar-wrap {
+  margin-top: -12px !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-group:not(#mdr-x) .mdr-allbar-wrap {
+    margin-top: -24px !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html.mdr-morph:not(.mdr-x) #header-component .header__cart-link {
+    transform: translate3d(0, var(--mdr-morph-cart-dy, 0px), 0) scale(0.8);
+    transform-origin: right center;
+  }
+}
+
+html body:not(#mdr-x) :is(.mdr-fnav--landing, .mdr-fnav--landing ul, .mdr-fnav--landing .mdr-fnav__mailing) {
+  align-items: center !important;
+  text-align: center !important;
+}
