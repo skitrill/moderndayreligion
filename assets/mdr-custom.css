@@ -5028,3 +5028,31 @@ html body:not(#mdr-x) .mdr-landing {
 html body:not(#mdr-x) :is(.mdr-fnav--landing, .mdr-fnav--landing ul) {
   gap: 2px !important;
 }
+
+/* ==========================================================================
+   LOGO SIZES SWAPPED
+   At rest the bar logo takes what the slim header used to shrink it to
+   (72% of the button-bar shape): 191.2 x 24.5 on phones, 181.7 x 24.5 on
+   desktop, letters still 47% of the box (11.5px). In the slim phone header
+   it goes down to the old resting size, 127 wide (127 x 16.3), with the
+   same quick, springy shrink.
+   ========================================================================== */
+html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w),
+html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w) {
+  width: 191.2px !important;
+  height: 24.5px !important;
+  padding: 6.5px 0 !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w),
+  html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w) {
+    width: 181.7px !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html.mdr-morph:not(.mdr-x) #header-component a.header-logo {
+    transform: translate3d(0, var(--mdr-morph-logo-dy, 0px), 0) scale(0.6643);
+  }
+}
