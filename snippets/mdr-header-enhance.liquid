@@ -1208,6 +1208,26 @@
         window.addEventListener('touchend', dragEnd);
         window.addEventListener('pointerup', dragEnd);
 
+        /* Mouse hover over the titles: the zone sits on top of the list, so
+           the titles never get :hover themselves. Find the title under the
+           mouse and mark it .is-hover (styled in mdr-custom.css, SUPREME'S
+           COLOUR SYSTEM). Mouse only; touch never sets it. */
+        var hovered = null;
+        function setHover(a) {
+          if (a === hovered) return;
+          if (hovered) hovered.classList.remove('is-hover');
+          hovered = a;
+          if (a) a.classList.add('is-hover');
+        }
+        touchzone.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || dragging) return;
+          touchzone.style.pointerEvents = 'none';
+          var under = D.elementFromPoint(e.clientX, e.clientY);
+          touchzone.style.pointerEvents = '';
+          setHover(under && under.closest ? under.closest('.mdr-allbar__list a[href]') : null);
+        });
+        touchzone.addEventListener('pointerleave', function () { setHover(null); });
+
         /* Wheel/trackpad on the row (the zone sits on top of the list):
            - vertical movement is the page's -- untouched here, so scrolling
              over WEBRACK scrolls the page exactly like anywhere else (it used

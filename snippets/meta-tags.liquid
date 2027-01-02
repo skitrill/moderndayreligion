@@ -77,19 +77,21 @@
 {%- endcomment -%}
 <style>
   :root {
-    --mdr-landing-bg: #171717;
-    --mdr-surface: #171717;
-    --mdr-surface-rgb: 23 23 23;
-    --mdr-light: #f7f0e4;
-    --mdr-light-rgb: 247 240 228;
-    --mdr-graphite: color-mix(in srgb, var(--mdr-light) 75%, var(--mdr-surface));
-    --mdr-interface-color: color-mix(in srgb, var(--mdr-surface), var(--mdr-graphite) 22%);
-    --mdr-interface-alpha: 55%;
+    --mdr-landing-bg: #FFFFFF;
+    --mdr-surface: #FFFFFF;
+    --mdr-surface-rgb: 255 255 255;
+    --mdr-light: #333333;
+    --mdr-light-rgb: 51 51 51;
+    --mdr-graphite: #333333;
+    /* the browser's own bar (theme-color), as Supreme's: #F2F2F2 */
+    --mdr-chrome: #F2F2F2;
+    --mdr-interface-color: #FFFFFF;
+    --mdr-interface-alpha: 100%;
     --mdr-interface-blur: blur(10px) saturate(1.2);
     --mdr-interface-glass: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), transparent);
     --mdr-interface-solid: color-mix(in srgb, var(--mdr-interface-color) var(--mdr-interface-alpha), var(--mdr-surface));
   }
-  html { background-color: var(--mdr-interface-solid); color-scheme: dark; }
+  html { background-color: var(--mdr-interface-solid); color-scheme: light; }
   body { background-color: transparent; }
   .page-wrapper { background-color: var(--mdr-surface); }
   .mdr-edge {
@@ -108,13 +110,13 @@
   {%- if request.page_type == 'password' %}
   /* the lock screen: the menu bar's colour (--mdr-header-fill, #111111),
      end to end -- page, status bar and the mailing form */
-  :root { --mdr-landing-bg: #111111; }
+  :root { --mdr-landing-bg: #FFFFFF; }
   {%- endif %}
   {%- if mdr_landing %}
   html, body, .page-wrapper { background-color: var(--mdr-landing-bg); }
   {%- endif %}
 </style>
-<meta name="theme-color" content="{% if request.page_type == 'password' %}#111111{% elsif mdr_landing %}#171717{% endif %}">
+<meta name="theme-color" content="#F2F2F2">
 <script>
   /* theme-color takes a plain colour: give it the resolved shell colour
      (html's background above), so it is never a second value.
@@ -124,7 +126,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       var ctx = document.createElement('canvas').getContext('2d');
       if (!meta || !ctx) return;
-      ctx.fillStyle = getComputedStyle(document.documentElement).backgroundColor;
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--mdr-chrome').trim() || getComputedStyle(document.documentElement).backgroundColor;
       ctx.fillRect(0, 0, 1, 1);
       var d = ctx.getImageData(0, 0, 1, 1).data;
       meta.setAttribute('content', '#' + [d[0], d[1], d[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''));

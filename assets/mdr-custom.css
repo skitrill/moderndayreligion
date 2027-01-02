@@ -4752,3 +4752,201 @@ html body .mdr-landing__logo img:not(#mdr-x) {
     height: auto !important;
   }
 }
+
+/* ==========================================================================
+   SUPREME'S COLOUR SYSTEM, MDR'S BLUE
+   Values read from us.supreme.com's own CSS and computed styles
+   (January 2027), with MDR's signature #1B1464 wherever Supreme uses its
+   red. Colour only: font, weights, sizes, spacing, layout, image sizes and
+   navigation behaviour are unchanged.
+     page, header, footer   #FFFFFF    (Supreme: white; no header fill)
+     browser bar            #F2F2F2    (Supreme's theme-color)
+     lines and dividers     1px #E0E0E0
+     primary text           #333333    (Supreme #000, softened as asked)
+     prices, secondary      #666666
+     tertiary, disabled     #999999 / #CCCCCC
+     accent                 #1B1464    logo, add to cart, link hover and
+                                       focus fill (white text), tap
+                                       highlight at 8%, active navigation,
+                                       selected options (1px edge, as
+                                       Supreme's selected swatch)
+   Flat throughout: no shadows, gradients or rounded corners added.
+   ========================================================================== */
+:root:not(#mdr-x) {
+  --mdr-accent: #1B1464;
+  --mdr-surface: #FFFFFF;
+  --mdr-light: #333333;
+  --mdr-light-rgb: 51 51 51;
+  --mdr-ink: #333333;
+  --mdr-graphite: #333333;
+  --mdr-graphite-base: #333333;
+  --mdr-text-gray: #333333;
+  --mdr-muted: #999999;
+  --mdr-text-gray-light: #999999;
+  --mdr-border: #E0E0E0;
+  --mdr-border-faint: #E0E0E0;
+  --mdr-border-strong: #CCCCCC;
+  --mdr-selected: transparent;
+  --mdr-control: #F2F2F2;
+  --mdr-disabled: #CCCCCC;
+  --mdr-logo-color: #333333;
+  --mdr-header-fill: #FFFFFF;
+  --mdr-header-fill-compact: #FFFFFF;
+  --mdr-interface-color: #FFFFFF;
+  --mdr-interface-alpha: 100%;
+  --mdr-interface-glass: #FFFFFF;
+  --mdr-interface-solid: #FFFFFF;
+  --mdr-glass-tint: #FFFFFF;
+  --mdr-highlight: #FFFFFF;
+  --mdr-qty-bg: #F2F2F2;
+  --mdr-qty-ink: #333333;
+  --mdr-qty-rule: #E0E0E0;
+  --mdr-action: #1B1464;
+  --mdr-action-ink: #FFFFFF;
+  /* the WEBRACK shine on charcoal letters: a pale grey beam */
+  --mdr-glint-rgb: 190, 190, 190;
+}
+
+html body:not(#mdr-x) {
+  color: #333333;
+}
+
+html body footer:not(#mdr-x) {
+  background-color: #FFFFFF !important;
+}
+
+/* prices and secondary figures: #666666 */
+html body :is(product-price, product-price *, .price, .price *, .compare-at-price, .cart-items__unit-price-wrapper, .cart-items__unit-price-wrapper *, .cart-items__price, .cart-items__price *):not(#mdr-x) {
+  color: #666666 !important;
+}
+
+/* the header: white, with a 1px #E0E0E0 rule the grid's lines meet (kept
+   1px in the compact phone strip, whose fill is scaled) */
+#header-group::before,
+#header-group::after {
+  box-shadow: inset 0 calc(-1px / var(--mdr-morph-fill-s, 1)) 0 var(--mdr-border) !important;
+}
+
+html:not(.mdr-morph) #header-group::before,
+html:not(.mdr-morph) #header-group::after {
+  box-shadow: inset 0 -1px 0 var(--mdr-border) !important;
+}
+
+/* ---- the logo: RELIGIONE MODERNA on the #1B1464 box, in its own colours.
+   A touch bigger than Supreme's (80 x 24 phones, 144 x 43 desktop) by
+   footprint: 127 x 18 on phones, 228 x 33 on desktop, in the header's old
+   30px / 44px slot, so the header keeps its height. */
+html body #header-component .mdr-logo-image:not(#mdr-x),
+html body .mdr-landing__logo img:not(#mdr-x) {
+  background: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+
+html body #header-component .mdr-logo-image:not(#mdr-x) {
+  width: 127px !important;
+  height: 30px !important;
+}
+
+html body .mdr-landing__logo img:not(#mdr-x) {
+  width: 127px !important;
+  height: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x) {
+    width: 228px !important;
+    height: 44px !important;
+  }
+
+  html body .mdr-landing__logo img:not(#mdr-x) {
+    width: 228px !important;
+    height: auto !important;
+  }
+}
+
+/* ---- buttons: flat #1B1464 blocks with white type, square, like
+   Supreme's add to cart; unavailable ones as Supreme's sold out (#999) */
+html body:not(#mdr-x) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-button, button[name='checkout'], .submit-button, .contact-form button[type='submit']):not([disabled]) {
+  background-color: var(--mdr-accent) !important;
+  border-color: var(--mdr-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+html body:not(#mdr-x) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-button, button[name='checkout']):not([disabled]) * {
+  color: #FFFFFF !important;
+}
+
+html body:not(#mdr-x) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-button, button[name='checkout'])[disabled] {
+  background-color: #999999 !important;
+  border-color: #999999 !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* ---- selected options: a 1px #1B1464 edge and blue type, no fill (Supreme
+   marks its selected swatch with a 1px edge); drawn inside the box, so
+   nothing changes size */
+html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x) {
+  background: transparent !important;
+  outline: 1px solid var(--mdr-accent) !important;
+  outline-offset: -1px;
+}
+
+html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x),
+html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x) * {
+  color: var(--mdr-accent) !important;
+}
+
+/* ---- active navigation: the current WEBRACK title and footer / menu
+   link in #1B1464 */
+html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-fnav a, .footer-content .menu__item a, .mdr-home-nav a)[aria-current='page'] {
+  color: var(--mdr-accent) !important;
+  -webkit-text-fill-color: var(--mdr-accent) !important;
+  background-image: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* ---- tap highlight: #1B1464 at 8% (Supreme: its red at 8%) */
+html body:not(#mdr-x) :is(a, button, label, summary, [role='button']) {
+  -webkit-tap-highlight-color: rgb(27 20 100 / 0.08) !important;
+}
+
+/* ---- hover and keyboard focus on navigation links: a #1B1464 fill with
+   white type, as Supreme's red link highlight. Pointer devices only for
+   hover, so a tap never leaves a link stuck highlighted. */
+@media (hover: hover) and (pointer: fine) {
+  html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):hover,
+  html body:not(#mdr-x) .mdr-allbar__list a.is-hover,
+  html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):hover *,
+  html body:not(#mdr-x) .mdr-allbar__list a.is-hover * {
+    background-color: var(--mdr-accent) !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):focus-visible {
+  background-color: var(--mdr-accent) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  outline: none !important;
+}
+
+/* the cart's DELETE is a button with no fill: charcoal type (the theme
+   colours button text with the primary button's white) */
+html body:not(#mdr-x) .cart-items__remove,
+html body:not(#mdr-x) .cart-items__remove * {
+  color: #333333 !important;
+}
