@@ -5293,3 +5293,52 @@ html body main:not(#mdr-x):not(#mdr-y):not(#mdr-z) .cart-discount__form .cart-di
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
 }
+
+/* ==========================================================================
+   SOFTER TEXT GREYS; PLAIN APPLY; A WHITE LINE BEFORE THE NUMBER
+   - the deep text (#333333) takes the colour the WEBRACK titles read at
+     when open (#333 at 70% on white = #707070)
+   - the lighter greys step down with it, so the difference still reads,
+     like a weight difference: prices and secondary text #666 -> #8A8A8A,
+     tertiary #999 -> #AAAAAA
+   - the WEBRACK titles themselves stay as they are
+   - buttons keep their charcoal fill; only type colours change
+   - APPLY at regular weight
+   - quantity:  +  -  | 0  -- a 1px white line before the number
+   ========================================================================== */
+:root:not(#mdr-x):not(#mdr-y) {
+  --mdr-light-rgb: 112 112 112;
+  --mdr-graphite-base: #707070;
+  --mdr-text-gray-light: #AAAAAA;
+  --mdr-ink: #707070;
+  --mdr-graphite: #707070;
+  --mdr-text: #707070;
+  --mdr-light: #707070;
+  --mdr-muted: #AAAAAA;
+  --mdr-logo-color: #707070;
+  --mdr-text-gray: #707070;
+}
+
+html body:not(#mdr-x) {
+  color: #707070;
+}
+
+html body:not(#mdr-x):not(#mdr-y) :is(.price, .price *, [class*='price'] .money, .compare-at-price, .unit-price, .cart-item__variant, .cart-items__variant, .variant-option__label, .product-option, .product-option *) {
+  color: #8A8A8A !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) :is(.cart-items__remove, .cart-items__remove *) {
+  color: #707070 !important;
+}
+
+html body #header-group:not(#mdr-x):not(#mdr-y) .mdr-allbar__list a:not([aria-current]) {
+  color: #333333 !important;
+}
+
+html body main:not(#mdr-x):not(#mdr-y):not(#mdr-z) .cart-discount__form .cart-discount__button:not(._) {
+  font-weight: 400 !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) .quantity-selector input:not(._) {
+  border-left: 1px solid #FFFFFF !important;
+}
