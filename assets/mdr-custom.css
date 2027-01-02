@@ -5453,3 +5453,30 @@ html body #header-group:not(#mdr-x):not(#mdr-y):not(#mdr-z) .mdr-allbar__list > 
   background: linear-gradient(#E6E6E6, #E6E6E6) center / 100% 20px no-repeat !important;
   border-radius: 0 !important;
 }
+
+/* ==========================================================================
+   LOGO: NO SHINE; LETTERS STRETCHED TALLER
+   - the sweeping light is gone: plain #777777 lettering, no animation
+   - the lettering is drawn 35% taller at the same width, so the round
+     letters narrow into upright ovals and the Os read like 0s:
+     191.2 x 18.7 on phones (was 13.9 tall), 181.7 x 17.8 on desktop
+     (was 13.2); centred in the same 24.5px box, so nothing around it
+     moves. The slim header still scales it with everything else.
+   ========================================================================== */
+html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u):not(#mdr-t),
+html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u):not(#mdr-t) {
+  animation: none !important;
+  background: #777777 !important;
+  -webkit-mask-size: 100% 18.7px !important;
+  mask-size: 100% 18.7px !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u):not(#mdr-t),
+  html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z):not(#mdr-w):not(#mdr-v):not(#mdr-u):not(#mdr-t) {
+    -webkit-mask-size: 100% 17.8px !important;
+    mask-size: 100% 17.8px !important;
+  }
+}
