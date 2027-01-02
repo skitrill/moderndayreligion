@@ -4765,9 +4765,7 @@ html body .mdr-landing__logo img:not(#mdr-x) {
      primary text           #333333    (Supreme #000, softened as asked)
      prices, secondary      #666666
      tertiary, disabled     #999999 / #CCCCCC
-     accent                 #1B1464    logo, add to cart, link hover and
-                                       focus fill (white text), tap
-                                       highlight at 8%, active navigation,
+     accent                 #1B1464    logo, active navigation,
                                        selected options (1px edge, as
                                        Supreme's selected swatch)
    Flat throughout: no shadows, gradients or rounded corners added.
@@ -4912,38 +4910,6 @@ html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-fnav a, .footer-content .men
   opacity: 1 !important;
 }
 
-/* ---- tap highlight: #1B1464 at 8% (Supreme: its red at 8%) */
-html body:not(#mdr-x) :is(a, button, label, summary, [role='button']) {
-  -webkit-tap-highlight-color: rgb(27 20 100 / 0.08) !important;
-}
-
-/* ---- hover and keyboard focus on navigation links: a #1B1464 fill with
-   white type, as Supreme's red link highlight. Pointer devices only for
-   hover, so a tap never leaves a link stuck highlighted. */
-@media (hover: hover) and (pointer: fine) {
-  html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):hover,
-  html body:not(#mdr-x) .mdr-allbar__list a.is-hover,
-  html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):hover *,
-  html body:not(#mdr-x) .mdr-allbar__list a.is-hover * {
-    background-color: var(--mdr-accent) !important;
-    background-image: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    animation: none !important;
-    opacity: 1 !important;
-  }
-}
-
-html body:not(#mdr-x) :is(.mdr-allbar__list a, .mdr-allbar__toggle, .mdr-fnav a, .mdr-fnav__toggle, .footer-content .menu__item a, .mdr-home-nav a, .header__cart-link):focus-visible {
-  background-color: var(--mdr-accent) !important;
-  background-image: none !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  outline: none !important;
-}
-
 /* the cart's DELETE is a button with no fill: charcoal type (the theme
    colours button text with the primary button's white) */
 html body:not(#mdr-x) .cart-items__remove,
@@ -4970,4 +4936,42 @@ html body:not(#mdr-x) .cart-items__remove * {
 
 html body footer:not(#mdr-x) {
   background-color: #F2F2F2 !important;
+}
+
+/* ==========================================================================
+   BUTTONS CHARCOAL, SIZE CHART BLUE, SMALLER DESKTOP LOGO
+   - ADD TO CART, BUY NOW, CHECK OUT and SUBMIT take the site's own text
+     charcoal (#333333) with white type, instead of the logo's blue; the
+     sold-out grey (#999999) stays
+   - no hover or focus fills on desktop, no tap highlight on phones
+   - SIZE CHART, its + / - and the whole chart, numbers included, in the
+     logo's box blue, #1B1464
+   - desktop logo down to the phone size, 127 x 18, in the same 44px slot
+   ========================================================================== */
+html body:not(#mdr-x):not(#mdr-y) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-button, button[name='checkout'], .submit-button, .contact-form button[type='submit']):not([disabled]) {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+}
+
+html body:not(#mdr-x) :is(a, button, label, summary, [role='button']) {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+main .product-information__grid .size-chart:not(._):not(._):not(._):not(#mdr-x),
+main .product-information__grid .size-chart:not(._):not(._):not(._):not(#mdr-x) *,
+main .product-information__grid .size-chart:not(._):not(._):not(._) .size-chart__trigger:not(#mdr-x):not(#mdr-y),
+main .product-information__grid .size-chart:not(._):not(._):not(._) .size-chart__trigger:not(#mdr-x):not(#mdr-y) *,
+main .product-information__grid .size-chart .icon-plus:not(._):not(._):not(._):not(#mdr-x):not(#mdr-y) {
+  color: #1B1464 !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y) {
+    width: 127px !important;
+    height: 44px !important;
+  }
+
+  html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y) {
+    width: 127px !important;
+  }
 }
