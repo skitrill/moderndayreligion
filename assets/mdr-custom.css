@@ -5433,3 +5433,22 @@ html body:not(#mdr-x):not(#mdr-y) :is(.mdr-allbar__toggle .mdr-allbar__label, .m
     40%, 100% { --mdr-shine-x: calc(100% + 60px); }
   }
 }
+
+/* ==========================================================================
+   WEBRACK: THE CHOSEN TITLE HIGHLIGHTED LIKE A CHOSEN OPTION
+   The current title sits in a flat, square box, the way a selected colour
+   or size does on the product page (no border, no rounding, #707070 type).
+   The box hugs the title's own words: 6px either side of however long it
+   is (ALL, PANTS & SHORTS, ...), 20px tall, centred in the row. Its fill
+   is white: the option grey (#F2F2F2) is the header's own colour. The
+   other titles move just 3px to make room.
+   ========================================================================== */
+html body #header-group:not(#mdr-x):not(#mdr-y):not(#mdr-z) .mdr-allbar__list > a[aria-current='page'] {
+  color: #707070 !important;
+  -webkit-text-fill-color: #707070 !important;
+  opacity: 1 !important;
+  padding-inline: 6px !important;
+  margin-inline: -3px !important;
+  background: linear-gradient(#FFFFFF, #FFFFFF) center / 100% 20px no-repeat !important;
+  border-radius: 0 !important;
+}
