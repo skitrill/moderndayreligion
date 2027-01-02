@@ -5440,7 +5440,8 @@ html body:not(#mdr-x):not(#mdr-y) :is(.mdr-allbar__toggle .mdr-allbar__label, .m
    or size does on the product page (no border, no rounding, #707070 type).
    The box hugs the title's own words: 6px either side of however long it
    is (ALL, PANTS & SHORTS, ...), 20px tall, centred in the row. Its fill
-   is white: the option grey (#F2F2F2) is the header's own colour. The
+   is #E6E6E6: the option's step from its background (#FFFFFF to
+   #F2F2F2), taken one step down from the header's own #F2F2F2. The
    other titles move just 3px to make room.
    ========================================================================== */
 html body #header-group:not(#mdr-x):not(#mdr-y):not(#mdr-z) .mdr-allbar__list > a[aria-current='page'] {
@@ -5449,6 +5450,6 @@ html body #header-group:not(#mdr-x):not(#mdr-y):not(#mdr-z) .mdr-allbar__list > 
   opacity: 1 !important;
   padding-inline: 6px !important;
   margin-inline: -3px !important;
-  background: linear-gradient(#FFFFFF, #FFFFFF) center / 100% 20px no-repeat !important;
+  background: linear-gradient(#E6E6E6, #E6E6E6) center / 100% 20px no-repeat !important;
   border-radius: 0 !important;
 }
