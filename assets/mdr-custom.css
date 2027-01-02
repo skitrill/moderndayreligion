@@ -5137,3 +5137,92 @@ html body:not(#mdr-x) :is(.mdr-fnav--landing, .mdr-fnav--landing ul, .mdr-fnav--
   align-items: center !important;
   text-align: center !important;
 }
+
+/* ==========================================================================
+   ONE QUANTITY CONTROL; SLIM DISCOUNT FIELD; CHARCOAL APPLY / JOIN
+   - every quantity selector (the cart's included) is the product page's:
+     88.5 x 34 -- 30px - and + either side of a 28.5px number at 8.71px,
+     on the #F2F2F2 fill, no border
+   - the cart's discount form is the MAILING field's shape: one slim
+     142 x 22 box, 1px #CCCCCC edge, the code typed straight into it (no
+     placeholder), APPLY tucked inside on the right
+   - APPLY and JOIN: charcoal like every other button (the theme palette's
+     primary button colour is #333333 now, config/settings_data.json)
+   ========================================================================== */
+html body:not(#mdr-x) :is(quantity-selector-component, cart-quantity-selector-component).quantity-selector {
+  width: 88.5px !important;
+  min-width: 88.5px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  background: #F2F2F2 !important;
+  border: 0 !important;
+  font-size: 9.375px !important;
+}
+
+html body:not(#mdr-x) .quantity-selector :is(.quantity-minus, .quantity-plus) {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 34px !important;
+}
+
+html body:not(#mdr-x) .quantity-selector input {
+  width: 28.5px !important;
+  min-width: 28.5px !important;
+  height: 34px !important;
+  font-size: 8.71px !important;
+}
+
+html body:not(#mdr-x) .cart-discount__form {
+  display: flex !important;
+  gap: 0 !important;
+  width: 142px !important;
+  max-width: 100% !important;
+  height: 22px !important;
+  margin: 3px 0 7.5px !important;
+  padding: 0 !important;
+  border: 1px solid #CCCCCC !important;
+  box-sizing: border-box !important;
+}
+
+html body:not(#mdr-x) .cart-discount__form .cart-discount__input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 9.2px !important;
+  line-height: 20px !important;
+}
+
+html body:not(#mdr-x) .cart-discount__form .cart-discount__input::placeholder {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+html body main:not(#mdr-x):not(#mdr-y) .cart-discount__form .cart-discount__button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 7px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #333333 !important;
+  color: #FFFFFF !important;
+  font-size: 9.2px !important;
+  line-height: 20px !important;
+}
+
+html body:not(#mdr-x) :is(.mdr-fnav__submit, .cart-discount__button) {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+  color: #FFFFFF !important;
+}
