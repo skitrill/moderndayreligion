@@ -4765,9 +4765,8 @@ html body .mdr-landing__logo img:not(#mdr-x) {
      primary text           #333333    (Supreme #000, softened as asked)
      prices, secondary      #666666
      tertiary, disabled     #999999 / #CCCCCC
-     accent                 #1B1464    logo, active navigation,
-                                       selected options (1px edge, as
-                                       Supreme's selected swatch)
+     accent                 #1B1464    logo, active navigation
+     selected options       MDR's own: a solid #F2F2F2 fill
    Flat throughout: no shadows, gradients or rounded corners added.
    ========================================================================== */
 :root:not(#mdr-x) {
@@ -4784,7 +4783,7 @@ html body .mdr-landing__logo img:not(#mdr-x) {
   --mdr-border: #E0E0E0;
   --mdr-border-faint: #E0E0E0;
   --mdr-border-strong: #CCCCCC;
-  --mdr-selected: transparent;
+  --mdr-selected: #F2F2F2;
   --mdr-control: #F2F2F2;
   --mdr-disabled: #CCCCCC;
   --mdr-logo-color: #333333;
@@ -4884,20 +4883,6 @@ html body:not(#mdr-x) :is(.add-to-cart-button, .mdr-buy-now, .cart__checkout-but
   border-color: #999999 !important;
   color: #FFFFFF !important;
   opacity: 1 !important;
-}
-
-/* ---- selected options: a 1px #1B1464 edge and blue type, no fill (Supreme
-   marks its selected swatch with a 1px edge); drawn inside the box, so
-   nothing changes size */
-html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x) {
-  background: transparent !important;
-  outline: 1px solid var(--mdr-accent) !important;
-  outline-offset: -1px;
-}
-
-html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x),
-html body .variant-option--buttons .variant-option__button-label:has(:checked):not(#mdr-x) * {
-  color: var(--mdr-accent) !important;
 }
 
 /* ---- active navigation: the current WEBRACK title and footer / menu
