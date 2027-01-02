@@ -4960,3 +4960,71 @@ main .product-information__grid .size-chart .icon-plus:not(._):not(._):not(._):n
     width: 127px !important;
   }
 }
+
+/* ==========================================================================
+   LOGO AS ONE BUTTON BAR; LIGHTER, EASIER HEADER; TIGHT HOME STACK
+   - the logo is the ADD TO CART + BUY NOW bar's own shape: 265.6 x 34 on
+     phones, 252.4 x 34 on desktop. The #1B1464 box is the image's own
+     fill, and the white lettering (assets/mdr-logo-rm-text.svg, outlined
+     PGF Qualta Bold) sits centred in it at the artwork's proportion
+     (letters 47% of the box's height: 16px), so the box can take each
+     exact size without stretching the letters
+   - header text (CART, WEBRACK and its titles) drops to the body weight,
+     Regular 400, one step larger (+10%), with a bigger invisible tap
+     area round CART
+   - home and lock screens: the same weight and step for the links, and
+     the logo and links stacked close (4px, 2px between links)
+   ========================================================================== */
+html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z),
+html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z) {
+  box-sizing: border-box !important;
+  width: 265.6px !important;
+  height: 34px !important;
+  max-width: none !important;
+  padding: 9px 0 !important;
+  background: #1B1464 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media screen and (min-width: 750px) {
+  html body #header-component .mdr-logo-image:not(#mdr-x):not(#mdr-y):not(#mdr-z),
+  html body .mdr-landing__logo img:not(#mdr-x):not(#mdr-y):not(#mdr-z) {
+    width: 252.4px !important;
+  }
+}
+
+/* header text: Regular, one step up */
+html body #header-group:not(#mdr-x):not(#mdr-y) :is(*, *::before, *::after),
+html body main:not(#mdr-x):not(#mdr-y):not(#mdr-z) .mdr-fnav--landing :is(a, a *, .mdr-fnav__toggle, .mdr-fnav__toggle *) {
+  font-weight: 400 !important;
+}
+
+html body #header-group:not(#mdr-x) :is(.header__cart-link, .header__cart-link *) {
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+html body #header-group:not(#mdr-x) :is(.mdr-allbar__toggle, .mdr-allbar__toggle *, .mdr-allbar__list a, .mdr-allbar__list a *) {
+  font-size: 12.25px !important;
+}
+
+/* CART: a larger tap area, invisible -- padding out, the same margin
+   back in, so nothing moves */
+html body #header-group:not(#mdr-x) .header__cart-link {
+  padding: 12px 10px !important;
+  margin: -12px -10px !important;
+}
+
+/* home and lock screens: links a step up, stacked close to the logo */
+html body main:not(#mdr-x):not(#mdr-y) .mdr-fnav--landing :is(a, .mdr-fnav__toggle) {
+  font-size: 10.1px !important;
+}
+
+html body:not(#mdr-x) .mdr-landing {
+  gap: 4px !important;
+}
+
+html body:not(#mdr-x) :is(.mdr-fnav--landing, .mdr-fnav--landing ul) {
+  gap: 2px !important;
+}
