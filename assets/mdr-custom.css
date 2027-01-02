@@ -5226,3 +5226,70 @@ html body:not(#mdr-x) :is(.mdr-fnav__submit, .cart-discount__button) {
   border-color: #333333 !important;
   color: #FFFFFF !important;
 }
+
+/* ==========================================================================
+   QUANTITY: + - 0, NO LINES; CART BACK TO ITS OWN SIZE; LONG SLIM
+   DISCOUNT BAR; FLAT APPLY
+   - every quantity selector reads  +  -  number, with no dividing lines:
+     one plain #F2F2F2 shape
+   - the cart's keeps its earlier size (80 x 26: 26 / 28 / 26), only the
+     look is shared with the product page's
+   - discount: full width again, still 22px tall; the lock screen JOIN's
+     build -- #F2F2F2 field with a 1px #E0E0E0 edge, the button flat
+     against it, no border round it
+   ========================================================================== */
+html body:not(#mdr-x):not(#mdr-y) .quantity-selector :is(.quantity-minus, .quantity-plus, input) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) .quantity-selector .quantity-plus { order: 1 !important; }
+html body:not(#mdr-x):not(#mdr-y) .quantity-selector .quantity-minus { order: 2 !important; }
+html body:not(#mdr-x):not(#mdr-y) .quantity-selector input { order: 3 !important; }
+
+html body:not(#mdr-x):not(#mdr-y) cart-quantity-selector-component.quantity-selector {
+  width: 80px !important;
+  min-width: 80px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  font-size: 12.1875px !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) cart-quantity-selector-component.quantity-selector :is(.quantity-minus, .quantity-plus) {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) cart-quantity-selector-component.quantity-selector input {
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 26px !important;
+  font-size: 9.375px !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) .cart-discount__form {
+  width: 100% !important;
+  height: 22px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html body:not(#mdr-x):not(#mdr-y) .cart-discount__form .cart-discount__input {
+  height: 22px !important;
+  line-height: 22px !important;
+  background: #F2F2F2 !important;
+  border: 1px solid #E0E0E0 !important;
+  border-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html body main:not(#mdr-x):not(#mdr-y):not(#mdr-z) .cart-discount__form .cart-discount__button {
+  height: 22px !important;
+  line-height: 22px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+}
