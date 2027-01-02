@@ -4950,3 +4950,24 @@ html body:not(#mdr-x) .cart-items__remove,
 html body:not(#mdr-x) .cart-items__remove * {
   color: #333333 !important;
 }
+
+/* ==========================================================================
+   HEADER AND FOOTER: OFF-WHITE
+   The shell steps off the white page in Supreme's own light grey, #F2F2F2
+   (already the browser bar's colour), so header and footer read as their
+   own bands and run on into the status bar, the bottom edge and any
+   overscroll. The page stays #FFFFFF; the 1px #E0E0E0 rule under the
+   header stays, and the grid's lines still meet it.
+   ========================================================================== */
+:root:not(#mdr-x) {
+  --mdr-header-fill: #F2F2F2;
+  --mdr-header-fill-compact: #F2F2F2;
+  --mdr-interface-color: #F2F2F2;
+  --mdr-interface-glass: #F2F2F2;
+  --mdr-interface-solid: #F2F2F2;
+  --mdr-glass-tint: #F2F2F2;
+}
+
+html body footer:not(#mdr-x) {
+  background-color: #F2F2F2 !important;
+}
